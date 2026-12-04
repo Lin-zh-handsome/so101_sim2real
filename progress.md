@@ -17,3 +17,6 @@
 
 - Full actual acceptance finished: 21 passed in 4.92 s. 50 actuator-driven random grasp poses: mean 0.144 mm, max 0.187 mm endpoint position error. All six reward cases passed. Continuous 60 s / 12000 physics steps had zero MuJoCo warnings.
 - Generated both 256x256 camera screenshots, a 200-frame / 20 fps / 10 s motion-and-gripper video, workspace plot, dependency lock and P1_REPORT.md. Video first/last frames were decoded successfully on the server. No media copied to the local computer.
+
+- Published runnable source, pinned upstream assets, dependency instructions, configuration, tests and P1_REPORT.md directly from the server to https://github.com/Lin-zh-handsome/so101_sim2real (main). Source implementation commit: 44b77fc.
+- P1 complete. All test and demo processes finished; no training or P2 process launched. Media and raw acceptance records remain server-side under artifacts/.
