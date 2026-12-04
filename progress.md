@@ -71,3 +71,6 @@
 
 - Prepared P3_REPORT.md, manifest, per-episode and attempt CSVs, pilot/formal validation, replay results, distribution/coverage figures and 3 sample contact sheets under results/p3/ (~0.95 MB). Large HDF5 stays server-side; no P3 experiment data copied locally.
 - Ready to publish the data interface and validated dataset documentation. P4 policy training has not started.
+
+- Published P3 code, report, manifest, all-attempt/episode tables, validation/replay results, statistics, figures and sample screenshots directly from server to main (delivery commit 97411f0).
+- P3 complete and stopped pending acceptance. Formal HDF5 remains only on server at datasets/p3/formal_v2/demonstrations.hdf5 (515,263,636 bytes); no policy training or DSRL work started.

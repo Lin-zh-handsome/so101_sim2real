@@ -28,7 +28,7 @@ System python3 lacks ensurepip; use the existing Conda Python to create the proj
 - Network constraint: server-origin downloads only; local reverse proxy disabled at user request.
 
 ## Final state
-P1 accepted. P2 implementation and final validation are complete and published; awaiting project-lead review before P3. Final appearance is white housing, black motors/cube, and top image rotated clockwise 90 degrees. All runs have finished; no training or formal dataset collection is running. Media stay server-side, with only explicitly requested small viewing copies transferred.
+P1 and P2 accepted. P3 completed and published; awaiting project-lead review before P4. Formal HDF5 on server contains 180 train +20 validation strict-success episodes, 27,763 actions and 27,963 observations. Full integrity and 10 stored-action replays passed. One native-process interruption was recovered and documented. No collection or training remains running. Large data stay server-side.
 
 - Final documentation push: Git's default push rejected the local codex branch / remote main name mismatch; use the explicit destination `git push origin HEAD:main`. Source and report were already published successfully.
 
@@ -54,7 +54,7 @@ P1 accepted. P2 implementation and final validation are complete and published; 
 13. Collect 10 pilot successes; full integrity and action replay checks — complete
 14. Commit collection code; collect 180 train + 20 validation successful episodes — complete
 15. Validate all data, randomly replay 10 formal episodes, statistics and sample images — complete
-16. P3_REPORT, manifest, GitHub source/numerics/samples; stop before P4 — in_progress
+16. P3_REPORT, manifest, GitHub source/numerics/samples; stop before P4 — complete
 
 ## P3 frozen protocol
 - Keep P2 expert.py and control strategy unchanged. Record using an environment wrapper: observe/capture o_t before env.step, read actual clipped data.ctrl as action, append o_(t+1) after step. T actions, T+1 observations.
