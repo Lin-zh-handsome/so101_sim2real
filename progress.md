@@ -20,3 +20,8 @@
 
 - Published runnable source, pinned upstream assets, dependency instructions, configuration, tests and P1_REPORT.md directly from the server to https://github.com/Lin-zh-handsome/so101_sim2real (main). Source implementation commit: 44b77fc.
 - P1 complete. All test and demo processes finished; no training or P2 process launched. Media and raw acceptance records remain server-side under artifacts/.
+
+## 2026-12-04 — requested white appearance
+- Changed 11 housing materials to white in the scene builder; retained both original black motor materials and the original vendored model.
+- Actually rendered fresh top/wrist screenshots and a 200-frame, 20 fps, 10 s video on one GPU. Checked both material groups and decoded the updated video. Updated README, third-party notice and P1 report.
+- Prepared the requested updated viewing copy (about 1 MB) in the app preview directory.

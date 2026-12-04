@@ -5,6 +5,7 @@ SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续
 ## 场景与接口
 
 - MuJoCo Menagerie 官方 robotstudio_so101 MJCF（模型描述），保留上游关节执行器、碰撞和接触参数及腕部相机。
+- 机械臂外壳为白色，电机保持官方模型的黑色材质。
 - 红色方块边长 25 mm；固定绿色圆形目标区；随机生成范围与固定初始关节姿态见 `configs/p1.yaml`。
 - 20 Hz 控制，0.005 s 物理步长，每次 `step` 执行 10 个物理步。
 - 动作：6 维绝对关节位置，单位为弧度，顺序为 `shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper`。

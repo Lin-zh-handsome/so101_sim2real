@@ -31,3 +31,6 @@ System python3 lacks ensurepip; use the existing Conda Python to create the proj
 P1 complete and stopped. Source and P1_REPORT.md published on the main branch of https://github.com/Lin-zh-handsome/so101_sim2real . Screenshots, video, workspace figure and test records remain on this server under artifacts/. No training or P2 work is running.
 
 - Final documentation push: Git's default push rejected the local codex branch / remote main name mismatch; use the explicit destination `git push origin HEAD:main`. Source and report were already published successfully.
+
+## Requested appearance update — 2026-12-04
+6. White robot housing, original black motors; regenerate the dual-camera screenshots/video — complete

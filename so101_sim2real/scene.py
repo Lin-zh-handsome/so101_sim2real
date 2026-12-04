@@ -10,6 +10,10 @@ def build_scene(cfg):
     if not source.exists():
         raise FileNotFoundError("Run python scripts/fetch_model.py first")
     root = ET.parse(source).getroot()
+    # Fixed white housing; retain the original black STS3215 motor materials.
+    for material in root.findall("./asset/material"):
+        if not material.get("name", "").startswith("sts3215_"):
+            material.set("rgba", "0.95 0.95 0.95 1")
     root.find("compiler").set("meshdir", str(source.parent / "assets"))
     root.find("option").set("timestep", str(cfg["physics"]["timestep"]))
     visual = root.find("visual")

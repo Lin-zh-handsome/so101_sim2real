@@ -11,3 +11,5 @@
 
 - Actual model: MuJoCo 3.17.0; 13 position coordinates, 12 velocity coordinates, 6 actuators. Four representative physical grasp-pose probes had about 0.10–0.16 mm position error and no robot penetration >1 mm at the endpoint.
 - The initial draft home pose pointed the wrist camera away from the table. Three fixed downward-facing candidate homes were physically checked across five seeds. Selected radians [0,-0.6,0.6,1.2,0,1], measured grasp site approximately [0.23247,-0.00098,0.08633] m; no penetration >1 mm and red cube pixels present in wrist views. Some overhead views have natural arm occlusion.
+
+- User requested white robot housing with motors kept black. The upstream model defines 11 yellow housing materials and two black STS3215 motor materials. Override the housing material colors in the project scene builder; preserve the vendored upstream XML.
