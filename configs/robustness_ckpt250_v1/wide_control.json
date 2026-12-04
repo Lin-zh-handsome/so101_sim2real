@@ -1,0 +1,179 @@
+{
+  "id": "wide_control",
+  "label": "扩大范围基准",
+  "environment_config": {
+    "physics": {
+      "timestep": 0.005,
+      "control_hz": 20
+    },
+    "episode": {
+      "max_steps": 400,
+      "settle_steps": 100
+    },
+    "image": {
+      "width": 128,
+      "height": 128
+    },
+    "robot": {
+      "home": [
+        0.0,
+        -0.6,
+        0.6,
+        1.2,
+        0.0,
+        1.0
+      ],
+      "gripper_open": 1.0,
+      "gripper_closed": -0.17453,
+      "release_threshold": 0.65
+    },
+    "scene": {
+      "table_top": -0.004,
+      "cube_size": 0.025,
+      "cube_mass": 0.02,
+      "spawn_x": [
+        0.17,
+        0.27
+      ],
+      "spawn_y": [
+        -0.12,
+        0.06
+      ],
+      "target_xy": [
+        0.2,
+        0.09
+      ],
+      "target_radius": 0.035,
+      "cube_rgba": [
+        0.04,
+        0.04,
+        0.04,
+        1
+      ]
+    },
+    "camera": {
+      "top_pos": [
+        0.16,
+        0.0,
+        0.62
+      ],
+      "top_fovy": 45,
+      "top_quat": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ]
+    },
+    "reward": {
+      "stable_seconds": 0.5,
+      "linear_speed": 0.01,
+      "angular_speed": 0.2,
+      "support_tolerance": 0.003
+    },
+    "lighting": {
+      "headlight_ambient": [
+        0.28,
+        0.28,
+        0.28
+      ],
+      "headlight_diffuse": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "headlight_specular": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "key_diffuse": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "key_specular": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "key_direction": [
+        -0.35,
+        0.15,
+        -1.0
+      ],
+      "key_directional": true,
+      "matte_materials": false,
+      "material_specular": 0.25,
+      "material_shininess": 0.25,
+      "motor_specular": 0.35,
+      "motor_shininess": 0.4,
+      "table_specular": 0.3,
+      "table_shininess": 0.25
+    }
+  },
+  "evaluation": {
+    "seeds": [
+      85000,
+      85001,
+      85002,
+      85003,
+      85004,
+      85005,
+      85006,
+      85007,
+      85008,
+      85009,
+      85010,
+      85011,
+      85012,
+      85013,
+      85014,
+      85015,
+      85016,
+      85017,
+      85018,
+      85019,
+      85020,
+      85021,
+      85022,
+      85023,
+      85024,
+      85025,
+      85026,
+      85027,
+      85028,
+      85029,
+      85030,
+      85031,
+      85032,
+      85033,
+      85034,
+      85035,
+      85036,
+      85037,
+      85038,
+      85039,
+      85040,
+      85041,
+      85042,
+      85043,
+      85044,
+      85045,
+      85046,
+      85047,
+      85048,
+      85049
+    ],
+    "batch_environments": 8
+  },
+  "light_multiplier": 1.0,
+  "cube_mass_kg": 0.02,
+  "cube_rgba": [
+    0.04,
+    0.04,
+    0.04,
+    1
+  ],
+  "parameter_role": "evaluation only; checkpoint weights and training normalization frozen"
+}

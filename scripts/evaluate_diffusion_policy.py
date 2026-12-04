@@ -2,7 +2,7 @@
 from _rendering import configure_rendering
 configure_rendering()
 from pathlib import Path
-import argparse, json, os, subprocess, sys, time, csv, fcntl
+import argparse, json, os, subprocess, sys, time, csv, fcntl, copy
 from collections import deque
 import numpy as np
 import torch
@@ -11,18 +11,26 @@ from so101_sim2real.learning.policy import make_policy
 from so101_sim2real.learning.data import observation_batch
 from so101_sim2real.learning.evaluation import PolicyEvaluationEnv, PhysicalTaskMonitor
 
-def worker_unlocked(checkpoint, output, seeds, chunk_index):
+def scenario_settings(config, environment, scenario_config):
+    if scenario_config is None:
+        return config,environment,None
+    scenario=json.loads(Path(scenario_config).read_text())
+    config=copy.deepcopy(config)
+    config["evaluation"].update(scenario["evaluation"])
+    return config,copy.deepcopy(scenario["environment_config"]),scenario
+
+def worker_unlocked(checkpoint, output, seeds, chunk_index, scenario_config=None):
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    config, environment = state["config"], state["environment_config"]
+    config, environment, scenario = scenario_settings(state["config"],state["environment_config"],scenario_config)
     epoch = state["epoch"]
     policy = make_policy(config, state["normalization"])
     policy.load_state_dict(state["ema"])
     del state
     device = torch.device("cuda:0")
-    policy.to(device).eval()
+    policy.to(device).eval().requires_grad_(False)
     torch.manual_seed(700000 + chunk_index)
     np.random.seed(700000 + chunk_index)
     envs, histories, traces, infos = [], [], [], []
@@ -40,6 +48,14 @@ def worker_unlocked(checkpoint, output, seeds, chunk_index):
                            "cube_pose": [env.diagnostics()["cube_pose"].copy()],
                            "timestamp": [0.], "rewards": [], "terminated": [], "truncated": [],
                            "initial_cube_pose": env.diagnostics()["cube_pose"].tolist()})
+        first=envs[0]
+        key_light=first.model.light("key_light").id
+        runtime_environment={"cube_mass_kg":float(first.model.body_mass[first.cube_body_id]),
+            "cube_inertia":first.model.body_inertia[first.cube_body_id].tolist(),
+            "cube_rgba":first.model.geom_rgba[first.cube_geom_id].tolist(),
+            "headlight_ambient":first.model.vis.headlight.ambient.tolist(),
+            "key_light_diffuse":first.model.light_diffuse[key_light].tolist(),
+            "spawn_x":first.cfg["scene"]["spawn_x"],"spawn_y":first.cfg["scene"]["spawn_y"]}
         with torch.inference_mode():
             for block in range((config["evaluation"]["max_steps"] + 7) // 8):
                 torch.cuda.synchronize()
@@ -50,6 +66,10 @@ def worker_unlocked(checkpoint, output, seeds, chunk_index):
                 latencies.append((time.perf_counter() - start) * 1000)
                 if actions.shape != (len(seeds), 8, 6) or not np.isfinite(actions).all():
                     raise RuntimeError("Invalid policy action block")
+                if block==0:
+                    print("EVAL_FIRST_POLICY_BLOCK",json.dumps({"scenario":scenario["id"] if scenario else "original",
+                        "seeds":seeds,"action_shape":list(actions.shape),"sampler":"DDPM100",
+                        "runtime_environment":runtime_environment}),flush=True)
                 for offset in range(8):
                     for index, env in enumerate(envs):
                         if done[index]:
@@ -100,7 +120,9 @@ def worker_unlocked(checkpoint, output, seeds, chunk_index):
                          "trace_file": str(path)})
         result = {"epoch": epoch, "seeds": seeds, "results": rows, "inference_latency_ms": latencies,
                   "peak_cuda_memory_allocated_bytes": torch.cuda.max_memory_allocated(),
-                  "sampling_seed": 700000 + chunk_index}
+                  "sampling_seed": 700000 + chunk_index,
+                  "scenario_id":scenario["id"] if scenario else None,
+                  "runtime_environment":runtime_environment}
         temp = output / f"chunk_{chunk_index:02d}.tmp.json"
         temp.write_text(json.dumps(result, indent=2) + "\n")
         temp.replace(output / f"chunk_{chunk_index:02d}.json")
@@ -109,17 +131,18 @@ def worker_unlocked(checkpoint, output, seeds, chunk_index):
         for env in envs:
             env.close()
 
-def worker(checkpoint, output, seeds, chunk_index):
+def worker(checkpoint, output, seeds, chunk_index, scenario_config=None):
     with (output/f"chunk_{chunk_index:02d}.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         if (output/f"chunk_{chunk_index:02d}.json").exists():
             return
-        return worker_unlocked(checkpoint,output,seeds,chunk_index)
+        return worker_unlocked(checkpoint,output,seeds,chunk_index,scenario_config)
 
-def evaluate(checkpoint, output):
+def evaluate(checkpoint, output, scenario_config=None):
     output.mkdir(parents=True, exist_ok=True)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    config, epoch = state["config"], state["epoch"]
+    config, _, scenario = scenario_settings(state["config"],state["environment_config"],scenario_config)
+    epoch=state["epoch"]
     del state
     seeds = config["evaluation"]["seeds"]
     size = config["evaluation"]["batch_environments"]
@@ -131,6 +154,7 @@ def evaluate(checkpoint, output):
         command = [sys.executable, "-u", str(Path(__file__).resolve()), "--checkpoint", str(checkpoint),
                    "--output", str(output), "--worker-seeds", ",".join(map(str, chunk)),
                    "--chunk-index", str(index)]
+        if scenario_config:command.extend(["--scenario-config",str(scenario_config.resolve())])
         for attempt in range(3):
             with (output / f"chunk_{index:02d}_attempt_{attempt}.log").open("w") as log:
                 result = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
@@ -156,7 +180,12 @@ def evaluate(checkpoint, output):
                    "p50": float(np.percentile(latencies,50)), "p95": float(np.percentile(latencies,95)),
                    "batches": len(latencies), "batch_environments": size},
                "peak_cuda_memory_allocated_bytes": max(chunk["peak_cuda_memory_allocated_bytes"] for chunk in data),
-               "checkpoint": str(checkpoint), "seeds": seeds}
+               "checkpoint": str(checkpoint), "seeds": seeds,
+               "scenario_id":scenario["id"] if scenario else None,
+               "scenario_config":str(scenario_config) if scenario_config else None,
+               "runtime_environment":data[0]["runtime_environment"],
+               "robot_penetration_episodes":sum(row["max_robot_penetration_m"]>config["evaluation"]["severe_penetration_m"] for row in rows),
+               "cube_table_penetration_episodes":sum(row["max_cube_table_penetration_m"]>config["evaluation"]["severe_penetration_m"] for row in rows)}
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     with (output / "episodes.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
@@ -171,15 +200,16 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--worker-seeds")
     parser.add_argument("--chunk-index", type=int, default=0)
+    parser.add_argument("--scenario-config",type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     if args.worker_seeds:
-        worker(args.checkpoint, args.output, list(map(int, args.worker_seeds.split(","))), args.chunk_index)
+        worker(args.checkpoint, args.output, list(map(int, args.worker_seeds.split(","))), args.chunk_index, args.scenario_config)
     else:
         with (args.output/"evaluation.lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
             if not (args.output/"summary.json").exists():
-                evaluate(args.checkpoint,args.output)
+                evaluate(args.checkpoint,args.output,args.scenario_config)
 
 if __name__ == "__main__":
     main()
