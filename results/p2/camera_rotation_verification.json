@@ -1,0 +1,15 @@
+{
+  "seed": 123,
+  "image_rotation": "clockwise_90_degrees",
+  "camera_quaternion_wxyz": [
+    0.7071067811865476,
+    0.0,
+    0.0,
+    0.7071067811865475
+  ],
+  "clockwise_pixel_mae": 0.027974446614583332,
+  "counterclockwise_pixel_mae": 30.61676025390625,
+  "wrist_rgb_identical": true,
+  "robot_state_identical": true,
+  "cube_pose_identical": true
+}

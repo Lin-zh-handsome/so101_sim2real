@@ -1,0 +1,242 @@
+{
+  "model": {
+    "nq": 13,
+    "nv": 12,
+    "nu": 6,
+    "physics_dt": 0.005,
+    "frame_skip": 10,
+    "joints": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ],
+    "joint_ranges_rad": [
+      [
+        -1.91986,
+        1.91986
+      ],
+      [
+        -1.7453293,
+        1.7453293
+      ],
+      [
+        -1.69,
+        1.69
+      ],
+      [
+        -1.658063,
+        1.658063
+      ],
+      [
+        -2.7438473,
+        2.8412063
+      ],
+      [
+        -0.174533,
+        1.7453292
+      ]
+    ],
+    "control_ranges_rad": [
+      [
+        -1.91986,
+        1.91986
+      ],
+      [
+        -1.74533,
+        1.74533
+      ],
+      [
+        -1.69,
+        1.69
+      ],
+      [
+        -1.65806,
+        1.65806
+      ],
+      [
+        -2.74385,
+        2.84121
+      ],
+      [
+        -0.17453,
+        1.74533
+      ]
+    ]
+  },
+  "actuators": {
+    "shoulder_pan": {
+      "command_delta": 0.2,
+      "measured_delta": 0.20000018968183797,
+      "tracking_error": 1.8670165230494362e-07
+    },
+    "shoulder_lift": {
+      "command_delta": 0.2,
+      "measured_delta": 0.20029927476399478,
+      "tracking_error": 0.00029928668492373856
+    },
+    "elbow_flex": {
+      "command_delta": 0.2,
+      "measured_delta": 0.20037842748286117,
+      "tracking_error": 0.00037843940379012064
+    },
+    "wrist_flex": {
+      "command_delta": 0.2,
+      "measured_delta": 0.20002768676418015,
+      "tracking_error": 2.7639080464325616e-05
+    },
+    "wrist_roll": {
+      "command_delta": 0.2,
+      "measured_delta": 0.20000287643167214,
+      "tracking_error": 2.8786601160568637e-06
+    },
+    "gripper": {
+      "command_delta": -0.5,
+      "measured_delta": -0.5000029559631582,
+      "tracking_error": 2.955963158302044e-06
+    }
+  },
+  "gripper_free": {
+    "open_angle": 0.9999965591212298,
+    "closed_angle": -0.17452623292600603,
+    "tip_distance_open_m": 0.0910542794333955,
+    "tip_distance_closed_m": 0.004125862702278967
+  },
+  "cameras": {
+    "shape": [
+      128,
+      128,
+      3
+    ],
+    "dtype": "uint8",
+    "timestamp_keys": [
+      "top_rgb",
+      "wrist_rgb",
+      "robot_state"
+    ],
+    "wrist_camera_displacement_m": 0.014892802497898469
+  },
+  "seed_reproducibility": {
+    "seed": 123,
+    "pose_equal": true,
+    "images_equal": true,
+    "state_equal": true
+  },
+  "workspace": {
+    "random_resets": 50,
+    "max_physical_error_m": 0.0001865458747033881,
+    "mean_physical_error_m": 0.00014437437188720496,
+    "boundary_corners": [
+      {
+        "xy": [
+          0.18,
+          -0.07
+        ],
+        "error_m": 8.269155261728103e-13
+      },
+      {
+        "xy": [
+          0.18,
+          0.015
+        ],
+        "error_m": 1.0355384316388152e-09
+      },
+      {
+        "xy": [
+          0.25,
+          -0.07
+        ],
+        "error_m": 9.08874008662257e-12
+      },
+      {
+        "xy": [
+          0.25,
+          0.015
+        ],
+        "error_m": 4.991266777851069e-14
+      }
+    ],
+    "target_ik_error_m": 4.751685539862245e-11
+  },
+  "gripper_cube_contact": {
+    "maximum_jaw_contacts": 19,
+    "maximum_contact_force_N": 14.348323535396435,
+    "actual_closed_angle": 0.09126908486652278
+  },
+  "reward": {
+    "not_released": {
+      "reward": 0.0,
+      "terminated": false,
+      "stable_duration": 0.0,
+      "in_target": true,
+      "released": false,
+      "supported": true
+    },
+    "outside": {
+      "reward": 0.0,
+      "terminated": false,
+      "stable_duration": 0.0,
+      "in_target": false,
+      "released": true,
+      "supported": true
+    },
+    "airborne": {
+      "reward": 0.0,
+      "terminated": false,
+      "stable_duration": 0.0,
+      "in_target": true,
+      "released": true,
+      "supported": false
+    },
+    "edge_overhang": {
+      "reward": 0.0,
+      "terminated": false,
+      "stable_duration": 0.0,
+      "in_target": false,
+      "released": true,
+      "supported": true
+    },
+    "moving": {
+      "reward": 0.0,
+      "terminated": false,
+      "stable_duration": 0.03,
+      "in_target": true,
+      "released": true,
+      "supported": true
+    },
+    "correct": {
+      "reward": 1.0,
+      "terminated": true,
+      "stable_duration": 0.535,
+      "in_target": true,
+      "released": true,
+      "supported": true
+    }
+  },
+  "gymnasium": {
+    "check_env": "passed",
+    "registered_id": "SO101PickPlace-v0"
+  },
+  "timeout": {
+    "limit": 2,
+    "truncated": true,
+    "terminated": false
+  },
+  "continuous_stability": {
+    "control_steps": 1200,
+    "physics_steps": 12000,
+    "simulated_seconds": 60.00000000001224,
+    "mujoco_warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_absolute_velocity": 4.591644103645867
+  }
+}

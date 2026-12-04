@@ -36,9 +36,9 @@ def build_scene(cfg):
     ET.SubElement(cube, "freejoint", name="cube_free")
     h=cfg["scene"]["cube_size"]/2
     ET.SubElement(cube, "geom", name="cube_geom", type="box", size=numbers([h,h,h]),
-                  mass=str(cfg["scene"]["cube_mass"]), rgba="0.85 0.025 0.025 1",
+                  mass=str(cfg["scene"]["cube_mass"]), rgba="0.04 0.04 0.04 1",
                   friction="1 0.005 0.0001", condim="6")
     ET.SubElement(world, "camera", name="top_cam", pos=numbers(cfg["camera"]["top_pos"]),
-                  quat="1 0 0 0", fovy=str(cfg["camera"]["top_fovy"]))
+                  quat=numbers(cfg["camera"].get("top_quat",[1,0,0,0])), fovy=str(cfg["camera"]["top_fovy"]))
     # The wrist_cam and its physical mount are already part of the official model.
     return ET.tostring(root, encoding="unicode")

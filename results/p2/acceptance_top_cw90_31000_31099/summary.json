@@ -1,0 +1,52 @@
+{
+  "episodes": 100,
+  "true_successes": 100,
+  "true_success_rate": 1.0,
+  "environment_successes": 100,
+  "verified_lifts": 100,
+  "drops": 0,
+  "numeric_failures": 0,
+  "severe_collisions": 0,
+  "mean_success_time_s": 6.940999999999874,
+  "max_success_time_s": 6.999999999999873,
+  "stage_success_counts": {
+    "pregrasp": 100,
+    "descend": 100,
+    "close": 100,
+    "lift": 100,
+    "transfer": 100,
+    "place": 100,
+    "release": 100,
+    "retreat": 100,
+    "settle": 100
+  },
+  "failure_stages": {},
+  "wall_seconds": 36.17812991142273,
+  "stage_mean_duration_s": {
+    "pregrasp": 1.0000000000000004,
+    "descend": 0.6999999999999852,
+    "close": 0.849999999999982,
+    "lift": 1.1499999999999755,
+    "transfer": 1.2499999999999734,
+    "place": 0.9499999999999795,
+    "release": 0.3499999999999926,
+    "retreat": 0.3499999999999926,
+    "settle": 0.34099999999999275
+  },
+  "stage_success_rates": {
+    "pregrasp": 1.0,
+    "descend": 1.0,
+    "close": 1.0,
+    "lift": 1.0,
+    "transfer": 1.0,
+    "place": 1.0,
+    "release": 1.0,
+    "retreat": 1.0,
+    "settle": 1.0
+  },
+  "max_robot_penetration_m": 0.0,
+  "max_cube_table_penetration_m": 0.0017966397442184057,
+  "max_arm_joint_jump_rad": 0.06613601089518717,
+  "max_gripper_jump_rad": 0.31702734710997316,
+  "min_achieved_max_lift_m": 0.04248339839722376
+}

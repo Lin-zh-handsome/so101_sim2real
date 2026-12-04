@@ -1,12 +1,12 @@
-# so101_sim2real · P1
+# so101_sim2real · P1 环境与 P2 专家控制器
 
-SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 仅搭建并验证环境，后续专家控制器、批量数据采集和策略训练由下一阶段另行安排。
+SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 搭建并验证环境，P2 提供经过独立 100 初态验收的脚本专家。批量数据采集和策略训练等待后续授权。
 
 ## 场景与接口
 
 - MuJoCo Menagerie 官方 robotstudio_so101 MJCF（模型描述），保留上游关节执行器、碰撞和接触参数及腕部相机。
-- 机械臂外壳为白色，电机保持官方模型的黑色材质。
-- 红色方块边长 25 mm；固定绿色圆形目标区；随机生成范围与固定初始关节姿态见 `configs/p1.yaml`。
+- 机械臂外壳为白色，电机与方块为黑色；顶视画面相对 P1 初版顺时针旋转 90°，通过 `camera.top_quat` 配置。
+- 黑色方块边长 25 mm；固定绿色圆形目标区；随机生成范围与固定初始关节姿态见 `configs/p1.yaml`。
 - 20 Hz 控制，0.005 s 物理步长，每次 `step` 执行 10 个物理步。
 - 动作：6 维绝对关节位置，单位为弧度，顺序为 `shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper`。
 - 动作范围取关节范围与执行器控制范围的交集；索引全部按名称取得。超出范围的有限动作会裁剪，并返回 `info["action_clipped"]`。
@@ -85,3 +85,15 @@ env = so101_sim2real.SO101PickPlaceEnv(
 ## 开发与阶段状态
 
 计划、技术发现和进度分别记录在 `task_plan.md`、`findings.md`、`progress.md`。实际参数、运行命令和验收结论统一见 `P1_REPORT.md`。
+
+## P2 专家控制器
+
+`ScriptedExpert`（脚本专家）以方块真值驱动有限状态机和朝向感知逆运动学，全部实际动作使用 `env.step`。最终独立种子 31000～31099 取得 100/100 真实抓取放置成功，平均 6.941 秒；详细标准和结果见 [P2_REPORT.md](P2_REPORT.md)。
+
+```bash
+.venv/bin/python scripts/evaluate_expert.py --seed-start 31000 --count 100 --output artifacts/p2/review_acceptance
+.venv/bin/python scripts/record_expert.py --output artifacts/p2/review_videos
+.venv/bin/python scripts/verify_top_rotation.py
+```
+
+逐回合数值记录位于 `results/p2/acceptance_top_cw90_31000_31099/`；完整三视角成功视频与单独标注的受控空抓诊断视频保留服务器 `artifacts/p2/videos_top_cw90/`。本阶段等待审查，不启动 P3 数据采集。

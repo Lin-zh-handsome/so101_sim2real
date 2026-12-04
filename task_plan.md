@@ -1,10 +1,10 @@
-# P1: SO-ARM101 manipulation simulation
+# SO-ARM101: P1 accepted; P2 expert controller
 
 ## Objective
-Build and actually validate an independent MuJoCo/Gymnasium pick-and-place environment. Stop after P1; P2 requires the project lead's next instruction.
+Build and actually validate an independent MuJoCo/Gymnasium pick-and-place environment. P1 was accepted; P2 is now authorized. Stop after P2 and await P3 authorization.
 
 ## Frozen requirements
-25 mm red cube; fixed green target; overhead and wrist RGB; six absolute joint positions in radians; 20 Hz control; 0.005 s physics; sparse stable-and-released success; default 128x128. All code and artifacts stay on this server under /home/hanjinwei/p1/so101_sim2real. No training or demonstration dataset collection.
+25 mm cube (now black by the user's P2 appearance request); fixed green target; overhead and wrist RGB; six absolute joint positions in radians; 20 Hz control; 0.005 s physics; sparse stable-and-released success; default 128x128. All code and artifacts stay on this server under /home/hanjinwei/p1/so101_sim2real. No training or demonstration dataset collection.
 
 ## Phases
 1. Server, upstream model, license, isolated dependencies — complete
@@ -28,9 +28,23 @@ System python3 lacks ensurepip; use the existing Conda Python to create the proj
 - Network constraint: server-origin downloads only; local reverse proxy disabled at user request.
 
 ## Final state
-P1 complete and stopped. Source and P1_REPORT.md published on the main branch of https://github.com/Lin-zh-handsome/so101_sim2real . Screenshots, video, workspace figure and test records remain on this server under artifacts/. No training or P2 work is running.
+P1 accepted, including the subsequent white-housing appearance update. P2 expert implementation is now active. All runs and media stay server-side.
 
 - Final documentation push: Git's default push rejected the local codex branch / remote main name mismatch; use the explicit destination `git push origin HEAD:main`. Source and report were already published successfully.
 
 ## Requested appearance update — 2026-12-04
 6. White robot housing, original black motors; regenerate the dual-camera screenshots/video — complete
+
+## P2 phases — authorized 2026-12-04
+7. Orientation-aware grasp IK and physical development trajectories — complete
+8. Finite-state expert, whole-path/contact monitoring and true-lift/drop metrics — complete
+9. Frozen independent 100-seed acceptance and P1 regression — complete
+10. Representative success/failure videos, CSV and P2_REPORT.md — complete
+11. Publish source and lightweight numerical records, stop before P3 — in_progress
+
+## P2 protocol
+- Keep the original spawn rectangle, cube yaw distribution, reward, physical parameters, 20 Hz actions, cameras and 20 s budget.
+- Every executed expert action must use env.step; no physical-state/object edits, attachments or direct actuator stepping.
+- Development seeds 0–19 and 100–119. Frozen independent acceptance seeds 31000–31099; do not tune on these seeds. If acceptance causes a controller revision, use a newly frozen independent 100-seed block for the final acceptance.
+- True success: physical bilateral grasp with >=20 mm cube-bottom clearance for >=0.20 s, transport without an unintentional drop, release and withdrawal, and original environment success within 400 steps; no numerical failure or severe robot/table/self collision.
+- All network downloads and pushes use server networking. No local proxy. Single rendering GPU; no training or formal demonstration data collection.

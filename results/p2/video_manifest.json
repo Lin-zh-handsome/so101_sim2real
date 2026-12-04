@@ -1,0 +1,932 @@
+[
+  {
+    "seed": 31000,
+    "scenario": "representative_success",
+    "included_in_acceptance": false,
+    "controller_config": {
+      "grasp_above_table": 0.0175,
+      "approach_rise": 0.04,
+      "lift_rise": 0.045,
+      "lift_clearance": 0.02,
+      "lift_hold_seconds": 0.2,
+      "contact_force_N": 0.02,
+      "drop_grace_seconds": 0.15,
+      "severe_penetration_m": 0.002,
+      "retreat_rise": 0.04,
+      "arm_step_limit": 0.08,
+      "place_clearance": 0.001
+    },
+    "result": {
+      "seed": 31000,
+      "success": true,
+      "environment_success": true,
+      "failure": null,
+      "failure_stage": null,
+      "control_steps": 139,
+      "completion_time_s": 6.949999999999874,
+      "initial_cube_pose": [
+        0.20468458117621832,
+        -0.054242949292745715,
+        0.00839224440706803,
+        0.31235454276471,
+        7.702453851545496e-14,
+        2.34252421580824e-13,
+        0.9499655991741218
+      ],
+      "final_cube_pose": [
+        0.20083332688554312,
+        0.08834183062044695,
+        0.008392244570168244,
+        0.31189581445482656,
+        -3.980692380161751e-10,
+        1.406653272029624e-10,
+        0.950116309156705
+      ],
+      "grasp_yaw_rad": -0.6353411632974652,
+      "stages": {
+        "pregrasp": true,
+        "descend": true,
+        "close": true,
+        "lift": true,
+        "transfer": true,
+        "place": true,
+        "release": true,
+        "retreat": true,
+        "settle": true
+      },
+      "stage_records": [
+        {
+          "stage": "pregrasp",
+          "passed": true,
+          "time_s": 1.0000000000000007,
+          "cube_xyz": [
+            0.20468458117129773,
+            -0.054242949287215986,
+            0.008392244579783855
+          ],
+          "site_xyz": [
+            0.20466463195291215,
+            -0.054225283724393517,
+            0.05345734974280686
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775542048429426,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "descend",
+          "passed": true,
+          "time_s": 1.6999999999999857,
+          "cube_xyz": [
+            0.20468458117946986,
+            -0.054242949302087895,
+            0.008392244579783712
+          ],
+          "site_xyz": [
+            0.20474698923414414,
+            -0.054262114434493296,
+            0.013508265745481154
+          ],
+          "bilateral": false,
+          "clearance_m": -0.0001077554210733335,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "close",
+          "passed": true,
+          "time_s": 2.549999999999968,
+          "cube_xyz": [
+            0.19767436082362597,
+            -0.049170748096956554,
+            0.009463656141099825
+          ],
+          "site_xyz": [
+            0.2045736911411258,
+            -0.054209778499556376,
+            0.013399500692980432
+          ],
+          "bilateral": true,
+          "clearance_m": 0.0007057513589332834,
+          "finger_forces_N": [
+            38.556284773332195,
+            38.56533620928171
+          ]
+        },
+        {
+          "stage": "lift",
+          "passed": true,
+          "time_s": 3.6999999999999433,
+          "cube_xyz": [
+            0.19742680860839049,
+            -0.04932158184685471,
+            0.05295216962570886
+          ],
+          "site_xyz": [
+            0.20448848443684461,
+            -0.054184290389511475,
+            0.05829124691269302
+          ],
+          "bilateral": true,
+          "clearance_m": 0.044218420123100136,
+          "finger_forces_N": [
+            38.42846583950523,
+            38.43536385303848
+          ]
+        },
+        {
+          "stage": "transfer",
+          "passed": true,
+          "time_s": 4.949999999999917,
+          "cube_xyz": [
+            0.1997457490061052,
+            0.08973569461504416,
+            0.05221124533454887
+          ],
+          "site_xyz": [
+            0.20697678627976324,
+            0.08509159768438898,
+            0.058721061424465676
+          ],
+          "bilateral": true,
+          "clearance_m": 0.04343323803215758,
+          "finger_forces_N": [
+            38.29171206437098,
+            38.295340209797615
+          ]
+        },
+        {
+          "stage": "place",
+          "passed": true,
+          "time_s": 5.899999999999896,
+          "cube_xyz": [
+            0.19979074782629477,
+            0.0898313004837063,
+            0.009281147652189538
+          ],
+          "site_xyz": [
+            0.2071194984411732,
+            0.08529069422137761,
+            0.01617236561431215
+          ],
+          "bilateral": true,
+          "clearance_m": 0.000487238232977907,
+          "finger_forces_N": [
+            38.61938292045533,
+            38.62232070969365
+          ]
+        },
+        {
+          "stage": "release",
+          "passed": true,
+          "time_s": 6.249999999999889,
+          "cube_xyz": [
+            0.20095757894455824,
+            0.08879427697140375,
+            0.008670271667267627
+          ],
+          "site_xyz": [
+            0.20711915367424383,
+            0.08529362460308675,
+            0.016174868520209856
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00020759121979793162,
+          "finger_forces_N": [
+            0.08620014786759903,
+            0.0
+          ]
+        },
+        {
+          "stage": "retreat",
+          "passed": true,
+          "time_s": 6.5999999999998815,
+          "cube_xyz": [
+            0.2008328367199663,
+            0.08834220858072582,
+            0.008391660341922961
+          ],
+          "site_xyz": [
+            0.20739698320866057,
+            0.08545258528110676,
+            0.05608960547987239
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010897446214900436,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "settle",
+          "passed": true,
+          "time_s": 6.949999999999874,
+          "cube_xyz": [
+            0.20083332688554312,
+            0.08834183062044695,
+            0.008392244570168244
+          ],
+          "site_xyz": [
+            0.20714898188271016,
+            0.08530793150763635,
+            0.05617502946247342
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775544062117601,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "grasp_lift_verified": true,
+      "dropped": false,
+      "numeric_failure": false,
+      "max_cube_bottom_clearance_m": 0.044655696188508384,
+      "first_verified_lift_time_s": 3.159999999999955,
+      "max_robot_penetration_m": 0.0,
+      "max_planned_penetration_m": 0.0,
+      "max_action_joint_jump_rad": 0.3153890005174391,
+      "max_arm_joint_jump_rad": 0.061928271004705104,
+      "max_gripper_jump_rad": 0.3153890005174391,
+      "max_cube_table_penetration_m": 0.0006095430841087449,
+      "physics_samples": 1390
+    },
+    "video_path": "artifacts/p2/videos_top_cw90/success_seed_31000.mp4",
+    "frames": 159,
+    "fps": 20,
+    "size_bytes": 845810
+  },
+  {
+    "seed": 31049,
+    "scenario": "representative_success",
+    "included_in_acceptance": false,
+    "controller_config": {
+      "grasp_above_table": 0.0175,
+      "approach_rise": 0.04,
+      "lift_rise": 0.045,
+      "lift_clearance": 0.02,
+      "lift_hold_seconds": 0.2,
+      "contact_force_N": 0.02,
+      "drop_grace_seconds": 0.15,
+      "severe_penetration_m": 0.002,
+      "retreat_rise": 0.04,
+      "arm_step_limit": 0.08,
+      "place_clearance": 0.001
+    },
+    "result": {
+      "seed": 31049,
+      "success": true,
+      "environment_success": true,
+      "failure": null,
+      "failure_stage": null,
+      "control_steps": 140,
+      "completion_time_s": 6.999999999999873,
+      "initial_cube_pose": [
+        0.21502555627493689,
+        -0.010804961683076902,
+        0.008392244407068036,
+        0.994533681782233,
+        -3.1328877418584955e-14,
+        -2.5107444524951023e-13,
+        0.10441626214664096
+      ],
+      "final_cube_pose": [
+        0.2008704610343218,
+        0.09023650730918237,
+        0.008392244578695428,
+        0.9947533828538164,
+        3.397632285791656e-12,
+        -3.445736956050043e-11,
+        0.10230203957344894
+      ],
+      "grasp_yaw_rad": 0.2092138732643,
+      "stages": {
+        "pregrasp": true,
+        "descend": true,
+        "close": true,
+        "lift": true,
+        "transfer": true,
+        "place": true,
+        "release": true,
+        "retreat": true,
+        "settle": true
+      },
+      "stage_records": [
+        {
+          "stage": "pregrasp",
+          "passed": true,
+          "time_s": 1.0000000000000007,
+          "cube_xyz": [
+            0.21502555627433534,
+            -0.010804961682943669,
+            0.008392244579783267
+          ],
+          "site_xyz": [
+            0.2150044411100948,
+            -0.010784369876037666,
+            0.05345971868648261
+          ],
+          "bilateral": false,
+          "clearance_m": -0.0001077554213484884,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "descend",
+          "passed": true,
+          "time_s": 1.6999999999999857,
+          "cube_xyz": [
+            0.2150255562945392,
+            -0.01080496167626761,
+            0.008392244579783827
+          ],
+          "site_xyz": [
+            0.21507388620079557,
+            -0.010809216657883494,
+            0.013501581340283342
+          ],
+          "bilateral": false,
+          "clearance_m": -0.0001077554206076383,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "close",
+          "passed": true,
+          "time_s": 2.549999999999968,
+          "cube_xyz": [
+            0.2065502202973362,
+            -0.012559234176959963,
+            0.009472342065819104
+          ],
+          "site_xyz": [
+            0.2149115171331775,
+            -0.010796009863411489,
+            0.01339880186840367
+          ],
+          "bilateral": true,
+          "clearance_m": 0.0007287861675408895,
+          "finger_forces_N": [
+            38.68253222802592,
+            38.69767835806332
+          ]
+        },
+        {
+          "stage": "lift",
+          "passed": true,
+          "time_s": 3.6999999999999433,
+          "cube_xyz": [
+            0.20634380581955722,
+            -0.012194314520427286,
+            0.052967145311183204
+          ],
+          "site_xyz": [
+            0.2148241122996232,
+            -0.010789148703067379,
+            0.058289973301941245
+          ],
+          "bilateral": true,
+          "clearance_m": 0.04417697075069628,
+          "finger_forces_N": [
+            38.70918200730938,
+            38.71841018727309
+          ]
+        },
+        {
+          "stage": "transfer",
+          "passed": true,
+          "time_s": 4.949999999999917,
+          "cube_xyz": [
+            0.19999514826276263,
+            0.08963379433218738,
+            0.05256054649340578
+          ],
+          "site_xyz": [
+            0.2083950130434809,
+            0.09136175663211545,
+            0.058702403009230325
+          ],
+          "bilateral": true,
+          "clearance_m": 0.04382167247388501,
+          "finger_forces_N": [
+            38.38789324790565,
+            38.392629380915636
+          ]
+        },
+        {
+          "stage": "place",
+          "passed": true,
+          "time_s": 5.899999999999896,
+          "cube_xyz": [
+            0.1999899324756224,
+            0.09005263446564395,
+            0.009212570040344228
+          ],
+          "site_xyz": [
+            0.20828934828348705,
+            0.09166505390504276,
+            0.015766684107032553
+          ],
+          "bilateral": true,
+          "clearance_m": 0.0005385831808367176,
+          "finger_forces_N": [
+            38.88990884165961,
+            38.89497962823197
+          ]
+        },
+        {
+          "stage": "release",
+          "passed": true,
+          "time_s": 6.249999999999889,
+          "cube_xyz": [
+            0.20136061175245418,
+            0.0903230873853249,
+            0.008630880710471533
+          ],
+          "site_xyz": [
+            0.20828428074782396,
+            0.09166405638612479,
+            0.01576643661234836
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00022063465867503025,
+          "finger_forces_N": [
+            0.1409824959099908,
+            0.0
+          ]
+        },
+        {
+          "stage": "retreat",
+          "passed": true,
+          "time_s": 6.5999999999998815,
+          "cube_xyz": [
+            0.20086968991449405,
+            0.09023635037873047,
+            0.008391641149356352
+          ],
+          "site_xyz": [
+            0.20842337272356032,
+            0.09174065340789656,
+            0.055735616844990746
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010915165358361088,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "settle",
+          "passed": true,
+          "time_s": 6.999999999999873,
+          "cube_xyz": [
+            0.2008704610343218,
+            0.09023650730918237,
+            0.008392244578695428
+          ],
+          "site_xyz": [
+            0.20831819102454205,
+            0.09168145848398246,
+            0.05576906839685615
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775542217379523,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "grasp_lift_verified": true,
+      "dropped": false,
+      "numeric_failure": false,
+      "max_cube_bottom_clearance_m": 0.044545532408319446,
+      "first_verified_lift_time_s": 3.159999999999955,
+      "max_robot_penetration_m": 0.0,
+      "max_planned_penetration_m": 0.0,
+      "max_action_joint_jump_rad": 0.31672830024652865,
+      "max_arm_joint_jump_rad": 0.062287084338430665,
+      "max_gripper_jump_rad": 0.31672830024652865,
+      "max_cube_table_penetration_m": 0.0013447330198980137,
+      "physics_samples": 1400
+    },
+    "video_path": "artifacts/p2/videos_top_cw90/success_seed_31049.mp4",
+    "frames": 160,
+    "fps": 20,
+    "size_bytes": 809494
+  },
+  {
+    "seed": 31099,
+    "scenario": "representative_success",
+    "included_in_acceptance": false,
+    "controller_config": {
+      "grasp_above_table": 0.0175,
+      "approach_rise": 0.04,
+      "lift_rise": 0.045,
+      "lift_clearance": 0.02,
+      "lift_hold_seconds": 0.2,
+      "contact_force_N": 0.02,
+      "drop_grace_seconds": 0.15,
+      "severe_penetration_m": 0.002,
+      "retreat_rise": 0.04,
+      "arm_step_limit": 0.08,
+      "place_clearance": 0.001
+    },
+    "result": {
+      "seed": 31099,
+      "success": true,
+      "environment_success": true,
+      "failure": null,
+      "failure_stage": null,
+      "control_steps": 139,
+      "completion_time_s": 6.949999999999874,
+      "initial_cube_pose": [
+        0.24620896563486494,
+        -0.022387638532119794,
+        0.008392244407068027,
+        0.011590357732857801,
+        -2.7484580443577286e-12,
+        -5.225237409009246e-13,
+        0.9999328295478768
+      ],
+      "final_cube_pose": [
+        0.20093945330852442,
+        0.08981661704902899,
+        0.008392244577681883,
+        0.014927597145604448,
+        -7.742027934756184e-11,
+        1.8434264987705426e-12,
+        0.9998885772142105
+      ],
+      "grasp_yaw_rad": -0.02318123449937406,
+      "stages": {
+        "pregrasp": true,
+        "descend": true,
+        "close": true,
+        "lift": true,
+        "transfer": true,
+        "place": true,
+        "release": true,
+        "retreat": true,
+        "settle": true
+      },
+      "stage_records": [
+        {
+          "stage": "pregrasp",
+          "passed": true,
+          "time_s": 1.0000000000000007,
+          "cube_xyz": [
+            0.24620896563971723,
+            -0.0223876385296557,
+            0.00839224457978378
+          ],
+          "site_xyz": [
+            0.24612964236380505,
+            -0.022347341101418654,
+            0.05342192506176428
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775542050548911,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "descend",
+          "passed": true,
+          "time_s": 1.6999999999999857,
+          "cube_xyz": [
+            0.2462089656262712,
+            -0.022387638542813965,
+            0.008392244579783806
+          ],
+          "site_xyz": [
+            0.24616934836461585,
+            -0.022382175007183962,
+            0.013452768330484144
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775542041725067,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "close",
+          "passed": true,
+          "time_s": 2.549999999999968,
+          "cube_xyz": [
+            0.23753916502960523,
+            -0.022195383642125695,
+            0.00933008853258171
+          ],
+          "site_xyz": [
+            0.24608274106801012,
+            -0.022373611359487712,
+            0.013362228169554805
+          ],
+          "bilateral": true,
+          "clearance_m": 0.0006161582836436488,
+          "finger_forces_N": [
+            38.66396914110987,
+            38.6774287433284
+          ]
+        },
+        {
+          "stage": "lift",
+          "passed": true,
+          "time_s": 3.6999999999999433,
+          "cube_xyz": [
+            0.23736125652885828,
+            -0.022047851507096816,
+            0.051491116134877606
+          ],
+          "site_xyz": [
+            0.2459893271123364,
+            -0.02236323033019786,
+            0.058218776203999054
+          ],
+          "bilateral": true,
+          "clearance_m": 0.04267576547690634,
+          "finger_forces_N": [
+            38.704596505005895,
+            38.713405669751005
+          ]
+        },
+        {
+          "stage": "transfer",
+          "passed": true,
+          "time_s": 4.949999999999917,
+          "cube_xyz": [
+            0.1998467915812839,
+            0.0896110553252918,
+            0.05122728481907822
+          ],
+          "site_xyz": [
+            0.2085429025130635,
+            0.08963949819571242,
+            0.06010898689136478
+          ],
+          "bilateral": true,
+          "clearance_m": 0.0424098789634617,
+          "finger_forces_N": [
+            38.723297843363426,
+            38.728082656504476
+          ]
+        },
+        {
+          "stage": "place",
+          "passed": true,
+          "time_s": 5.899999999999896,
+          "cube_xyz": [
+            0.19994915931506899,
+            0.08989005334872793,
+            0.009314130056372593
+          ],
+          "site_xyz": [
+            0.20858549152977954,
+            0.08996487701205563,
+            0.018584941609778416
+          ],
+          "bilateral": true,
+          "clearance_m": 0.000566723804943832,
+          "finger_forces_N": [
+            38.20136706366521,
+            38.20494582330872
+          ]
+        },
+        {
+          "stage": "release",
+          "passed": true,
+          "time_s": 6.249999999999889,
+          "cube_xyz": [
+            0.20141514621391968,
+            0.08980549986315049,
+            0.008712564707808951
+          ],
+          "site_xyz": [
+            0.20858179289756032,
+            0.08996523135168723,
+            0.018585319303191558
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00022207227029499323,
+          "finger_forces_N": [
+            0.11873721478984446,
+            0.0
+          ]
+        },
+        {
+          "stage": "retreat",
+          "passed": true,
+          "time_s": 6.5999999999998815,
+          "cube_xyz": [
+            0.20093925014398678,
+            0.08981662492489821,
+            0.008392061932608458
+          ],
+          "site_xyz": [
+            0.20877753805363317,
+            0.090074923104882,
+            0.05848672888351074
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010814385960264232,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "settle",
+          "passed": true,
+          "time_s": 6.949999999999874,
+          "cube_xyz": [
+            0.20093945330852442,
+            0.08981661704902899,
+            0.008392244577681883
+          ],
+          "site_xyz": [
+            0.2086139986119824,
+            0.08998127158188814,
+            0.05858681570243769
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775542427128235,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "grasp_lift_verified": true,
+      "dropped": false,
+      "numeric_failure": false,
+      "max_cube_bottom_clearance_m": 0.043003880346640586,
+      "first_verified_lift_time_s": 3.1699999999999546,
+      "max_robot_penetration_m": 0.0,
+      "max_planned_penetration_m": 0.0,
+      "max_action_joint_jump_rad": 0.3156670959903053,
+      "max_arm_joint_jump_rad": 0.06221903601025458,
+      "max_gripper_jump_rad": 0.3156670959903053,
+      "max_cube_table_penetration_m": 0.0007655662065075945,
+      "physics_samples": 1390
+    },
+    "video_path": "artifacts/p2/videos_top_cw90/success_seed_31099.mp4",
+    "frames": 159,
+    "fps": 20,
+    "size_bytes": 790690
+  },
+  {
+    "seed": 0,
+    "scenario": "controlled_empty_grasp",
+    "included_in_acceptance": false,
+    "controller_config": {
+      "grasp_above_table": 0.04,
+      "approach_rise": 0.02,
+      "lift_rise": 0.02,
+      "lift_clearance": 0.02,
+      "lift_hold_seconds": 0.2,
+      "contact_force_N": 0.02,
+      "drop_grace_seconds": 0.15,
+      "severe_penetration_m": 0.002,
+      "retreat_rise": 0.04,
+      "arm_step_limit": 0.08,
+      "place_clearance": 0.001
+    },
+    "result": {
+      "seed": 0,
+      "success": false,
+      "environment_success": false,
+      "failure": "close: physical stage criterion failed",
+      "failure_stage": "close",
+      "control_steps": 51,
+      "completion_time_s": 2.549999999999968,
+      "initial_cube_pose": [
+        0.22458769425416814,
+        -0.047068143873535376,
+        0.008392244407068046,
+        0.12836694178184874,
+        5.448811025149408e-12,
+        -9.205577907201628e-13,
+        -0.991726740719224
+      ],
+      "final_cube_pose": [
+        0.22458769428282171,
+        -0.047068143937958225,
+        0.008392244579783829,
+        0.12836694178184874,
+        1.7565413153361753e-11,
+        -5.210547077065328e-11,
+        -0.991726740719224
+      ],
+      "grasp_yaw_rad": 0.25744424357926965,
+      "stages": {
+        "pregrasp": true,
+        "descend": true,
+        "close": false,
+        "lift": false,
+        "transfer": false,
+        "place": false,
+        "release": false,
+        "retreat": false,
+        "settle": false
+      },
+      "stage_records": [
+        {
+          "stage": "pregrasp",
+          "passed": true,
+          "time_s": 1.0000000000000007,
+          "cube_xyz": [
+            0.224587694255141,
+            -0.04706814388113107,
+            0.008392244579784195
+          ],
+          "site_xyz": [
+            0.22457410812693662,
+            -0.04702317691253961,
+            0.05595716006162016
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775542224529706,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "descend",
+          "passed": true,
+          "time_s": 1.6999999999999857,
+          "cube_xyz": [
+            0.22458769426531355,
+            -0.04706814390195064,
+            0.00839224457978376
+          ],
+          "site_xyz": [
+            0.22453473003873975,
+            -0.04705271507376129,
+            0.03593265546795847
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775542193951215,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "stage": "close",
+          "passed": false,
+          "time_s": 2.549999999999968,
+          "cube_xyz": [
+            0.22458769428282171,
+            -0.047068143937958225,
+            0.008392244579783829
+          ],
+          "site_xyz": [
+            0.224493297993685,
+            -0.04704118079051036,
+            0.03588762946999771
+          ],
+          "bilateral": false,
+          "clearance_m": -0.00010775542183268268,
+          "finger_forces_N": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "grasp_lift_verified": false,
+      "dropped": false,
+      "numeric_failure": false,
+      "max_cube_bottom_clearance_m": 0.0,
+      "first_verified_lift_time_s": null,
+      "max_robot_penetration_m": 0.0,
+      "max_planned_penetration_m": 0.0,
+      "max_action_joint_jump_rad": 0.1352550768564612,
+      "max_arm_joint_jump_rad": 0.043680334026204304,
+      "max_gripper_jump_rad": 0.1352550768564612,
+      "max_cube_table_penetration_m": 0.00010775556793345652,
+      "physics_samples": 510
+    },
+    "video_path": "artifacts/p2/videos_top_cw90/diagnostic_empty_grasp_seed_0.mp4",
+    "frames": 71,
+    "fps": 20,
+    "size_bytes": 325905
+  }
+]

@@ -13,3 +13,17 @@
 - The initial draft home pose pointed the wrist camera away from the table. Three fixed downward-facing candidate homes were physically checked across five seeds. Selected radians [0,-0.6,0.6,1.2,0,1], measured grasp site approximately [0.23247,-0.00098,0.08633] m; no penetration >1 mm and red cube pixels present in wrist views. Some overhead views have natural arm occlusion.
 
 - User requested white robot housing with motors kept black. The upstream model defines 11 yellow housing materials and two black STS3215 motor materials. Override the housing material colors in the project scene builder; preserve the vendored upstream XML.
+
+## P2 development findings
+- First 5 full env.step-only episodes (seeds 0–4) completed all stages in 6.95–7.00 s with verified bilateral lift, no drop and no robot/table/self penetration.
+- The asymmetric jaw shifts the cube about 8 mm on closure. The expert compensates using the measured held-object-to-gripper transform. Transport also caused small contact slip/tilt; refresh this measured transform after transfer and use actual cube vertical extent when placing.
+- Added explicit measured stage criteria (pose errors, bilateral forces, airborne hold, target alignment, release and withdrawal), not merely completed-command flags. Monitor samples every 0.005 s via a read-only subclass hook; base P1 physics and reward stay as supplied.
+
+- First held-out acceptance (31000–31099, original red cube) achieved 100/100 true success, mean 6.941 s, no drops/numerical failure/robot collision. P1 regression passed 21/21.
+- User then requested a black cube. Only cube visual RGBA changes to [0.04,0.04,0.04,1]; controller, physics, random region, yaw distribution, reward and metrics remain frozen. Re-run the same held-out protocol for the final black appearance, without tuning the controller on those seeds.
+- All development and first held-out episodes succeeded, so no natural failure is available. Deliver a clearly labeled controlled empty-grasp diagnostic video: the controller intentionally closes too high above the cube, through env.step; it must be rejected at the bilateral-contact stage and is excluded from acceptance statistics.
+
+- User requested the completed full video first, then a 90-degree clockwise top-view rotation to match the real camera. Provided only the requested ~0.85 MB success video for preview. Implement the roll as camera extrinsics (top_quat), not an image postprocess; validate actual rendering against clockwise/counterclockwise pixel rotation.
+
+- Actual top-camera direction check: new image matches the prior image rotated clockwise 90 degrees with mean absolute difference 0.027974/255; counterclockwise mismatch 30.616760/255. Wrist image, robot state and cube pose unchanged in the matched-seed comparison.
+- Final camera-updated acceptance also achieved 100/100 genuine successes, mean 6.941 s, zero drops/numerical failures/robot collisions; P1 21/21 passed. All final top/wrist/side videos generated and decoded on server.

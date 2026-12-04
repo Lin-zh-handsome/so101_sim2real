@@ -25,3 +25,27 @@
 - Changed 11 housing materials to white in the scene builder; retained both original black motor materials and the original vendored model.
 - Actually rendered fresh top/wrist screenshots and a 200-frame, 20 fps, 10 s video on one GPU. Checked both material groups and decoded the updated video. Updated README, third-party notice and P1 report.
 - Prepared the requested updated viewing copy (about 1 MB) in the app preview directory.
+
+## 2026-12-04 — P2 authorized
+- Restored current clean server checkout, preserving the white housing / black motors update after the reviewed P1 commit. Read environment, probe IK, planning files and configuration. Both GPUs idle at startup.
+- Froze development/acceptance seed ranges and true grasp/lift/drop criteria before controller tuning.
+- User explicitly reaffirmed server-only external network traffic; recorded this preference.
+
+- Initial P2 development: 5/5 complete true pick-and-place episodes. Refined placement using the post-transfer object offset/tilt and added measured criteria to every state. Next run uses all 40 predeclared development seeds before the held-out 100-seed acceptance.
+
+- Measured-stage development verification: all 40 predeclared development seeds (0–19 and 100–119) succeeded with bilateral airborne lift, no drop, no numerical failure and zero robot/table/self penetration. Mean task time about 6.95 s.
+- Frozen final controller before the independent 31000–31099 evaluation. Added a 2 mm cube/table penetration exclusion alongside the existing 2 mm robot collision exclusion; no environment parameter or reward change.
+- Starting independent 100-seed evaluation and the required P1 regression concurrently on one selected rendering GPU.
+
+- Independent 100-seed evaluation finished 100/100 true success, mean 6.941 s (max 7.00 s); all nine stages 100/100, zero drops, numerical failures or robot penetration. P1 21/21 passed.
+- Applied the user's black-cube request. Starting final black-appearance acceptance/P1 regression and representative videos; the controller is unchanged. All execution stays on the server.
+
+- Final black-cube acceptance completed: 100/100 true pick-and-place successes, mean 6.941 s, max 7.00 s, all 9 stage checks 100/100. No drops, numerical failures or robot/table/self penetration. Maximum cube/table soft-contact penetration 1.797 mm, below the predeclared 2 mm rejection limit. Minimum per-episode peak cube-bottom lift 42.483 mm.
+- Final P1 regression: 21 passed, 4 standard Gymnasium warnings, 5.22 s.
+- Recorded 3 full black-cube success videos (seeds 31000,31049,31099) with top/wrist/side views. No natural failure occurred; separately recorded controlled empty-grasp diagnostic seed 0, correctly rejected at close, excluded from acceptance.
+- Copied only lightweight numerical records to results/p2/ for GitHub publication; all videos remain in artifacts/p2/videos_black/ on the server. Refreshed the earlier P1 motion video to show the current black cube.
+
+- Provided the requested complete pre-rotation expert video, seed 31000, top/wrist/side views. Added configurable top-camera quaternion with +90-degree world-z roll, intended to rotate the rendered top image clockwise. Starting direct image-direction verification, final-config held-out replay, P1 regression and updated full videos.
+
+- Completed actual clockwise camera validation, final-config held-out 100-seed replay (100/100, 6.941 s mean), P1 regression (21 passed, 4.94 s), and 3 updated full success videos plus the excluded empty-grasp diagnostic.
+- Prepared P2_REPORT.md, README instructions and final lightweight numerical results under results/p2/. Final controller has not been tuned on held-out seeds; user-requested cube/camera appearance changes were separately replayed.

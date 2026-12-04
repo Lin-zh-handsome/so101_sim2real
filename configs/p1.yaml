@@ -38,6 +38,11 @@ camera:
   - 0.0
   - 0.62
   top_fovy: 45
+  top_quat:
+  - 0.7071067811865476
+  - 0.0
+  - 0.0
+  - 0.7071067811865475
 reward:
   stable_seconds: 0.5
   linear_speed: 0.01

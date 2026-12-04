@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /home/hanjinwei/p1/so101_sim2real/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hanjinwei/p1/so101_sim2real
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 21 items
+
+tests/test_acceptance.py::test_model_and_timing PASSED                   [  4%]
+tests/test_acceptance.py::test_individual_actuators[shoulder_pan] PASSED [  9%]
+tests/test_acceptance.py::test_individual_actuators[shoulder_lift] PASSED [ 14%]
+tests/test_acceptance.py::test_individual_actuators[elbow_flex] PASSED   [ 19%]
+tests/test_acceptance.py::test_individual_actuators[wrist_flex] PASSED   [ 23%]
+tests/test_acceptance.py::test_individual_actuators[wrist_roll] PASSED   [ 28%]
+tests/test_acceptance.py::test_individual_actuators[gripper] PASSED      [ 33%]
+tests/test_acceptance.py::test_gripper_direction_and_free_closure PASSED [ 38%]
+tests/test_acceptance.py::test_dual_cameras_and_sync PASSED              [ 42%]
+tests/test_acceptance.py::test_seed_reproducibility PASSED               [ 47%]
+tests/test_acceptance.py::test_fifty_resets_and_physical_workspace PASSED [ 52%]
+tests/test_acceptance.py::test_gripper_cube_contact PASSED               [ 57%]
+tests/test_acceptance.py::test_sparse_reward_cases[not_released] PASSED  [ 61%]
+tests/test_acceptance.py::test_sparse_reward_cases[outside] PASSED       [ 66%]
+tests/test_acceptance.py::test_sparse_reward_cases[airborne] PASSED      [ 71%]
+tests/test_acceptance.py::test_sparse_reward_cases[edge_overhang] PASSED [ 76%]
+tests/test_acceptance.py::test_sparse_reward_cases[moving] PASSED        [ 80%]
+tests/test_acceptance.py::test_sparse_reward_cases[correct] PASSED       [ 85%]
+tests/test_acceptance.py::test_gymnasium_interface PASSED                [ 90%]
+tests/test_acceptance.py::test_timeout PASSED                            [ 95%]
+tests/test_acceptance.py::test_continuous_sixty_seconds PASSED           [100%]
+
+=============================== warnings summary ===============================
+tests/test_acceptance.py::test_gymnasium_interface
+  /home/hanjinwei/p1/so101_sim2real/.venv/lib/python3.13/site-packages/gymnasium/utils/env_checker.py:394: UserWarning: [33mWARN: For Box action spaces, we recommend using a symmetric and normalized space (range=[-1, 1] or [0, 1]). See https://stable-baselines3.readthedocs.io/en/master/guide/rl_tips.html for more information.[0m
+    logger.warn(
+
+tests/test_acceptance.py::test_gymnasium_interface
+  /home/hanjinwei/p1/so101_sim2real/.venv/lib/python3.13/site-packages/gymnasium/utils/env_checker.py:372: UserWarning: [33mWARN: A Box observation space minimum value is -infinity. This is probably too low.[0m
+    logger.warn(
+
+tests/test_acceptance.py::test_gymnasium_interface
+  /home/hanjinwei/p1/so101_sim2real/.venv/lib/python3.13/site-packages/gymnasium/utils/env_checker.py:376: UserWarning: [33mWARN: A Box observation space maximum value is infinity. This is probably too high.[0m
+    logger.warn(
+
+tests/test_acceptance.py::test_gymnasium_interface
+  /home/hanjinwei/p1/so101_sim2real/.venv/lib/python3.13/site-packages/gymnasium/utils/env_checker.py:496: UserWarning: [33mWARN: Not able to test alternative render modes due to the environment not having a spec. Try instantiating the environment through `gymnasium.make`[0m
+    logger.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/hanjinwei/p1/so101_sim2real/artifacts/acceptance/junit.xml -
+======================== 21 passed, 4 warnings in 4.94s ========================
