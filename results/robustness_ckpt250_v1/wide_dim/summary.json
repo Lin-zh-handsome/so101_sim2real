@@ -1,0 +1,111 @@
+{
+  "epoch": 250,
+  "episodes": 50,
+  "strict_success_rate": 0.0,
+  "environment_success_rate": 0.0,
+  "grasped_rate": 0.04,
+  "lifted_rate": 0.0,
+  "strict_successes": 0,
+  "dropped_episodes": 0,
+  "numeric_failures": 0,
+  "severe_collisions": 9,
+  "mean_successful_task_time_s": null,
+  "mean_episode_time_s": 20.00000000000031,
+  "inference_batch_latency_ms": {
+    "mean": 870.7911394429124,
+    "p50": 914.446622999094,
+    "p95": 1135.209428098642,
+    "batches": 350,
+    "batch_environments": 8
+  },
+  "peak_cuda_memory_allocated_bytes": 523113984,
+  "checkpoint": "/home/hanjinwei/p1/so101_sim2real/experiments/p4/cnn_dp_soft_gloss_seed0/checkpoints/epoch_250.pt",
+  "seeds": [
+    85000,
+    85001,
+    85002,
+    85003,
+    85004,
+    85005,
+    85006,
+    85007,
+    85008,
+    85009,
+    85010,
+    85011,
+    85012,
+    85013,
+    85014,
+    85015,
+    85016,
+    85017,
+    85018,
+    85019,
+    85020,
+    85021,
+    85022,
+    85023,
+    85024,
+    85025,
+    85026,
+    85027,
+    85028,
+    85029,
+    85030,
+    85031,
+    85032,
+    85033,
+    85034,
+    85035,
+    85036,
+    85037,
+    85038,
+    85039,
+    85040,
+    85041,
+    85042,
+    85043,
+    85044,
+    85045,
+    85046,
+    85047,
+    85048,
+    85049
+  ],
+  "scenario_id": "wide_dim",
+  "scenario_config": "/home/hanjinwei/p1/so101_sim2real/configs/robustness_ckpt250_v1/wide_dim.json",
+  "runtime_environment": {
+    "cube_mass_kg": 0.02,
+    "cube_inertia": [
+      2.083333333333334e-06,
+      2.083333333333334e-06,
+      2.083333333333334e-06
+    ],
+    "cube_rgba": [
+      0.03999999910593033,
+      0.03999999910593033,
+      0.03999999910593033,
+      1.0
+    ],
+    "headlight_ambient": [
+      0.1679999977350235,
+      0.1679999977350235,
+      0.1679999977350235
+    ],
+    "key_light_diffuse": [
+      0.33000001311302185,
+      0.33000001311302185,
+      0.33000001311302185
+    ],
+    "spawn_x": [
+      0.17,
+      0.27
+    ],
+    "spawn_y": [
+      -0.12,
+      0.06
+    ]
+  },
+  "robot_penetration_episodes": 0,
+  "cube_table_penetration_episodes": 9
+}
