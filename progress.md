@@ -97,3 +97,21 @@
 - Finalized P3_REPORT.md and README for current formal_soft_gloss_v1 data, archived the original-lighting report beside its numerical records, and prepared results/p3_soft_gloss for direct server-to-GitHub publication. Old data retained; no P4 training or DSRL started.
 
 - P3 selected-lighting recollection, full checks, replay validation and all lightweight deliverables are complete. This delivery publishes the new canonical dataset report, manifests, numeric records and sample figures; the 454 MB HDF5 stays on the server. Stop here pending P4 review.
+
+## 2026-12-04 — requested two current-dataset presentation samples
+- User requested two samples in the previous video format for a presentation. Prepare saved-action replay videos for seeds 51000 and 51003 with top/wrist/side views; transfer only these explicitly requested compact files.
+
+- Prepared and fully decoded the two requested current-dataset videos, top/wrist/side at 20 fps with Chinese presentation captions. Server originals and replay metadata: artifacts/p3/soft_gloss_presentation/.
+- Delivered only the explicitly requested two compact videos to the local outputs/so101_p3_soft_gloss_samples/ folder (782,954 and 716,241 bytes; total 1,499,195 bytes). HDF5, remaining media and experiment files stay on server.
+
+## 2026-12-04 — P4 authorized
+- Restored server plan. P4 permits baseline training/evaluation, without innovation modules. Preparing official implementation and an isolated dependency environment; dataset choice is pending.
+
+- Dataset choice resolved: formal_soft_gloss_v1. Official baseline source now server-side. Keep the established Python3.13 project environment so MuJoCo and physical evaluation versions remain identical to P3; add training-only dependencies within this project environment.
+
+- Actual batch64 forward/backward passed (4,136,371,712 peak allocated bytes); 200-step minibatch overfit improved fixed loss 1.57350 ->0.156465. A resume-test reduction on the official empty placeholder tensor failed; corrected probe selection and continue from its saved checkpoint without repeating passed checks.
+
+- Resume continuation needed the selected raw minibatch reconstructed outside the skipped optimization block; moved that construction before both paths. Completed data/overfit results are retained.
+
+- All required P4 preflight checks passed. Batch64 fits on one3090; eight-environment batched evaluation uses about0.52GB allocated model memory, allowing training/evaluation concurrency on the same card.
+- Formal run configured for latest soft-gloss data, seed0,250 epochs, EMA evaluations at50/100/150/200/250 on53000-53049. Last-state checkpoint every5 epochs and all five evaluation checkpoints retained. Source and preflight are ready to publish before launching training.

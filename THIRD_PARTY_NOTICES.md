@@ -12,3 +12,7 @@
 - https://github.com/aviadarn/so101-lerobot — reviewed for task/interface context; no source code copied.
 - https://huggingface.co/docs/lerobot/en/so101 — robot/hardware interface reference; no source code copied.
 - MuJoCo and Gymnasium are installed as external dependencies under their respective licenses.
+
+## Stanford Diffusion Policy
+
+Official policy, vision, U-Net, normalization and EMA modules are copied unchanged from https://github.com/real-stanford/diffusion_policy at commit5ba07ac6661db573af695b419a7947ecb704690f. MIT license and source manifest are in vendor/stanford_diffusion_policy/.

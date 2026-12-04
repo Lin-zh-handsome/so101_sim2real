@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/real-stanford/diffusion_policy",
+  "commit": "5ba07ac6661db573af695b419a7947ecb704690f",
+  "license": "MIT",
+  "files": [
+    "policy/diffusion_unet_image_policy.py",
+    "policy/base_image_policy.py",
+    "model/common/normalizer.py",
+    "model/common/dict_of_tensor_mixin.py",
+    "model/common/module_attr_mixin.py",
+    "model/common/tensor_util.py",
+    "common/pytorch_util.py",
+    "common/normalize_util.py",
+    "model/vision/crop_randomizer.py",
+    "model/vision/multi_image_obs_encoder.py",
+    "model/vision/model_getter.py",
+    "model/diffusion/conditional_unet1d.py",
+    "model/diffusion/conv1d_components.py",
+    "model/diffusion/positional_embedding.py",
+    "model/diffusion/mask_generator.py",
+    "model/diffusion/ema_model.py"
+  ],
+  "modifications": "None; official policy/model modules copied unchanged"
+}

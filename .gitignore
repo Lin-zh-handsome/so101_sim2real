@@ -8,3 +8,6 @@ artifacts/
 datasets/
 *.hdf5
 *.h5
+
+/vendor/diffusion_policy/
+/experiments/

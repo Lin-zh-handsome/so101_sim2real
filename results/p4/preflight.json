@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "dataset": "/home/hanjinwei/p1/so101_sim2real/datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5",
+  "train_episodes": 180,
+  "validation_episodes": 20,
+  "train_windows": 23728,
+  "validation_windows": 2635,
+  "episode_boundary_cases": 200,
+  "rgb_scaling_verified": true,
+  "train_only_normalization": "train",
+  "full_batch_size": 64,
+  "full_batch_initial_step_wall_s": null,
+  "full_batch_peak_cuda_memory_bytes": 4136371712,
+  "parameter_count": 117102298,
+  "trainable_parameter_count": 117102214,
+  "overfit": {
+    "steps": 200,
+    "batch_size": 4,
+    "initial_fixed_validation_loss": 1.573500394821167,
+    "final_fixed_validation_loss": 0.15646503865718842,
+    "training_losses": []
+  },
+  "resume": {
+    "next_loss_error": 0.0,
+    "next_parameter_max_error": 3.725290298461914e-09
+  },
+  "phase_free_saved_expert_replays": [
+    {
+      "seed": 51000,
+      "strict_success": true,
+      "environment_success": true,
+      "grasped": true,
+      "lifted": true,
+      "placed_after_lift": true,
+      "released_after_lift": true,
+      "dropped": false,
+      "numeric_failure": false,
+      "severe_collision": false,
+      "stable_duration_s": 0.5299999999999887,
+      "max_cube_bottom_clearance_m": 0.04459960924034376,
+      "max_robot_penetration_m": 0.0,
+      "max_cube_table_penetration_m": 0.0010609660265230147,
+      "first_grasp_time_s": 2.219999999999975,
+      "first_lift_time_s": 3.159999999999955,
+      "physics_samples": 1400
+    },
+    {
+      "seed": 51003,
+      "strict_success": true,
+      "environment_success": true,
+      "grasped": true,
+      "lifted": true,
+      "placed_after_lift": true,
+      "released_after_lift": true,
+      "dropped": false,
+      "numeric_failure": false,
+      "severe_collision": false,
+      "stable_duration_s": 0.5049999999999892,
+      "max_cube_bottom_clearance_m": 0.04489502088323677,
+      "max_robot_penetration_m": 0.0,
+      "max_cube_table_penetration_m": 0.0008651219195183902,
+      "first_grasp_time_s": 2.219999999999975,
+      "first_lift_time_s": 3.159999999999955,
+      "physics_samples": 1390
+    }
+  ],
+  "goal_without_grasp_diagnostic": {
+    "strict_success": false,
+    "environment_success": true,
+    "grasped": false,
+    "lifted": false,
+    "placed_after_lift": false,
+    "released_after_lift": false,
+    "dropped": false,
+    "numeric_failure": false,
+    "severe_collision": false,
+    "stable_duration_s": 0.0,
+    "max_cube_bottom_clearance_m": 0.0,
+    "max_robot_penetration_m": 0.0,
+    "max_cube_table_penetration_m": 0.00010775556778685677,
+    "first_grasp_time_s": null,
+    "first_lift_time_s": null,
+    "physics_samples": 100
+  },
+  "closed_loop_interface": {
+    "control_steps": 16,
+    "sim_time_s": 0.8000000000000006,
+    "action_slice": [
+      1,
+      9
+    ],
+    "seed": 60002
+  },
+  "reserved_evaluation_seeds_used": false,
+  "batched_closed_loop_interface": {
+    "episodes": 8,
+    "steps_per_episode": 16,
+    "seeds": [
+      60010,
+      60011,
+      60012,
+      60013,
+      60014,
+      60015,
+      60016,
+      60017
+    ],
+    "inference_batch_latency_ms": {
+      "mean": 744.071229999463,
+      "p50": 744.071229999463,
+      "p95": 873.8709255996582,
+      "batches": 2,
+      "batch_environments": 8
+    },
+    "native_worker_pipeline_passed": true
+  }
+}

@@ -1,6 +1,6 @@
 # so101_sim2real · 仿真环境、专家与示教数据
 
-SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 搭建并验证环境，P2 提供经过独立 100 初态验收的脚本专家，P3 已完成 200 条成功示教数据。策略训练等待后续授权。
+SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 搭建并验证环境，P2 提供经过独立 100 初态验收的脚本专家，P3 已完成 200 条成功示教数据。P4 基线训练已获授权，当前进展见 P4_REPORT.md。
 
 ## 场景与接口
 
@@ -128,3 +128,7 @@ with HDF5Demonstrations("datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5") 
 ```
 
 短批次采集的两个进程共享一张空闲渲染卡。数据、外网依赖和 GitHub 推送均在服务器执行。P3 重采完成后等待审查，P4 策略训练尚未启动。
+
+## P4 CNN 扩散策略基线
+
+使用最新柔和反光数据和原始 Stanford 网络组件。训练前数据、前向反向、小批量过拟合、断点恢复、独立物理判据和批量闭环接口均已通过。正式配置为 configs/p4_cnn_dp.yaml，训练与评测由 scripts/run_p4.py 连续执行；完整权重和原始结果保存在服务器 experiments/p4/。当前阶段报告见 [P4_REPORT.md](P4_REPORT.md)。

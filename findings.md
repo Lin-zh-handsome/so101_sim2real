@@ -51,3 +51,13 @@
 
 - Fresh selected-lighting formal run: 200/200 strict successes in 10 short workers, two concurrently on GPU 1; zero failed attempts or native interruptions. 27,763 actions, 27,963 observations, 55,926 images; full integrity passed. Dataset 454,021,748 bytes.
 - Formal fixed-random replay sample: 10/10 true success and consistency; max robot/cube/time/image error zero. Mean trajectory length 138.815 steps (6.94075 s), 4x4 initial-position coverage 16/16. Prior formal_v2 HDF5 remains intact.
+
+- Requested presentation samples recorded from current formal_soft_gloss_v1 saved actions: seed 51000 (X20.905/Y-6.598 cm, yaw104.593 deg, 7.00 s) and seed 51003 (X21.158/Y+1.017 cm, yaw130.502 deg, 6.95 s). Both strict-success replays have zero robot/cube/time/image error.
+- Three-view 768x352, 20 fps videos include initial coordinates/yaw, stage, measured lift/drop and final success captions. Entire videos decoded successfully (161/160 frames); server viewing check confirmed clear Chinese text and current balanced lighting.
+
+- P4 prompt references old e379302/formal_v2, while current published delivery is 4e1d57e/formal_soft_gloss_v1. Seed splits and action counts match, but image appearance differs.
+
+- User confirmed latest soft-gloss data for P4. Official Stanford source 5ba07ac6661db573af695b419a7947ecb704690f (MIT) retrieved directly by server; selected policy/network/EMA/normalizer modules copied unchanged into vendor/stanford_diffusion_policy. Use official constructor widths [256,512,1024] and timestep embedding256, both supported upstream defaults, with two independent ResNet18 encoders.
+
+- P4 preflight completed: 200 episode-boundary cases, 23,728 train and 2,635 validation windows, exact one-time /255 image conversion, batch64 forward/backward peak4,136,371,712 bytes. Official baseline has117,102,298 parameters. Small-batch fixed loss1.57350 ->0.156465 after200 updates. Resume next-loss difference0 and max trained-parameter difference3.73e-9.
+- Phase-independent monitor passed two saved physical expert replays and rejected a controlled goal-without-grasp episode despite environment success. Eight debug environments (60010-60017) ran16 real control steps each through the same batched evaluator; no formal evaluation seeds used.
