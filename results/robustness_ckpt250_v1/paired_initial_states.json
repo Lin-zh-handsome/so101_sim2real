@@ -1,0 +1,26 @@
+{
+  "wide_control": {
+    "max_settled_initial_xy_difference_m": 0.0
+  },
+  "wide_dim": {
+    "max_settled_initial_xy_difference_m": 0.0
+  },
+  "wide_bright": {
+    "max_settled_initial_xy_difference_m": 0.0
+  },
+  "wide_mass_10g": {
+    "max_settled_initial_xy_difference_m": 6.908219246648528e-09
+  },
+  "wide_mass_40g": {
+    "max_settled_initial_xy_difference_m": 6.908219246648528e-09
+  },
+  "wide_red": {
+    "max_settled_initial_xy_difference_m": 0.0
+  },
+  "wide_white": {
+    "max_settled_initial_xy_difference_m": 0.0
+  },
+  "wide_combined": {
+    "max_settled_initial_xy_difference_m": 6.908219246648528e-09
+  }
+}

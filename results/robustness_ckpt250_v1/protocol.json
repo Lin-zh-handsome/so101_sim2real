@@ -111,5 +111,7 @@
   "physical_criteria": "unchanged P4 independent monitor, including 2mm penetration exclusion",
   "reserved_53050_53099_used": false,
   "training_or_finetuning": false,
-  "evaluation_code_commit": "cb2e8c86c9d56dcea6d18334e2b99fc9d373a94d"
+  "evaluation_code_commit": "cb2e8c86c9d56dcea6d18334e2b99fc9d373a94d",
+  "pipeline_code_commit": "cc79eaf9b0fe870432e71bf4362d064c5d7d8cbc",
+  "physical_gpu_index": 1
 }
