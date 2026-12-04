@@ -97,6 +97,12 @@ def main():
                 writer.file.flush()
         counts={split:len(ids) for split,ids in writer.split_ids.items()}
         if counts!={"train":180,"validation":20}:raise RuntimeError(f"Incorrect final counts {counts}")
+        lookup={str(e["seed"]):e["episode_id"] for e in writer.entries}
+        for index,a in enumerate(attempts):
+            a["attempt"]=index
+            if str(a["accepted"]).lower()=="true":a["episode_id"]=lookup[str(a["seed"])]
+        manifest["first_collection_code_commit"]=manifest["code_commit"]
+        manifest["code_commit"]=manifest["assembly_code_commit"]
         manifest.update(episodes=writer.entries,split_counts=counts,total_actions=sum(e["actions"] for e in writer.entries),
                         total_observations=sum(e["observations"] for e in writer.entries),
                         collection_code_commits=sorted(set(e["source_commit"] for e in writer.entries)),

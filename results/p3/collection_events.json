@@ -1,0 +1,57 @@
+{
+  "technical_interruptions": 1,
+  "first_run": {
+    "status": "native_process_SIGSEGV",
+    "completed_attempts_recorded": 112,
+    "last_records": [
+      {
+        "attempt": "109",
+        "split": "train",
+        "seed": "51109",
+        "accepted": "True",
+        "episode_id": "episode_000109",
+        "control_steps": "139",
+        "completion_time_s": "6.949999999999874",
+        "failure_stage": "",
+        "failure": ""
+      },
+      {
+        "attempt": "110",
+        "split": "train",
+        "seed": "51110",
+        "accepted": "True",
+        "episode_id": "episode_000110",
+        "control_steps": "138",
+        "completion_time_s": "6.899999999999875",
+        "failure_stage": "",
+        "failure": ""
+      },
+      {
+        "attempt": "111",
+        "split": "train",
+        "seed": "51111",
+        "accepted": "True",
+        "episode_id": "episode_000111",
+        "control_steps": "139",
+        "completion_time_s": "6.949999999999874",
+        "failure_stage": "",
+        "failure": ""
+      }
+    ],
+    "file_size_bytes": 289696728,
+    "flushed_episode_groups": 112,
+    "free_disk_bytes": 727138643968,
+    "mem_available": [
+      "MemAvailable:   44142432 kB"
+    ]
+  },
+  "recovery": {
+    "recovered_complete_episodes": 112,
+    "new_episodes": 88,
+    "workers": 2,
+    "maximum_episodes_per_worker": 20,
+    "final_integrity_passed": true,
+    "final_replay_successes": 10
+  },
+  "note": "The in-flight expert outcome at native termination was not recorded; keep the process interruption separate from completed expert attempts."
+}

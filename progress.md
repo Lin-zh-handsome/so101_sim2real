@@ -65,3 +65,9 @@
 - Formal_v1 native process failure: SIGSEGV; 112 completed attempts logged before termination. Partial HDF5 and attempt logs preserved; native_interruption.json records available evidence. Switch execution to short isolated shards and log attempt starts before execution.
 
 - Recovery plan: retain the 112 completed HDF5 episodes with their original collection commit, append 88 missing episodes from short isolated workers, then validate and replay the complete merged file. Start/end attempt events are now written before each execution.
+
+- Formal data, full validation, 10 replay tests and requested distribution/coverage/sample figures all completed. Dataset exact size after manifest finalization: 515263636 bytes.
+- Expert control code and P2 scene/control/success criteria remain unchanged. Future test seeds 53000–53099 have not been executed. All data and artifacts remain server-side.
+
+- Prepared P3_REPORT.md, manifest, per-episode and attempt CSVs, pilot/formal validation, replay results, distribution/coverage figures and 3 sample contact sheets under results/p3/ (~0.95 MB). Large HDF5 stays server-side; no P3 experiment data copied locally.
+- Ready to publish the data interface and validated dataset documentation. P4 policy training has not started.

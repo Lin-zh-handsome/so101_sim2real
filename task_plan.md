@@ -52,9 +52,9 @@ P1 accepted. P2 implementation and final validation are complete and published; 
 ## P3 phases — authorized 2026-12-04
 12. Freeze schema/seeds, add pre-step recording and HDF5 dependency — complete
 13. Collect 10 pilot successes; full integrity and action replay checks — complete
-14. Commit collection code; collect 180 train + 20 validation successful episodes — in_progress
-15. Validate all data, randomly replay 10 formal episodes, statistics and sample images — pending
-16. P3_REPORT, manifest, GitHub source/numerics/samples; stop before P4 — pending
+14. Commit collection code; collect 180 train + 20 validation successful episodes — complete
+15. Validate all data, randomly replay 10 formal episodes, statistics and sample images — complete
+16. P3_REPORT, manifest, GitHub source/numerics/samples; stop before P4 — in_progress
 
 ## P3 frozen protocol
 - Keep P2 expert.py and control strategy unchanged. Record using an environment wrapper: observe/capture o_t before env.step, read actual clipped data.ctrl as action, append o_(t+1) after step. T actions, T+1 observations.

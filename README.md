@@ -1,6 +1,6 @@
-# so101_sim2real · P1 环境与 P2 专家控制器
+# so101_sim2real · 仿真环境、专家与示教数据
 
-SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 搭建并验证环境，P2 提供经过独立 100 初态验收的脚本专家。批量数据采集和策略训练等待后续授权。
+SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 搭建并验证环境，P2 提供经过独立 100 初态验收的脚本专家，P3 已完成 200 条成功示教数据。策略训练等待后续授权。
 
 ## 场景与接口
 
@@ -96,4 +96,31 @@ env = so101_sim2real.SO101PickPlaceEnv(
 .venv/bin/python scripts/verify_top_rotation.py
 ```
 
-逐回合数值记录位于 `results/p2/acceptance_top_cw90_31000_31099/`；完整三视角成功视频与单独标注的受控空抓诊断视频保留服务器 `artifacts/p2/videos_top_cw90/`。本阶段等待审查，不启动 P3 数据采集。
+逐回合数值记录位于 `results/p2/acceptance_top_cw90_31000_31099/`；完整三视角成功视频与单独标注的受控空抓诊断视频保留服务器 `artifacts/p2/videos_top_cw90/`。P2 已通过负责人验收；P3 数据采集结果见下文。
+
+## P3 示教数据
+
+已完成 200 条严格成功示教：180 训练、20 验证，共 27,763 个动作、27,963 个观测。每条保存 T+1 个观测与 T 个实际执行器动作，10 条随机回放全部成功且状态/时间一致。详情见 [P3_REPORT.md](P3_REPORT.md)。
+
+正式 HDF5（分层数据文件）保留服务器：`/home/hanjinwei/p1/so101_sim2real/datasets/p3/formal_v2/demonstrations.hdf5`，约 515 MB。清单、分布统计、样本截图与验收记录在 `results/p3/`。策略读取接口仅返回两路图像与六维状态，诊断物体真值单独保存。
+
+```python
+from so101_sim2real.dataset import HDF5Demonstrations
+with HDF5Demonstrations("datasets/p3/formal_v2/demonstrations.hdf5") as dataset:
+    train_ids = dataset.episode_ids("train")
+    episode = dataset.read_episode(train_ids[0])
+    transition = dataset.transition(train_ids[0], 0)
+```
+
+```bash
+.venv/bin/python scripts/check_demonstrations.py datasets/p3/formal_v2/demonstrations.hdf5 --report artifacts/p3/review_integrity.json
+.venv/bin/python scripts/replay_demonstrations.py datasets/p3/formal_v2/demonstrations.hdf5 --report artifacts/p3/review_replay.json
+```
+
+后续采集默认使用短批次隔离进程：
+
+```bash
+.venv/bin/python scripts/collect_demonstration_batches.py --output datasets/p3/new_run --workers 2 --episodes-per-worker 20
+```
+
+默认选一张空闲渲染卡，多个采集进程共享该卡；数据与联网操作均在服务器完成。P3 交付后等待审查，P4 策略训练尚未启动。
