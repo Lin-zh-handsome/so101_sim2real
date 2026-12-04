@@ -1,0 +1,115 @@
+{
+  "checkpoint": "/home/hanjinwei/p1/so101_sim2real/experiments/p4/cnn_dp_soft_gloss_seed0/checkpoints/epoch_250.pt",
+  "checkpoint_epoch": 250,
+  "checkpoint_selection": "preselected P4 best EMA; no selection on new tests",
+  "previous_selection_score": 0.98,
+  "scenarios": [
+    {
+      "id": "old_control",
+      "label": "原范围对照",
+      "config": "configs/robustness_ckpt250_v1/old_control.json"
+    },
+    {
+      "id": "wide_control",
+      "label": "扩大范围基准",
+      "config": "configs/robustness_ckpt250_v1/wide_control.json"
+    },
+    {
+      "id": "wide_dim",
+      "label": "扩大范围＋光照减弱40%",
+      "config": "configs/robustness_ckpt250_v1/wide_dim.json"
+    },
+    {
+      "id": "wide_bright",
+      "label": "扩大范围＋光照增强40%",
+      "config": "configs/robustness_ckpt250_v1/wide_bright.json"
+    },
+    {
+      "id": "wide_mass_10g",
+      "label": "扩大范围＋质量10克",
+      "config": "configs/robustness_ckpt250_v1/wide_mass_10g.json"
+    },
+    {
+      "id": "wide_mass_40g",
+      "label": "扩大范围＋质量40克",
+      "config": "configs/robustness_ckpt250_v1/wide_mass_40g.json"
+    },
+    {
+      "id": "wide_red",
+      "label": "扩大范围＋红色物块",
+      "config": "configs/robustness_ckpt250_v1/wide_red.json"
+    },
+    {
+      "id": "wide_white",
+      "label": "扩大范围＋白色物块",
+      "config": "configs/robustness_ckpt250_v1/wide_white.json"
+    },
+    {
+      "id": "wide_combined",
+      "label": "扩大范围＋强光＋40克＋白色",
+      "config": "configs/robustness_ckpt250_v1/wide_combined.json"
+    }
+  ],
+  "episodes_per_scenario": 50,
+  "total_episodes": 450,
+  "paired_seeds": [
+    85000,
+    85001,
+    85002,
+    85003,
+    85004,
+    85005,
+    85006,
+    85007,
+    85008,
+    85009,
+    85010,
+    85011,
+    85012,
+    85013,
+    85014,
+    85015,
+    85016,
+    85017,
+    85018,
+    85019,
+    85020,
+    85021,
+    85022,
+    85023,
+    85024,
+    85025,
+    85026,
+    85027,
+    85028,
+    85029,
+    85030,
+    85031,
+    85032,
+    85033,
+    85034,
+    85035,
+    85036,
+    85037,
+    85038,
+    85039,
+    85040,
+    85041,
+    85042,
+    85043,
+    85044,
+    85045,
+    85046,
+    85047,
+    85048,
+    85049
+  ],
+  "inference": "unchanged DDPM100, observation/prediction/action horizons2/16/8",
+  "parallel_scenarios": 2,
+  "batch_environments_per_scenario": 8,
+  "gpu_limit": 1,
+  "physical_criteria": "unchanged P4 independent monitor, including 2mm penetration exclusion",
+  "reserved_53050_53099_used": false,
+  "training_or_finetuning": false,
+  "evaluation_code_commit": "cb2e8c86c9d56dcea6d18334e2b99fc9d373a94d"
+}

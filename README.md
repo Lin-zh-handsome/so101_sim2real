@@ -133,6 +133,10 @@ with HDF5Demonstrations("datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5") 
 
 新版 configs/task_wide_v2.yaml 将方块随机位置扩展到X17～27厘米、Y-12～6厘米，面积为原来的3.03倍。边界54/54和独立随机100/100完整专家抓放通过，全部初态至少一路相机可见。见 [任务分布扩展报告](TASK_DISTRIBUTION_V2_REPORT.md)。新版正式数据采集与策略训练尚未启动。
 
+## 冻结策略泛化评测
+
+直接使用P4第250轮模型，比较扩大任务范围及光照、物块质量、颜色变化，共9组各50回合。运行协议、最终表格和曲线见 [ROBUSTNESS_REPORT.md](ROBUSTNESS_REPORT.md)。
+
 ## P4 卷积扩散策略基线
 
 已完成250轮训练及五个节点各50回合评测。最佳第250轮严格成功49/50（98%）。模型采用官方双路残差视觉编码器和条件一维去噪网络，完整权重与视频留在服务器。
