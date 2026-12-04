@@ -115,3 +115,6 @@
 
 - All required P4 preflight checks passed. Batch64 fits on one3090; eight-environment batched evaluation uses about0.52GB allocated model memory, allowing training/evaluation concurrency on the same card.
 - Formal run configured for latest soft-gloss data, seed0,250 epochs, EMA evaluations at50/100/150/200/250 on53000-53049. Last-state checkpoint every5 epochs and all five evaluation checkpoints retained. Source and preflight are ready to publish before launching training.
+
+- Formal pipeline started independently on the server (PID42621; training PID42623), GPU1 only. Confirmed first effective batch: loss1.157808, peak allocated4,560,985,088 bytes. Routine resource sampling is hourly.
+- Added final result exporter for loss/strict-success curves, all250 evaluation rows, best-checkpoint selection, matched-state representative videos, final P4_REPORT and direct server GitHub publication. This reporting step will run automatically after training and all required evaluations finish.

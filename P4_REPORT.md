@@ -1,10 +1,48 @@
-# P4 CNN Diffusion Policy baseline
+# P4 卷积扩散策略基线：运行进度
 
-Status: required preflight passed; formal seed-0 training is being launched. Final results will replace this progress report after250 epochs and all five50-episode evaluations.
+日期：2026-12-04（北京时间）
 
-- Dataset: latest selected soft-gloss200 episodes;180train/20validation.
-- Official ResNet18x2 + Conditional1D U-Net,117,102,298 parameters; DDPM100.
-- Horizons2/16/8; batch64; learning rate1e-4; EMA evaluation.
-- Full preflight evidence: results/p4/preflight.json.
-- One GPU, hourly resource sampling; all artifacts and networking on server.
-- No formal success rate has been measured yet.
+P3 已验收，P4 正式训练已在服务器启动。使用用户确认的最新柔和反光数据，当前尚未产生正式闭环成功率；完成250轮和全部五个评测节点后，本文件自动更新为最终报告。
+
+## 数据与训练方案
+
+- 数据：`datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5`，180条训练、20条验证。
+- 输入：两路128×128图像和六维关节状态；标签：六维绝对关节位置，单位弧度。
+- 模型：两路独立 ResNet18（18层残差网络）与 Conditional 1D U-Net（条件一维U形网络），共117,102,298个参数。
+- DDPM（去噪扩散概率模型）训练与推理均为100步；观测/预测/执行步长2/16/8。
+- 批量64，最大学习率1e-4，500步预热与余弦衰减，训练种子0，共250轮。
+- 第50、100、150、200、250轮使用 EMA（指数移动平均）权重，各评测固定初态53000～53049。
+- 默认一张3090，训练与8环境批量评测共用该卡；每小时记录资源状态。
+
+## 已完成的实际检查
+
+| 项目 | 实测 |
+|---|---|
+| 完整回合划分与首尾窗口 | 200回合边界检查通过；训练23,728窗口，验证2,635窗口 |
+| 图像缩放 | 原始8位图像只除以255一次，随后使用官方固定线性归一化 |
+| 批量64前向与反向 | 通过，预检查峰值显存3.85 GiB |
+| 200步小批量过拟合 | 固定验证损失1.57350降至0.156465 |
+| 训练状态恢复 | 下一步损失差0，参数最大差3.73×10^-9 |
+| 独立物理判据 | 两条已保存专家动作回放通过；没有抓取/抬升的目标区诊断被严格拒绝 |
+| 单环境闭环接口 | 实际执行16个控制步，使用预测动作索引[1:9] |
+| 8环境批量接口 | 调试初态60010～60017各执行16步，通过；未使用正式评测初态 |
+| 正式训练启动 | 首批损失1.1578，峰值已分配显存约4.25 GiB |
+
+检查记录见 [results/p4/preflight.json](results/p4/preflight.json)。批量接口使用未训练权重，检查结果不计入正式策略成功率。
+
+## 来源与恢复
+
+复用官方 [Stanford Diffusion Policy（扩散策略）](https://github.com/real-stanford/diffusion_policy) 提交 `5ba07ac6661db573af695b419a7947ecb704690f`，原网络组件未修改，MIT许可证随源码保存。
+
+使用上游类默认通道[256,512,1024]和256维扩散步嵌入，适配单张24GB显卡。视觉编码器使用组归一化和112×112训练裁剪，评测中心裁剪。
+
+每5轮保存完整训练恢复状态，五个评测节点模型全部保留。评测采用不超过8回合的独立原生进程分片，已完成分片支持恢复。物理评测不使用专家阶段标签，分别记录环境奖励成功、双侧夹持、真实抬升、搬运脱落、释放与严格成功。
+
+## 运行与交付
+
+```bash
+cd /home/hanjinwei/p1/so101_sim2real
+.venv/bin/python scripts/run_p4.py --config configs/p4_cnn_dp.yaml
+```
+
+当前后台任务已启动，上述命令用于恢复任务。训练权重、缓存、日志、动作轨迹和视频保存在服务器 `experiments/p4/cnn_dp_soft_gloss_seed0/`。完成后由结果导出脚本生成曲线、完整逐回合表、代表视频与最终报告，并从服务器同步轻量材料至GitHub。

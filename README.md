@@ -127,7 +127,7 @@ with HDF5Demonstrations("datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5") 
 .venv/bin/python scripts/collect_demonstration_batches.py --config configs/p3_soft_gloss.yaml --output datasets/p3/new_soft_gloss_run --workers 2 --episodes-per-worker 20
 ```
 
-短批次采集的两个进程共享一张空闲渲染卡。数据、外网依赖和 GitHub 推送均在服务器执行。P3 重采完成后等待审查，P4 策略训练尚未启动。
+短批次采集的两个进程共享一张空闲渲染卡。数据、外网依赖和 GitHub 推送均在服务器执行。P3 已验收，P4 正在使用新版数据训练，结果见下文。
 
 ## P4 CNN 扩散策略基线
 
