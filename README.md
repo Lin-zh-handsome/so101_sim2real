@@ -100,27 +100,31 @@ env = so101_sim2real.SO101PickPlaceEnv(
 
 ## P3 示教数据
 
-已完成 200 条严格成功示教：180 训练、20 验证，共 27,763 个动作、27,963 个观测。每条保存 T+1 个观测与 T 个实际执行器动作，10 条随机回放全部成功且状态/时间一致。详情见 [P3_REPORT.md](P3_REPORT.md)。
+已按用户确认的右侧视觉版本，采用保留适度反光的柔和光照，重新采集 **200 条严格成功示教**：180 条训练、20 条验证，共 27,763 个动作、27,963 个观测。200 次正式尝试全部成功，完整性检查通过，随机 10 条保存动作回放全部成功且状态、时间戳与图像一致。详情见 [P3_REPORT.md](P3_REPORT.md)。
 
-正式 HDF5（分层数据文件）保留服务器：`/home/hanjinwei/p1/so101_sim2real/datasets/p3/formal_v2/demonstrations.hdf5`，约 515 MB。清单、分布统计、样本截图与验收记录在 `results/p3/`。策略读取接口仅返回两路图像与六维状态，诊断物体真值单独保存。
+当前正式 HDF5（分层数据文件）保留服务器：
+
+`/home/hanjinwei/p1/so101_sim2real/datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5`
+
+文件约 454 MB。本轮清单、逐回合记录、分布统计、样本截图和验收记录位于 [results/p3_soft_gloss/](results/p3_soft_gloss/)。每条轨迹含 T+1 个观测、T 个实际执行器动作；物体真值和专家阶段仅保存为诊断元数据。
+
+正式视觉配置是 [configs/p3_soft_gloss.yaml](configs/p3_soft_gloss.yaml)，与已确认的右侧预览相同。后续使用本轮数据时，环境应加载该配置或数据清单中的完整配置。原始 `configs/p1.yaml` 和旧光照数据 `datasets/p3/formal_v2/` 保留；旧报告见 [results/p3/REPORT_original_lighting.md](results/p3/REPORT_original_lighting.md)。
 
 ```python
 from so101_sim2real.dataset import HDF5Demonstrations
-with HDF5Demonstrations("datasets/p3/formal_v2/demonstrations.hdf5") as dataset:
+
+with HDF5Demonstrations("datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5") as dataset:
     train_ids = dataset.episode_ids("train")
     episode = dataset.read_episode(train_ids[0])
     transition = dataset.transition(train_ids[0], 0)
 ```
 
 ```bash
-.venv/bin/python scripts/check_demonstrations.py datasets/p3/formal_v2/demonstrations.hdf5 --report artifacts/p3/review_integrity.json
-.venv/bin/python scripts/replay_demonstrations.py datasets/p3/formal_v2/demonstrations.hdf5 --report artifacts/p3/review_replay.json
+.venv/bin/python scripts/check_demonstrations.py datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5 --report artifacts/p3/review_integrity.json
+.venv/bin/python scripts/replay_demonstrations.py datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5 --report artifacts/p3/review_replay.json
+
+# 后续重新采集时指定当前视觉配置，并使用新的输出目录
+.venv/bin/python scripts/collect_demonstration_batches.py --config configs/p3_soft_gloss.yaml --output datasets/p3/new_soft_gloss_run --workers 2 --episodes-per-worker 20
 ```
 
-后续采集默认使用短批次隔离进程：
-
-```bash
-.venv/bin/python scripts/collect_demonstration_batches.py --output datasets/p3/new_run --workers 2 --episodes-per-worker 20
-```
-
-默认选一张空闲渲染卡，多个采集进程共享该卡；数据与联网操作均在服务器完成。P3 交付后等待审查，P4 策略训练尚未启动。
+短批次采集的两个进程共享一张空闲渲染卡。数据、外网依赖和 GitHub 推送均在服务器执行。P3 重采完成后等待审查，P4 策略训练尚未启动。

@@ -46,3 +46,8 @@
 - User clarified the goal is moderate natural reflection, not a fully matte surface. New optional p1_soft_gloss_preview.yaml restores nonzero material/light specularity at reduced overall illumination. Matched seed-51003 replay still strictly successful with zero physical-state/time deviation; top initial maximum 248/255 and mean RGB ~[142.16,147.05,151.96], with visible gentle highlights. Default P3 configuration/data unchanged.
 
 - User selected the right-side balanced soft-gloss preview and authorized a fresh 200-episode P3 collection. Both GPUs currently idle; use GPU 1 only with two short-lived collection workers. Default config merging needs to accept the lighting section stored in the new manifest for saved-action replay.
+
+- Selected-lighting pilot: 10/10 strict successes, 1381 actions/1391 observations; all 2782 images and all pre-step/control-label checks passed. All 10 saved-action replays succeeded with identical robot/cube states and timestamps.
+
+- Fresh selected-lighting formal run: 200/200 strict successes in 10 short workers, two concurrently on GPU 1; zero failed attempts or native interruptions. 27,763 actions, 27,963 observations, 55,926 images; full integrity passed. Dataset 454,021,748 bytes.
+- Formal fixed-random replay sample: 10/10 true success and consistency; max robot/cube/time/image error zero. Mean trajectory length 138.815 steps (6.94075 s), 4x4 initial-position coverage 16/16. Prior formal_v2 HDF5 remains intact.

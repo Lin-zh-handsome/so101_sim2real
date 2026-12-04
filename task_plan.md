@@ -81,9 +81,9 @@ P1 and P2 accepted. P3 completed and published; awaiting project-lead review bef
 
 ## P3 recollection — user selected right-side soft-gloss profile, 2026-12-04
 19. Promote selected lighting to a named collection config and pass it explicitly through collection workers/replay snapshots — complete
-20. Collect/check 10 separate pilot episodes under selected lighting — in_progress
-21. Fresh collection of 180 train +20 validation episodes in <=20-episode processes, two workers on one GPU — pending
-22. Full integrity checks, 10 stored-action replays and distribution/sample outputs — pending
-23. Update canonical P3 report/progress and push lightweight delivery to GitHub; stop before P4 — pending
+20. Collect/check 10 separate pilot episodes under selected lighting — complete
+21. Fresh collection of 180 train +20 validation episodes in <=20-episode processes, two workers on one GPU — complete
+22. Full integrity checks, 10 stored-action replays and distribution/sample outputs — complete
+23. Update canonical P3 report/progress and push lightweight delivery to GitHub; stop before P4 — complete
 - Preserve old formal_v2 dataset and previous results. New collection reuses predeclared seed pools for matched comparison; no expert/physics/camera/spawn changes. Every image is freshly observed during env.step execution.
 - Use configs/p3_soft_gloss.yaml explicitly. Leave legacy p1.yaml available so old manifests retain their recorded appearance; support optional lighting sections when loading a saved full config.

@@ -2,58 +2,71 @@
 
 日期：2026-12-04（北京时间）
 
-## 结论
+## 当前结论
 
-P3 已完成 **200 条严格成功示教轨迹**，按完整回合划分为 **180 条训练、20 条验证**。正式数据共 **27,763 个动作、27,963 个观测**，每条均保存 T 个动作和 T+1 个观测，包括最终观测。
+已按用户选定的右侧版本，使用 **适度反光的柔和光照**，重新执行并采集 **200 条严格成功示教轨迹**：180 条训练、20 条验证。新数据作为后续训练的当前版本，原始光照数据独立保留。
 
-全量结构、时间、动作与图像检查通过。预先固定规则随机抽取的 10 条正式轨迹，使用保存的实际动作回放，**10/10 真实成功，状态、物体位姿、时间戳与奖励/终止信号完全一致**。
+本轮全部 200 次正式采集成功，无失败或进程中断。全量检查通过；按预先固定规则随机抽取的 10 条正式轨迹，执行保存动作后全部真实成功，机器人状态、方块位姿、时间戳、奖励、终止信号与图像均一致。
 
-| 项目 | 实际结果 |
+| 项目 | 本轮实际结果 |
 |---|---:|
-| 训练/验证回合 | 180 / 20 |
-| 成功完成并纳入的数据回合 | 200 |
-| 已完成回合中的专家判据失败 | 0 |
-| 原生进程技术中断 | 1，已恢复 |
+| 训练 / 验证轨迹 | 180 / 20 |
+| 正式采集尝试 / 严格成功 | 200 / 200 |
+| 专家判据失败 / 技术中断 | 0 / 0 |
 | 动作 / 观测 | 27,763 / 27,963 |
-| 两路 RGB（红绿蓝）图像总数 | 55,926 |
-| 平均轨迹长度 | 138.815 控制步 |
-| 最短 / 最长轨迹 | 136 / 140 控制步，即 6.8 / 7.0 秒 |
-| 每步前置对齐检查 / 实际下发指令检查 | 各 27,763 次 |
-| 正式 HDF5（分层数据文件）大小 | 515,263,636 字节，约 515.3 MB |
+| 双相机 RGB（红绿蓝）图像 | 55,926 张 |
+| 动作前对齐 / 实际指令检查 | 各 27,763 次，通过 |
+| 平均轨迹长度 / 时长 | 138.815 步 / 6.94075 秒 |
+| 最短 / 最长时长 | 6.8 / 7.0 秒 |
+| 完整性检查 | 200 条全部通过，无缺帧或恒定空白帧 |
+| 正式保存动作回放 | 10/10 成功且一致 |
+| 正式文件大小 | 454,021,748 字节，约 454.0 MB |
 
-正式文件仅保存在服务器：
+当前 HDF5（分层数据文件）仅保存在服务器：
 
-`/home/hanjinwei/p1/so101_sim2real/datasets/p3/formal_v2/demonstrations.hdf5`
+`/home/hanjinwei/p1/so101_sim2real/datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5`
 
-## 固定条件与独立种子
+## 采用的视觉配置
 
-继续使用 P2 最终环境：白色机械臂外壳、黑色电机与方块、顶视画面顺时针 90°、双相机 128×128、20 Hz 控制、0.005 s 物理步长、六维绝对关节位置动作及原有严格成功判据。专家控制策略、物理参数与奖励未修改。
+正式配置为 [configs/p3_soft_gloss.yaml](configs/p3_soft_gloss.yaml)，与用户确认的右侧 `p1_soft_gloss_preview.yaml` 参数相同。桌面、塑料外壳和黑色电机保留适度高光，降低整体过曝。
 
-| 集合 | 实际使用的种子 | 回合数 |
+| 光照项 | 数值 |
+|---|---|
+| 相机补光：环境 / 漫反射 / 镜面反射 | 0.28 / 0.10 / 0.12，各 RGB 通道相同 |
+| 主光：漫反射 / 镜面反射 | 0.55 / 0.35，各 RGB 通道相同 |
+| 主光方向 | (-0.35, 0.15, -1.0)，定向光 |
+| 外壳镜面系数 / 光泽度 | 0.25 / 0.25 |
+| 电机镜面系数 / 光泽度 | 0.35 / 0.40 |
+| 桌面镜面系数 / 光泽度 | 0.30 / 0.25 |
+
+保持白色机械臂外壳、黑色电机和黑色方块，顶视画面顺时针 90°，两路相机均为 128×128。机械臂控制器、碰撞几何、质量、摩擦、随机范围、相机位姿、20 Hz 控制、0.005 秒物理步长、六维绝对关节动作及严格成功判据均沿用 P2。
+
+本轮是重新执行专家并观察得到的数据，未复制旧版图像或混入旧版轨迹。光照固定，无域随机化。
+
+旧 `configs/p1.yaml` 保留原始外观以兼容历史记录。采集新版时必须显式指定新版配置；回放脚本自动从数据清单恢复完整配置。配置加载支持清单中的可选光照字段。
+
+## 固定种子与初态覆盖
+
+| 集合 | 实际使用种子 | 轨迹数 |
 |---|---|---:|
-| 试验轨迹 | 50000～50009 | 10，独立保存 |
+| 独立试采 | 50000～50009 | 10 |
 | 正式训练集 | 51000～51179 | 180 |
 | 正式验证集 | 52000～52019 | 20 |
-| 未来闭环测试 | 53000～53099 | 100 个保留种子，本阶段未执行 |
+| 未来闭环测试 | 53000～53099 | 保留，本阶段未执行 |
 
-备用种子在采集前固定，本次未使用；所有集合与 P2 验收种子 31000～31099 分离。完整主种子、备用种子、配置与实际回合索引保存在 `manifest.json`（数据清单）中。训练与验证以完整回合分组。
+沿用原先冻结的种子集合，便于比较光照版本；所有集合与 P2 验收种子 31000～31099 分离。备用种子未使用。训练和验证按完整回合划分。
 
-初始位置与朝向仍按原环境均匀采样。实测初态范围：X=18.007～24.999 cm，Y=-6.986～1.500 cm，旋转角=-179.680°～178.590°。预设工作区的 4×4 网格中，16 格均有样本。光照、相机位姿、质量与摩擦参数保持固定。
+初始位置与朝向仍均匀采样：X 范围 18～25 cm，Y 范围 -7～1.5 cm，旋转角范围 -180°～180°。实际样本覆盖 X=18.007～24.999 cm，Y=-6.986～1.500 cm，旋转角=-179.680°～178.590°；工作区 4×4 网格的 16 格均有样本。
 
-## 观测与动作时间对齐
+## 数据接口与时间对齐
 
-`expert.py` 保持 P2 版本。新增 `RecordingSO101Env`（采集环境封装）在环境接口处记录：
+`expert.py` 未修改。所有实际动作经 `env.step(action)`（环境单步控制接口）执行，物体运动由物理接触产生。
 
-1. 执行动作前，保存并核对当前 `o_t`（观测）、仿真时间和关节状态。
-2. 调用原有 `env.step(a_t)`（单步控制接口）。
-3. 从按名称取得的执行器 `data.ctrl`（实际控制指令）读取限幅后动作，记录奖励及终止信号。
-4. 追加 `o_(t+1)`（下一时刻观测），保留最后的 `o_T`（最终观测）。
+`RecordingSO101Env`（采集环境封装）在动作前保存并核对 `o_t`（当前观测），再执行动作，读取按名称取得的实际执行器 `data.ctrl`（限幅后控制指令），然后追加 `o_(t+1)`（下一观测）。不使用执行后的视频回调采集动作标签。
 
-采集不使用原有执行后的视频回调。动作以 float64（64 位浮点数）保存，保留实际执行器指令精度；机器人观测保持 float32（32 位浮点数）。
+每条轨迹保存 T 个动作和 T+1 个观测，包含最终观测。动作以 float64（64 位浮点数）保存，六个关节均以弧度表示；机器人观测为 float32（32 位浮点数）。
 
-例：回合 `episode_000000` 的夹紧阶段，第 50 步实际夹爪动作是 **-0.174529999 rad**，下一时刻实测夹爪位置是 **0.090498745 rad**。方块阻挡使实测开度与闭合指令不同，动作标签保留的是实际下发指令。
-
-## HDF5 结构与读取
+例如，训练回合 0 第 50 步实际夹爪指令为 -0.174529999 rad，下一时刻实测开度为 0.090498745 rad。动作标签保存实际指令。
 
 ```text
 /episodes/episode_000000/
@@ -61,93 +74,74 @@ P3 已完成 **200 条严格成功示教轨迹**，按完整回合划分为 **18
   observations/wrist_rgb     (T+1,128,128,3), uint8
   observations/robot_state   (T+1,6), float32，弧度
   observations/timestamp     (T+1,), float64，秒
-  actions                    (T,6), float64，限幅后绝对关节目标，弧度
+  actions                    (T,6), float64，绝对关节位置指令
   rewards                    (T,), float32
   terminated                 (T,), bool（布尔值）
   truncated                  (T,), bool
-  diagnostics/               物体位姿、阶段、接触力及物理监测数据
-/splits/train                180个回合编号
-/splits/validation           20个回合编号
+  diagnostics/               方块真值、专家阶段和接触/物理监测数据
+/splits/train                180 个回合编号
+/splits/validation           20 个回合编号
 ```
 
-图像采用 gzip（无损压缩）一级压缩。单个正式文件独立包含全部 200 条轨迹及划分索引；源分片路径仅用于溯源。
+图像采用 gzip（无损压缩）一级压缩。策略读取器 `HDF5Demonstrations`（示教数据读取器）仅返回两路图像和六维机器人状态作为策略观测，时间戳单独返回；物体真值和专家阶段保存在诊断元数据中。
 
-`HDF5Demonstrations`（回合读取器）的策略观测键固定为 `top_rgb`、`wrist_rgb`、`robot_state`；时间戳单独返回，诊断真值不进入策略输入。`transition()`（转移读取接口）按同一回合返回当前观测、动作、奖励、下一观测及终止信号。
+## 实际验收
 
-## 全量完整性与回放验收
+先独立采集并检查 10 条试验轨迹：10/10 严格成功，1,381 个动作、1,391 个观测、2,782 张图像全部通过检查，10 条保存动作回放全部成功。机器人状态、方块位姿和时间戳误差均为零。试采有极少像素出现 1/255 差异，最大逐回合平均差异为 7.2661×10^-8 个色阶，符合原先固定的图像容差。
 
-完整性脚本读取了全部 55,926 幅 RGB 图像，检查全部轨迹尺寸、类型、有限数值、20 Hz 时间间隔、动作范围、传感器时间戳、终止信号及 P2 严格成功状态。没有结构错误、缺帧或恒定空白帧。
+正式采集采用 10 个不超过 20 回合的独立进程，最多两个进程共用 GPU（图形处理器）1，仅占用一张卡。采集与合并耗时约 48.68 秒，无中断。
 
-正式回放采用采集前固定的选择规则：随机数种子 54000，分层随机抽取 9 条训练轨迹、1 条验证轨迹。回放直接执行 HDF5 中的保存动作。
+完整性脚本读取所有 200 条轨迹和全部图像，检查尺寸、类型、有限数值、0.05 秒时间间隔、动作范围、传感器时间对齐、终止信号及严格成功属性，结果全部通过。
 
-| 回合编号 | 初态种子 | 划分 | 任务回放 | 最大状态误差 / rad |
-|---|---:|---|---|---:|
-| episode_000143 | 51143 | 训练 | 通过 | 0 |
-| episode_000071 | 51071 | 训练 | 通过 | 0 |
-| episode_000160 | 51160 | 训练 | 通过 | 0 |
-| episode_000178 | 51178 | 训练 | 通过 | 0 |
-| episode_000086 | 51086 | 训练 | 通过 | 0 |
-| episode_000153 | 51153 | 训练 | 通过 | 0 |
-| episode_000057 | 51057 | 训练 | 通过 | 0 |
-| episode_000148 | 51148 | 训练 | 通过 | 0 |
-| episode_000130 | 51130 | 训练 | 通过 | 0 |
-| episode_000183 | 52003 | 验证 | 通过 | 0 |
+正式回放使用原先固定的随机数种子 54000，抽取 9 条训练轨迹和 1 条验证轨迹：
 
-实测最大机器人状态误差 **0 rad**、物体位姿误差 **0**、时间戳误差 **0 s**；所有奖励及终止信号一致。回放图像最大差异 **1/255**，最大回合平均差异 **3.63e-07/255**。采集前已固定图像检查容差为单通道最多 1/255、回合平均不超过 1e−5/255；状态、位姿、时间与信号独立严格检查。
+`51143, 51071, 51160, 51178, 51086, 51153, 51057, 51148, 51130, 52003`
 
-试验阶段 10 条轨迹先完成全量检查与全部动作回放，物理状态误差为 0。试验中的像素末位差异与判据调整记录保留在试验报告中。
+10/10 真实成功且一致；机器人状态、方块位姿、时间戳及全部回放图像的最大绝对差异均为零，奖励与终止信号全部匹配。严格成功要求真实双侧夹持并抬升至少 20 mm 持续至少 0.20 秒，搬运不脱落，放置释放后完成撤离且环境成功。
 
-## 中断恢复与代码版本
+逐回合结果、全部尝试、完整性与回放记录见 [results/p3_soft_gloss/](results/p3_soft_gloss/)。
 
-首版长进程在完成 112 条成功轨迹后发生原生段错误，库内原因未确认。已保留该运行的部分文件和尝试记录；112 个完整、已刷写回合可读。后续使用每进程最多 20 回合的独立进程，两进程共享本次选定的单张渲染卡，补采剩余 68 条训练和 20 条验证轨迹，再合并为正式文件。
+## 分布图与样本
 
-恢复后的全部 200 条轨迹重新通过完整性检查，随机回放同时覆盖了恢复回合和补采回合。原生中断与已完成回合的专家成功/失败分别记录，中断时尚未完成的专家结果不作推定。
+已重新生成动作、机器人状态、长度、初始位置和朝向统计。归一化统计仅使用训练集动作时刻的状态和动作，验证集不参与拟合。
 
-原始记录回合保留采集代码版本 `c7853ea`，补采回合保留 `6a01643`；各回合属性和清单均记录完整代码提交号、来源文件与来源回合。专家基线为已验收提交 `244cbf2`，控制策略未调整。全部已完成采集尝试及技术事件见 `attempts.csv`（尝试表）与 `collection_events.json`（运行事件）。
+![动作分布](results/p3_soft_gloss/figures/action_distributions.png)
 
-## 分布统计与样本截图
+![机器人状态分布](results/p3_soft_gloss/figures/state_distributions.png)
 
-已输出六个关节的动作分布、机器人状态分布、轨迹长度、初始位置及朝向覆盖图。训练集和验证集分别统计。`normalization_train_only.json`（仅训练集归一化统计）使用训练回合在动作时刻的观测与动作计算，验证集不参与拟合。
+![轨迹与初态覆盖](results/p3_soft_gloss/figures/trajectory_and_coverage.png)
 
-![动作分布](results/p3/figures/action_distributions.png)
+样本图每行左侧为顶视、右侧为腕部，依次为初始、真实抬升、最终观测：
 
-![机器人状态分布](results/p3/figures/state_distributions.png)
+![当前光照训练样本](results/p3_soft_gloss/samples/sample_episode_000000.png)
 
-![轨迹与初态覆盖](results/p3/figures/trajectory_and_coverage.png)
+另提供第二个训练样本和验证样本，见同目录。
 
-样本图每行左侧为顶视、右侧为腕部，依次展示初始观测、真实抬升和最终观测：
+## 版本、存放位置与运行命令
 
-![训练样本](results/p3/samples/sample_episode_000000.png)
-
-另提供第二个训练样本和一个验证样本，详见 `results/p3/samples/`。
-
-## 交付与运行命令
-
-源码与轻量级验收资料已上传 GitHub；大型 HDF5 与原始运行文件保留服务器。
+本轮全部采集与合并代码提交：`e6b7c7e274fe65a139ec8fc6e0ad6f92d502f854`。清单包含完整环境配置、专家配置、种子、划分、运行设备、每条轨迹来源及代码版本。
 
 | 内容 | 路径 |
 |---|---|
-| 采集封装、HDF5 写入与读取 | `so101_sim2real/dataset.py` |
-| 短批次采集与合并 | `scripts/collect_demonstration_batches.py` |
-| 单工作进程采集 | `scripts/collect_demonstrations.py` |
-| 全量检查 / 保存动作回放 | `scripts/check_demonstrations.py`、`replay_demonstrations.py` |
-| 统计与样本截图 | `scripts/analyze_demonstrations.py` |
-| 冻结种子及数据协议 | `configs/p3_collection.json` |
-| 清单、逐回合表、统计与验收结果 | `results/p3/` |
-| 正式 HDF5 | `datasets/p3/formal_v2/demonstrations.hdf5` |
-| 独立试验数据 | `datasets/p3/pilot_v1/` |
+| 当前正式数据 | `datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5` |
+| 本轮独立试采 | `datasets/p3/pilot_soft_gloss_v1/` |
+| 原始光照数据，独立保留 | `datasets/p3/formal_v2/demonstrations.hdf5` |
+| 原始光照轻量记录与历史报告 | `results/p3/` |
+| 本轮清单、尝试、逐回合表、统计与检查结果 | `results/p3_soft_gloss/` |
+| 本轮服务器原始日志和检查输出 | `artifacts/p3/soft_gloss_recollection/` |
+| 正式配置 / 冻结种子协议 | `configs/p3_soft_gloss.yaml` / `configs/p3_collection.json` |
+
+大型数据和原始日志保存在服务器；GitHub 同步源码、配置、报告、数值记录、统计图与样本截图。外网操作由服务器直接完成。
 
 ```bash
 cd /home/hanjinwei/p1/so101_sim2real
-.venv/bin/python scripts/check_demonstrations.py datasets/p3/formal_v2/demonstrations.hdf5 --report artifacts/p3/review_integrity.json
-.venv/bin/python scripts/replay_demonstrations.py datasets/p3/formal_v2/demonstrations.hdf5 --report artifacts/p3/review_replay.json
-.venv/bin/python scripts/analyze_demonstrations.py datasets/p3/formal_v2/demonstrations.hdf5 --output artifacts/p3/review_statistics
+
+# 再次采集需使用新的输出目录
+.venv/bin/python scripts/collect_demonstration_batches.py --config configs/p3_soft_gloss.yaml --output datasets/p3/new_soft_gloss_run --workers 2 --episodes-per-worker 20
+
+.venv/bin/python scripts/check_demonstrations.py datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5 --report artifacts/p3/review_soft_gloss_integrity.json
+.venv/bin/python scripts/replay_demonstrations.py datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5 --report artifacts/p3/review_soft_gloss_replay.json
+.venv/bin/python scripts/analyze_demonstrations.py datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5 --output artifacts/p3/review_soft_gloss_statistics
 ```
 
-重新采集时使用新的输出目录：
-
-```bash
-.venv/bin/python scripts/collect_demonstration_batches.py --output datasets/p3/new_run --workers 2 --episodes-per-worker 20
-```
-
-本阶段未训练策略网络或接入 DSRL。P3 数据与验收材料交付后，等待负责人审查并下达 P4。
+P3 本轮重采和检查已完成，等待负责人审查。未开始 P4 策略训练或 DSRL。

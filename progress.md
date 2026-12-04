@@ -89,3 +89,11 @@
 - Continuing the existing file-based plan. Preserve prior datasets/results, promote the accepted lighting profile to an explicit collection config, then recollect and validate 180/20 episodes on the server. GitHub synchronization is authorized after completion.
 
 - Added configs/p3_soft_gloss.yaml with exactly the accepted preview lighting; collection --config now propagates to all workers and the saved config is loadable for replay. Expert, physical parameters, seed pools and camera poses unchanged. Starting 10 separate pilot episodes before the fresh formal collection.
+
+- The selected-lighting pilot passed full integrity and all 10 stored-action replays. Starting a fresh formal_soft_gloss_v1 run from all 200 primary formal seeds, without copying old image data; two <=20-episode workers share GPU 1.
+
+- Completed fresh soft-gloss formal collection and all required data checks: 180 train +20 validation, 200/200 strict successes, zero collection failures/interruption. All 55,926 images read successfully; 27,763 pre-step and actual-control checks passed.
+- Completed 10 fixed-random stored-action replays: all succeeded, all recorded physical states/time/reward/signals/images match. Rebuilt distribution figures, samples and training-only normalization statistics.
+- Finalized P3_REPORT.md and README for current formal_soft_gloss_v1 data, archived the original-lighting report beside its numerical records, and prepared results/p3_soft_gloss for direct server-to-GitHub publication. Old data retained; no P4 training or DSRL started.
+
+- P3 selected-lighting recollection, full checks, replay validation and all lightweight deliverables are complete. This delivery publishes the new canonical dataset report, manifests, numeric records and sample figures; the 454 MB HDF5 stays on the server. Stop here pending P4 review.

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "episodes": 10,
+  "split_counts": {
+    "pilot": 10
+  },
+  "actions": 1381,
+  "observations": 1391,
+  "rgb_images_read": 2782,
+  "constant_image_frames": 0,
+  "pre_step_alignment_checks": 1381,
+  "actual_clipped_control_checks": 1381,
+  "unique_seeds": 10,
+  "errors": []
+}
