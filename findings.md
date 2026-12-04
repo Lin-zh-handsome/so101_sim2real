@@ -61,3 +61,15 @@
 
 - P4 preflight completed: 200 episode-boundary cases, 23,728 train and 2,635 validation windows, exact one-time /255 image conversion, batch64 forward/backward peak4,136,371,712 bytes. Official baseline has117,102,298 parameters. Small-batch fixed loss1.57350 ->0.156465 after200 updates. Resume next-loss difference0 and max trained-parameter difference3.73e-9.
 - Phase-independent monitor passed two saved physical expert replays and rejected a controlled goal-without-grasp episode despite environment success. Eight debug environments (60010-60017) ran16 real control steps each through the same batched evaluator; no formal evaluation seeds used.
+
+## DSRL paper discussion — 2026-12-04 (design only)
+
+- Read the user-provided local PDF, "Steering Your Diffusion Policy with Latent Space Reinforcement Learning", arXiv:2506.15799v2. No PDF upload/download or new experiment was needed.
+- Section5.4, Table2, printed page8: the single-task Franka cube-to-bowl example trains the base policy on10 human demonstrations; evaluation is2/10 before steering and9/10 afterward, after3500 online steps (about40 episodes). This is a particular setup, not a universal requirement to use10 demos.
+- Sections3–4, pages4–5: freeze the base diffusion policy and optimize its initial-noise distribution through a separate RL actor. DDIM provides a deterministic mapping for fixed observation/noise. Current P4 evaluation uses100-step stochastic DDPM, so a DSRL-compatible deterministic-sampling baseline must be evaluated separately before interpreting remaining improvement room.
+- AppendixC.1, pages20–21: online experiments use DDIM; inference steps vary by task (e.g.8 for Robomimic Lift/Can/Square,100 for Transport,5 for Gym). Do not claim one universal inference-step count.
+- Limitations, page18: highly concentrated behavior from narrow data can reduce available steering choices. Reducing demonstrations does not itself guarantee a useful DSRL base policy.
+- User hypothesizes that the current task is easy and/or180 expert episodes are abundant. Latest known200-epoch score48/50 (96%) leaves4 observed percentage points on that particular evaluation set. This does not establish which cause dominates.
+- Discussion proposal: retain the180-demo reference; first assess the same frozen model with deterministic sampling and latent-noise sensitivity, then compare predeclared10/50/180 subsets under consistent training/selection rules on the same task. If low-data bases also saturate, design task-difficulty variants separately. No few-demo retraining, task change, or P5 RL launch has been authorized by this discussion.
+
+- P4 completed250 epochs and all250 fixed-seed evaluation episodes. Best epoch250 strict success49/50; grasp100.0%, lift100.0%. Peak training allocation4.67GiB on one3090.

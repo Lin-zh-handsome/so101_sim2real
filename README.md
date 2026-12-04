@@ -1,6 +1,6 @@
 # so101_sim2real · 仿真环境、专家与示教数据
 
-SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 搭建并验证环境，P2 提供经过独立 100 初态验收的脚本专家，P3 已完成 200 条成功示教数据。P4 基线训练已获授权，当前进展见 P4_REPORT.md。
+SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 搭建并验证环境，P2 提供经过独立 100 初态验收的脚本专家，P3 已完成 200 条成功示教数据。P4 已完成基线训练与闭环评测，结果见 P4_REPORT.md。
 
 ## 场景与接口
 
@@ -133,6 +133,8 @@ with HDF5Demonstrations("datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5") 
 
 新版 configs/task_wide_v2.yaml 将方块随机位置扩展到X17～27厘米、Y-12～6厘米，面积为原来的3.03倍。边界54/54和独立随机100/100完整专家抓放通过，全部初态至少一路相机可见。见 [任务分布扩展报告](TASK_DISTRIBUTION_V2_REPORT.md)。新版正式数据采集与策略训练尚未启动。
 
-## P4 CNN 扩散策略基线
+## P4 卷积扩散策略基线
 
-使用最新柔和反光数据和原始 Stanford 网络组件。训练前数据、前向反向、小批量过拟合、断点恢复、独立物理判据和批量闭环接口均已通过。正式配置为 configs/p4_cnn_dp.yaml，训练与评测由 scripts/run_p4.py 连续执行；完整权重和原始结果保存在服务器 experiments/p4/。当前阶段报告见 [P4_REPORT.md](P4_REPORT.md)。
+已完成250轮训练及五个节点各50回合评测。最佳第250轮严格成功49/50（98%）。模型采用官方双路残差视觉编码器和条件一维去噪网络，完整权重与视频留在服务器。
+
+详见 [P4_REPORT.md](P4_REPORT.md) 和 [results/p4/](results/p4/)。使用 configs/p4_cnn_dp.yaml 和 scripts/run_p4.py 可恢复原任务；已有分片不会重复评测。

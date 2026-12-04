@@ -1,0 +1,242 @@
+{
+  "config": {
+    "dataset": "datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5",
+    "output": "experiments/p4/cnn_dp_soft_gloss_seed0",
+    "seed": 0,
+    "model": {
+      "observation_horizon": 2,
+      "prediction_horizon": 16,
+      "action_horizon": 8,
+      "diffusion_train_steps": 100,
+      "diffusion_inference_steps": 100,
+      "down_dims": [
+        256,
+        512,
+        1024
+      ],
+      "diffusion_step_embed_dim": 256,
+      "crop_shape": [
+        112,
+        112
+      ],
+      "visual_encoder": "resnet18",
+      "pretrained_weights": null,
+      "share_rgb_model": false,
+      "group_norm": true
+    },
+    "training": {
+      "epochs": 250,
+      "batch_size": 64,
+      "learning_rate": 0.0001,
+      "betas": [
+        0.95,
+        0.999
+      ],
+      "weight_decay": 1e-06,
+      "warmup_steps": 500,
+      "lr_schedule": "cosine",
+      "num_workers": 4,
+      "torch_threads": 4,
+      "precision": "float32",
+      "allow_tf32": true,
+      "checkpoint_every_epochs": 5,
+      "ema_power": 0.75
+    },
+    "evaluation": {
+      "epochs": [
+        50,
+        100,
+        150,
+        200,
+        250
+      ],
+      "seeds": [
+        53000,
+        53001,
+        53002,
+        53003,
+        53004,
+        53005,
+        53006,
+        53007,
+        53008,
+        53009,
+        53010,
+        53011,
+        53012,
+        53013,
+        53014,
+        53015,
+        53016,
+        53017,
+        53018,
+        53019,
+        53020,
+        53021,
+        53022,
+        53023,
+        53024,
+        53025,
+        53026,
+        53027,
+        53028,
+        53029,
+        53030,
+        53031,
+        53032,
+        53033,
+        53034,
+        53035,
+        53036,
+        53037,
+        53038,
+        53039,
+        53040,
+        53041,
+        53042,
+        53043,
+        53044,
+        53045,
+        53046,
+        53047,
+        53048,
+        53049
+      ],
+      "batch_environments": 8,
+      "max_steps": 400,
+      "parallel_with_training": true,
+      "grasp_contact_force_N": 0.02,
+      "grasp_hold_s": 0.1,
+      "lift_clearance_m": 0.02,
+      "lift_hold_s": 0.2,
+      "drop_grace_s": 0.15,
+      "severe_penetration_m": 0.002
+    }
+  },
+  "dataset": "/home/hanjinwei/p1/so101_sim2real/datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5",
+  "dataset_code_commit": "e6b7c7e274fe65a139ec8fc6e0ad6f92d502f854",
+  "environment_config": {
+    "physics": {
+      "timestep": 0.005,
+      "control_hz": 20
+    },
+    "episode": {
+      "max_steps": 400,
+      "settle_steps": 100
+    },
+    "image": {
+      "width": 128,
+      "height": 128
+    },
+    "robot": {
+      "home": [
+        0.0,
+        -0.6,
+        0.6,
+        1.2,
+        0.0,
+        1.0
+      ],
+      "gripper_open": 1.0,
+      "gripper_closed": -0.17453,
+      "release_threshold": 0.65
+    },
+    "scene": {
+      "table_top": -0.004,
+      "cube_size": 0.025,
+      "cube_mass": 0.02,
+      "spawn_x": [
+        0.18,
+        0.25
+      ],
+      "spawn_y": [
+        -0.07,
+        0.015
+      ],
+      "target_xy": [
+        0.2,
+        0.09
+      ],
+      "target_radius": 0.035
+    },
+    "camera": {
+      "top_pos": [
+        0.16,
+        0.0,
+        0.62
+      ],
+      "top_fovy": 45,
+      "top_quat": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ]
+    },
+    "reward": {
+      "stable_seconds": 0.5,
+      "linear_speed": 0.01,
+      "angular_speed": 0.2,
+      "support_tolerance": 0.003
+    },
+    "lighting": {
+      "headlight_ambient": [
+        0.28,
+        0.28,
+        0.28
+      ],
+      "headlight_diffuse": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "headlight_specular": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "key_diffuse": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "key_specular": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "key_direction": [
+        -0.35,
+        0.15,
+        -1.0
+      ],
+      "key_directional": true,
+      "matte_materials": false,
+      "material_specular": 0.25,
+      "material_shininess": 0.25,
+      "motor_specular": 0.35,
+      "motor_shininess": 0.4,
+      "table_specular": 0.3,
+      "table_shininess": 0.25
+    }
+  },
+  "normalization_fit_episodes": 180,
+  "train_windows": 23728,
+  "validation_windows": 2635,
+  "batches_per_epoch": 371,
+  "total_optimizer_steps": 92750,
+  "parameter_count": 117102298,
+  "trainable_parameter_count": 117102214,
+  "vision_parameter_count": 22353024,
+  "unet_parameter_count": 94749190,
+  "device": "NVIDIA GeForce RTX 3090",
+  "cuda_visible_devices": "1",
+  "packages": {
+    "torch": "2.6.0+cu126",
+    "torchvision": "0.21.0+cu126",
+    "diffusers": "0.32.2",
+    "mujoco": "3.17.0",
+    "numpy": "2.5.5"
+  },
+  "source_commit": "19ccfe4cc96ca26e0ca0f0e146961b30b966aa1c"
+}

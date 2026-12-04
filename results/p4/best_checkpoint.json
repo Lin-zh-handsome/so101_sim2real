@@ -1,0 +1,6 @@
+{
+  "epoch": 250,
+  "strict_success_rate": 0.98,
+  "checkpoint": "/home/hanjinwei/p1/so101_sim2real/experiments/p4/cnn_dp_soft_gloss_seed0/checkpoints/epoch_250.pt",
+  "selection": "maximum strict success on the fixed 50-episode evaluation set; earliest epoch breaks ties"
+}

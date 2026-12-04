@@ -1,0 +1,24 @@
+[
+  {
+    "seed": 53000,
+    "epoch": 250,
+    "strict_success": true,
+    "path": "/home/hanjinwei/p1/so101_sim2real/experiments/p4/cnn_dp_soft_gloss_seed0/videos/best_epoch_250_seed_53000.mp4",
+    "frames": 155,
+    "fps": 20,
+    "size_bytes": 795569,
+    "max_robot_state_error_rad": 0.0,
+    "max_cube_pose_error": 0.0
+  },
+  {
+    "seed": 53006,
+    "epoch": 250,
+    "strict_success": false,
+    "path": "/home/hanjinwei/p1/so101_sim2real/experiments/p4/cnn_dp_soft_gloss_seed0/videos/best_epoch_250_seed_53006.mp4",
+    "frames": 164,
+    "fps": 20,
+    "size_bytes": 814705,
+    "max_robot_state_error_rad": 0.0,
+    "max_cube_pose_error": 0.0
+  }
+]

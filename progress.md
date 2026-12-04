@@ -118,3 +118,7 @@
 
 - Formal pipeline started independently on the server (PID42621; training PID42623), GPU1 only. Confirmed first effective batch: loss1.157808, peak allocated4,560,985,088 bytes. Routine resource sampling is hourly.
 - Added final result exporter for loss/strict-success curves, all250 evaluation rows, best-checkpoint selection, matched-state representative videos, final P4_REPORT and direct server GitHub publication. This reporting step will run automatically after training and all required evaluations finish.
+
+- Reviewed the supplied DSRL paper for the user's low-data/task-difficulty discussion. Recorded paper-specific10-demo evidence, deterministic-sampling requirements and steering limitations in findings.md. Existing180-demo baseline is retained; no additional training or RL jobs were started.
+
+- P4 training/evaluation finished; all five checkpoints retained. Prepared losses, closed-loop curves, complete per-episode records, representative saved-action videos and P4_REPORT. Best epoch250: 49/50 strict successes. Large artifacts remain server-side; this final delivery publishes only lightweight evidence.

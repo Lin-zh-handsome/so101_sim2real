@@ -100,8 +100,8 @@ P1 and P2 accepted. P3 completed and published; awaiting project-lead review bef
 27. Episode-safe dataset windows, training-only normalization and official CNN/U-Net integration — complete
 28. Phase-independent physical evaluator and resumable train/evaluation scheduling — complete
 29. Required data/forward/minibatch-overfit/closed-loop interface checks — complete
-30. Seed0 training: 250 epochs; EMA evaluation at 50/100/150/200/250 on 53000-53049 — in_progress
-31. Loss/closed-loop curves, per-episode records, videos, P4_REPORT and lightweight publication — pending
+30. Seed0 training: 250 epochs; EMA evaluation at 50/100/150/200/250 on 53000-53049 — complete
+31. Loss/closed-loop curves, per-episode records, videos, P4_REPORT and lightweight publication — complete
 - Two ResNet18 encoders; Conditional 1D U-Net; DDPM100; observation/prediction/action horizons2/16/8; batch64; learning rate1e-4.
 - Actions begin at prediction index1 for a two-observation window; keep complete-episode split and fit normalization only on training data.
 - Dataset confirmed by user: latest formal_soft_gloss_v1. Use its exact environment config and 180/20 episode split.
