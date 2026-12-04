@@ -11,8 +11,9 @@ from so101_sim2real.expert import ScriptedExpert,ExpertConfig
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--mode",choices=["pilot","formal"],required=True)
+    parser.add_argument("--mode",choices=["pilot","formal","worker"],required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--worker-plan",type=Path)
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     protocol=json.loads((ROOT/"configs/p3_collection.json").read_text())
     cfg=ExpertConfig();env=RecordingSO101Env()
@@ -31,14 +32,19 @@ def main():
               "policy_observation_keys":["top_rgb","wrist_rgb","robot_state"],"diagnostics_are_policy_inputs":False}
     writer=DemonstrationWriter(args.output/"demonstrations.hdf5",manifest)
     attempts=[]
-    splits=["pilot"] if args.mode=="pilot" else ["train","validation"]
+    worker_plan=json.loads(args.worker_plan.read_text()) if args.mode=="worker" else None
+    splits=[worker_plan["split"]] if worker_plan else (["pilot"] if args.mode=="pilot" else ["train","validation"])
+    if worker_plan:manifest["worker_plan"]=worker_plan
+    events=(args.output/"attempt_events.jsonl").open("w")
     csv_fields=["attempt","split","seed","accepted","episode_id","control_steps","completion_time_s","failure_stage","failure"]
     try:
         with (args.output/"attempts.csv").open("w",newline="") as table, (args.output/"attempts.jsonl").open("w") as stream:
             csv_writer=csv.DictWriter(table,fieldnames=csv_fields);csv_writer.writeheader()
             for split in splits:
                 accepted=0
-                for seed in protocol[split]["primary_seeds"]+protocol[split]["reserve_seeds"]:
+                split_plan=worker_plan if worker_plan else protocol[split]
+                for seed in split_plan["primary_seeds"]+split_plan["reserve_seeds"]:
+                    events.write(json.dumps({"event":"attempt_started","seed":seed,"split":split,"time":time.time()})+"\n");events.flush()
                     result=ScriptedExpert(env,cfg).run(seed)
                     entry=writer.append(env.trace,result,split,commit) if result["success"] else None
                     record={"attempt":len(attempts),"split":split,"seed":seed,"accepted":bool(result["success"]),
@@ -50,10 +56,12 @@ def main():
                     attempts.append(record)
                     if entry:accepted+=1
                     if accepted==1 or accepted%20==0 or not entry:
-                        print(f"{split}: accepted {accepted}/{protocol[split]['target']}, attempts {len(attempts)}, seed {seed}",flush=True)
-                    if accepted==protocol[split]["target"]:break
-                if accepted!=protocol[split]["target"]:raise RuntimeError(f"Exhausted predeclared {split} seeds")
+                        print(f"{split}: accepted {accepted}/{split_plan['target']}, attempts {len(attempts)}, seed {seed}",flush=True)
+                    events.write(json.dumps({"event":"attempt_completed","seed":seed,"success":bool(entry),"time":time.time()})+"\n");events.flush()
+                    if accepted==split_plan["target"]:break
+                if accepted!=split_plan["target"]:raise RuntimeError(f"Exhausted predeclared {split} seeds")
     finally:
+        events.close()
         env.close()
         manifest["episodes"]=writer.entries;manifest["attempts"]=attempts
         manifest["ended_unix"]=time.time();manifest["wall_seconds"]=manifest["ended_unix"]-manifest["started_unix"]

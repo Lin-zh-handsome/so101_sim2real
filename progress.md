@@ -61,3 +61,7 @@
 
 - Pilot accepted after actual full integrity checks and 10 stored-action replays: 10/10 true task success; physical state/time/signal errors zero. Recorded the 1-LSB rendering variation rather than treating it as a state-alignment defect. Formal replay image tolerance predeclared; no expert change.
 - Prepared distribution/coverage plots, training-only normalization statistics and sample screenshots. Commit the implementation before formal collection so the dataset manifest records the exact code version.
+
+- Formal_v1 native process failure: SIGSEGV; 112 completed attempts logged before termination. Partial HDF5 and attempt logs preserved; native_interruption.json records available evidence. Switch execution to short isolated shards and log attempt starts before execution.
+
+- Recovery plan: retain the 112 completed HDF5 episodes with their original collection commit, append 88 missing episodes from short isolated workers, then validate and replay the complete merged file. Start/end attempt events are now written before each execution.

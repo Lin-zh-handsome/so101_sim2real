@@ -70,3 +70,5 @@ P1 accepted. P2 implementation and final validation are complete and published; 
 - Pilot replay: all 10 episodes succeeded and all robot/cube states, timestamps and reward/done signals matched exactly. A strict pixel-equality check flagged one episode: four channel values differed by 1/255 after replay auto-selected GPU 0 instead of capture GPU 1. Diagnose on the capture device before formal collection.
 
 - Full same-device pilot replay still had two channel values differ by 1/255 in one episode, with all physical states exactly equal. Do not enforce unnecessary bitwise render identity: retain strict state/time/signal checks and fix an explicit image-quality tolerance (max 1 LSB, mean 1e-5 LSB) before formal data collection. Preserve measured differences and previous reports.
+
+- First formal single-process collection terminated with native SIGSEGV after 112 completed logged attempts. Preserve formal_v1 and its interruption record; use bounded 20-episode worker processes, then merge the successful shards into formal_v2. Expert policy, scene, seed pools and acceptance thresholds unchanged.
