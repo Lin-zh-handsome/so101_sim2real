@@ -72,3 +72,7 @@ P1 and P2 accepted. P3 completed and published; awaiting project-lead review bef
 - Full same-device pilot replay still had two channel values differ by 1/255 in one episode, with all physical states exactly equal. Do not enforce unnecessary bitwise render identity: retain strict state/time/signal checks and fix an explicit image-quality tolerance (max 1 LSB, mean 1e-5 LSB) before formal data collection. Preserve measured differences and previous reports.
 
 - First formal single-process collection terminated with native SIGSEGV after 112 completed logged attempts. Preserve formal_v1 and its interruption record; use bounded 20-episode worker processes, then merge the successful shards into formal_v2. Expert policy, scene, seed pools and acceptance thresholds unchanged.
+
+## Requested visual follow-up — top-camera glare
+17. Diagnose lighting, create optional matte/soft-light profile, render comparison on a stored successful trajectory — complete
+- Keep the P3 default configuration and existing 200-episode dataset as recorded; evaluate the new appearance in a separate preview configuration.

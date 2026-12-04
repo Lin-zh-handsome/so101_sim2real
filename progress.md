@@ -74,3 +74,9 @@
 
 - Published P3 code, report, manifest, all-attempt/episode tables, validation/replay results, statistics, figures and sample screenshots directly from server to main (delivery commit 97411f0).
 - P3 complete and stopped pending acceptance. Formal HDF5 remains only on server at datasets/p3/formal_v2/demonstrations.hdf5 (515,263,636 bytes); no policy training or DSRL work started.
+
+## 2026-12-04 — requested top-camera glare adjustment
+- Current headlight ambient/diffuse (0.45/0.6) plus main-light diffuse 0.8 can overexpose the gray table and white housing. Added an optional fixed soft-light/matte profile in configs/p1_matte_preview.yaml; default P3 configuration and its recorded image data remain as originally collected.
+- Render a before/after comparison on saved positive-coordinate trajectory seed 51003; check the physical replay and image brightness.
+
+- Completed requested top-camera glare comparison with actual rendering of both profiles. Published the comparison and optional matte-light YAML; no P3 data rewritten and no training started.

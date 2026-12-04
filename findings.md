@@ -39,3 +39,6 @@
 - Initial XY samples occupy all 16 cells of the 4x4 grid, with x 0.180069–0.249992 m, y -0.069860–0.014997 m, yaw -179.680–178.590 deg. Mean length 138.815 steps (min136,max140).
 - Actual gripper command example is -0.1745299995 rad while next measured gripper position is 0.0904987454 rad, demonstrating labels are commands rather than next-state measurements.
 - Merged dataset preserves per-episode collection versions (c7853ea and 6a01643), source-file/episode provenance and the native interruption record. Corrected global attempt-to-episode references in the final manifest; observation/action arrays unchanged.
+
+- Glare preview on saved seed 51003: original initial top image near-white fraction 51.2953%, matte-light preview 0%, mean RGB changes from [233.41,237.85,240.51] to [125.70,130.97,136.03]. Both matched-action replays strictly successful with zero robot/cube/time error and identical reward/done signals.
+- Optional lighting profile only; default P3 YAML and 200-episode HDF5 are unchanged. A decision to adopt the preview lighting entails synchronized re-rendering of training/validation image observations before training.
