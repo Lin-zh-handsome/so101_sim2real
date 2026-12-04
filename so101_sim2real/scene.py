@@ -19,6 +19,11 @@ def build_scene(cfg):
             material.set("specular","0")
             material.set("shininess","0")
             material.set("reflectance","0")
+        elif "material_specular" in lighting:
+            motor=material.get("name", "").startswith("sts3215_")
+            material.set("specular",str(lighting.get("motor_specular",lighting["material_specular"]) if motor else lighting["material_specular"]))
+            material.set("shininess",str(lighting.get("motor_shininess",lighting.get("material_shininess",.25)) if motor else lighting.get("material_shininess",.25)))
+            material.set("reflectance","0")
     root.find("compiler").set("meshdir", str(source.parent / "assets"))
     root.find("option").set("timestep", str(cfg["physics"]["timestep"]))
     visual = root.find("visual")
@@ -39,12 +44,14 @@ def build_scene(cfg):
     top = cfg["scene"]["table_top"]
     ET.SubElement(world, "geom", name="table", type="box", pos=numbers([0.15, 0, top-0.025]),
                   size="0.4 0.32 0.025", rgba="0.55 0.57 0.60 1", friction="0.8 0.005 0.0001")
-    if lighting.get("matte_materials",False):
-        ET.SubElement(root.find("asset"),"material",name="table_matte",rgba="0.55 0.57 0.60 1",
-                      specular="0",shininess="0",reflectance="0")
+    if lighting.get("matte_materials",False) or "table_specular" in lighting:
+        matte=lighting.get("matte_materials",False)
+        ET.SubElement(root.find("asset"),"material",name="table_surface",rgba="0.55 0.57 0.60 1",
+                      specular=str(0 if matte else lighting["table_specular"]),
+                      shininess=str(0 if matte else lighting.get("table_shininess",.25)),reflectance="0")
         table=world.find("geom[@name='table']")
         table.attrib.pop("rgba",None)
-        table.set("material","table_matte")
+        table.set("material","table_surface")
     x,y = cfg["scene"]["target_xy"]
     ET.SubElement(world, "geom", name="target_zone", type="cylinder",
                   pos=numbers([x,y,top+0.00005]),

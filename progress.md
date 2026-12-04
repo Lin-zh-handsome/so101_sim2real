@@ -80,3 +80,7 @@
 - Render a before/after comparison on saved positive-coordinate trajectory seed 51003; check the physical replay and image brightness.
 
 - Completed requested top-camera glare comparison with actual rendering of both profiles. Published the comparison and optional matte-light YAML; no P3 data rewritten and no training started.
+
+- User clarified that a natural amount of reflection should remain. Prior preview explicitly zeroed specular highlights; new independent soft-gloss profile retains moderate table/plastic/motor highlights while keeping the lower total illumination. Rendering a matched-state comparison; P3 data/default remain unchanged.
+
+- Completed and rendered the user-refined soft-gloss profile, compared against the prior full-matte preview, and prepared the new comparison for review. No formal data regeneration or training.

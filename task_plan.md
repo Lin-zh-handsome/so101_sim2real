@@ -76,3 +76,5 @@ P1 and P2 accepted. P3 completed and published; awaiting project-lead review bef
 ## Requested visual follow-up — top-camera glare
 17. Diagnose lighting, create optional matte/soft-light profile, render comparison on a stored successful trajectory — complete
 - Keep the P3 default configuration and existing 200-episode dataset as recorded; evaluate the new appearance in a separate preview configuration.
+
+18. User refinement: retain moderate natural highlights, reduce overexposure; compare prior full-matte profile against balanced soft-gloss preview — complete

@@ -1,0 +1,34 @@
+{
+  "matte": {
+    "strict_replay_success": true,
+    "max_state_error_rad": 0.0,
+    "max_cube_pose_error": 0.0,
+    "max_timestamp_error_s": 0.0,
+    "reward_terminal_signals_equal": true,
+    "top_initial_near_white_fraction": 0.0,
+    "top_initial_mean_rgb": [
+      125.70117865668402,
+      130.9683091905382,
+      136.02764892578125
+    ],
+    "top_initial_max_channel": 224
+  },
+  "soft_gloss": {
+    "strict_replay_success": true,
+    "max_state_error_rad": 0.0,
+    "max_cube_pose_error": 0.0,
+    "max_timestamp_error_s": 0.0,
+    "reward_terminal_signals_equal": true,
+    "top_initial_near_white_fraction": 0.0,
+    "top_initial_mean_rgb": [
+      142.16280110677084,
+      147.05457221137152,
+      151.9594523111979
+    ],
+    "top_initial_max_channel": 248
+  },
+  "seed": 51003,
+  "lift_observation_index": 64,
+  "formal_dataset_modified": false,
+  "preview_config": "configs/p1_soft_gloss_preview.yaml"
+}

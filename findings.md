@@ -42,3 +42,5 @@
 
 - Glare preview on saved seed 51003: original initial top image near-white fraction 51.2953%, matte-light preview 0%, mean RGB changes from [233.41,237.85,240.51] to [125.70,130.97,136.03]. Both matched-action replays strictly successful with zero robot/cube/time error and identical reward/done signals.
 - Optional lighting profile only; default P3 YAML and 200-episode HDF5 are unchanged. A decision to adopt the preview lighting entails synchronized re-rendering of training/validation image observations before training.
+
+- User clarified the goal is moderate natural reflection, not a fully matte surface. New optional p1_soft_gloss_preview.yaml restores nonzero material/light specularity at reduced overall illumination. Matched seed-51003 replay still strictly successful with zero physical-state/time deviation; top initial maximum 248/255 and mean RGB ~[142.16,147.05,151.96], with visible gentle highlights. Default P3 configuration/data unchanged.

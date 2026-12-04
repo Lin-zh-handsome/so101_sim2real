@@ -2,7 +2,7 @@
 from _rendering import configure_rendering
 configure_rendering()
 from pathlib import Path
-import json
+import json,argparse
 import numpy as np
 import mujoco
 from PIL import Image,ImageDraw
@@ -11,7 +11,13 @@ from so101_sim2real.config import ROOT
 from so101_sim2real.dataset import HDF5Demonstrations
 from so101_sim2real.expert import MonitoredSO101Env,ExpertConfig,PhysicsMonitor
 
-out=ROOT/"artifacts/lighting_preview"
+parser=argparse.ArgumentParser()
+parser.add_argument("--profile",choices=["matte","soft_gloss"],default="matte")
+args=parser.parse_args()
+profiles=("before","matte") if args.profile=="matte" else ("matte","soft_gloss")
+profile_configs={"matte":"configs/p1_matte_preview.yaml","soft_gloss":"configs/p1_soft_gloss_preview.yaml"}
+profile_labels={"before":"当前光照","matte":"上一版：全哑光","soft_gloss":"新预览：保留适度反光"}
+out=ROOT/"artifacts"/("lighting_preview" if args.profile=="matte" else "lighting_soft_gloss_preview")
 out.mkdir(parents=True,exist_ok=True)
 captures={};results={}
 with HDF5Demonstrations(ROOT/"datasets/p3/formal_v2/demonstrations.hdf5") as dataset:
@@ -23,9 +29,9 @@ with HDF5Demonstrations(ROOT/"datasets/p3/formal_v2/demonstrations.hdf5") as dat
     phases=group["diagnostics/phase"].asstr()[:]
     lift_index=int(np.flatnonzero(group["diagnostics/grasp_lift_verified"][:])[0])
     indices={0:"initial",lift_index:"lift",len(actions):"final"}
-    for profile in ("before","matte"):
+    for profile in profiles:
         env=(MonitoredSO101Env(overrides=dataset.manifest["environment_config"]) if profile=="before"
-             else MonitoredSO101Env(config_path=ROOT/"configs/p1_matte_preview.yaml"))
+             else MonitoredSO101Env(config_path=ROOT/profile_configs[profile]))
         renderer=mujoco.Renderer(env.model,height=384,width=384)
         config=ExpertConfig(**dataset.manifest["expert_config"])
         env.monitor=None;obs,info=env.reset(seed=seed);env.monitor=PhysicsMonitor(env,config)
@@ -70,16 +76,16 @@ with HDF5Demonstrations(ROOT/"datasets/p3/formal_v2/demonstrations.hdf5") as dat
         finally:renderer.close();env.close()
     results["seed"]=seed;results["lift_observation_index"]=lift_index
     results["formal_dataset_modified"]=False
-    results["preview_config"]="configs/p1_matte_preview.yaml"
+    results["preview_config"]=profile_configs[args.profile]
     rows=[("top","initial","顶视：初始观测"),("top","lift","顶视：真实抬升"),("wrist","lift","腕部：真实抬升")]
     canvas=Image.new("RGB",(768,52+len(rows)*416),(25,29,35));draw=ImageDraw.Draw(canvas);text_font=font()
-    draw.text((100,14),"当前光照",font=text_font,fill="white")
-    draw.text((475,14),"柔和哑光预览",font=text_font,fill="white")
+    draw.text((75,14),profile_labels[profiles[0]],font=text_font,fill="white")
+    draw.text((455,14),profile_labels[profiles[1]],font=text_font,fill="white")
     for row,(camera,phase,label) in enumerate(rows):
         y=52+row*416
         draw.text((8,y),label,font=text_font,fill="white")
-        canvas.paste(Image.fromarray(captures["before"][phase][camera]),(0,y+26))
-        canvas.paste(Image.fromarray(captures["matte"][phase][camera]),(384,y+26))
+        canvas.paste(Image.fromarray(captures[profiles[0]][phase][camera]),(0,y+26))
+        canvas.paste(Image.fromarray(captures[profiles[1]][phase][camera]),(384,y+26))
     canvas.save(out/"comparison.png")
     (out/"comparison_metrics.json").write_text(json.dumps(results,indent=2)+"\n")
     print(json.dumps(results),flush=True)
