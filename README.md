@@ -1,0 +1,86 @@
+# so101_sim2real · P1
+
+SO-ARM101 Follower（从臂）的 MuJoCo 桌面抓取放置环境，用于后续模仿学习、强化学习和仿真到真机迁移。P1 仅搭建并验证环境，后续专家控制器、批量数据采集和策略训练由下一阶段另行安排。
+
+## 场景与接口
+
+- MuJoCo Menagerie 官方 robotstudio_so101 MJCF（模型描述），保留上游关节执行器、碰撞和接触参数及腕部相机。
+- 红色方块边长 25 mm；固定绿色圆形目标区；随机生成范围与固定初始关节姿态见 `configs/p1.yaml`。
+- 20 Hz 控制，0.005 s 物理步长，每次 `step` 执行 10 个物理步。
+- 动作：6 维绝对关节位置，单位为弧度，顺序为 `shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper`。
+- 动作范围取关节范围与执行器控制范围的交集；索引全部按名称取得。超出范围的有限动作会裁剪，并返回 `info["action_clipped"]`。
+- 观测仅含 `top_rgb`、`wrist_rgb` 两幅 RGB（红绿蓝）图像和 `robot_state` 六维关节位置。图像默认 128×128×3，uint8（8 位无符号整数）；关节状态为 float32（32 位浮点数）。
+- 三项观测不推进仿真，均读取同一物理状态；时间戳在 `info["sim_time"]` 和 `info["observation_timestamps"]` 中，单位为秒，复位完成后从 0 开始。
+- 物体真值不进入策略观测；仅诊断接口 `env.diagnostics()` 提供物体位姿与速度。
+- 成功时奖励为 1 并终止，否则为 0；达到最大控制步数时截断。默认最长 400 步，即 20 秒。
+
+成功要求方块的全部角点位于目标圆内、与桌面接触且高度正常、夹爪达到释放开度且机器人不再接触方块、线速度和角速度均低于阈值，并在每个物理步连续满足 0.5 秒。条件中断后稳定计时清零。
+
+## 服务器安装
+
+开发目录：`/home/hanjinwei/p1/so101_sim2real`。本项目使用独立虚拟环境，不修改其他实验工程。
+
+```bash
+cd /home/hanjinwei/p1/so101_sim2real
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[test]"
+```
+
+若系统 Python 缺少 ensurepip（虚拟环境自举组件），可用已有 Conda Python 创建环境，本服务器实际使用：
+
+```bash
+/home/hanjinwei/miniconda3/bin/python -m venv --copies .venv
+.venv/bin/python -m pip install -e ".[test]"
+```
+
+仓库内包含已固定版本的模型及网格资源，无须克隆整个 Menagerie。来源与许可证见 `vendor/UPSTREAM.json`、`THIRD_PARTY_NOTICES.md` 和上游 `LICENSE`。
+
+## 无窗口运行与验收
+
+服务器已具备 EGL（无窗口图形上下文）与 OSMesa（软件渲染）系统库。下面的脚本在启动时选择一张空闲显卡渲染，不进行训练；如果显卡忙则使用软件渲染。也可通过 `MUJOCO_EGL_DEVICE_ID` 显式指定渲染卡。
+
+```bash
+.venv/bin/python scripts/run_acceptance.py
+.venv/bin/python scripts/demo.py
+.venv/bin/python scripts/plot_workspace.py
+```
+
+验收记录位于 `artifacts/acceptance/`，包含逐项测试日志、机器可读测试结果和 50 个随机场景的物理可达性测量。视频位于 `artifacts/demo/joint_motion_and_gripper.mp4`，双相机截图位于同目录，工作空间图为 `artifacts/workspace.png`。所有运行产物保留在服务器，不纳入 Git 仓库。
+
+本机连接显示器或已配置图形会话时，可使用 `scripts/demo.py --human` 打开 MuJoCo 交互窗口。
+
+## Python 使用示例
+
+```python
+import os
+os.environ["MUJOCO_GL"] = "egl"
+import gymnasium as gym
+import so101_sim2real
+
+env = gym.make("SO101PickPlace-v0", render_mode="rgb_array")
+obs, info = env.reset(seed=42)
+action = obs["robot_state"].copy()
+obs, reward, terminated, truncated, info = env.step(action)
+frame = env.render()
+env.close()
+```
+
+可通过 YAML（配置文件）修改图像尺寸、初始姿态、工作空间、相机和成功阈值，也可在构造时传入：
+
+```python
+env = so101_sim2real.SO101PickPlaceEnv(
+    overrides={"image": {"width": 320, "height": 240}}
+)
+```
+
+`reset(options={"cube_xy": [x,y], "cube_yaw": yaw})` 可固定验证区内的初态，默认使用固定种子控制的位置与朝向随机初始化。
+
+## 真机单位接口
+
+仿真内部始终使用弧度。正向增大夹爪角度表示张开；实际使用的开闭命令与释放阈值见配置和 `P1_REPORT.md`。
+
+`LeRobotCalibration` 提供 `sim_radians = real_position * scale + offset` 及反向转换。六项比例、偏置和真机单位必须来自实际机器人标定；`configs/real_calibration.example.yaml` 有意保留空值。P1 不连接真机。
+
+## 开发与阶段状态
+
+计划、技术发现和进度分别记录在 `task_plan.md`、`findings.md`、`progress.md`。实际参数、运行命令和验收结论统一见 `P1_REPORT.md`。

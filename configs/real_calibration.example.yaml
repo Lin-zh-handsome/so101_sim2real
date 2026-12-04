@@ -1,0 +1,6 @@
+# Fill using the physical SO-ARM101 follower calibration before real deployment.
+# sim_radians = lerobot_position * scale + offset
+joint_names: [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper]
+scale: [null, null, null, null, null, null]
+offset: [null, null, null, null, null, null]
+real_units: [null, null, null, null, null, null]

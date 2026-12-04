@@ -1,0 +1,28 @@
+# P1: SO-ARM101 manipulation simulation
+
+## Objective
+Build and actually validate an independent MuJoCo/Gymnasium pick-and-place environment. Stop after P1; P2 requires the project lead's next instruction.
+
+## Frozen requirements
+25 mm red cube; fixed green target; overhead and wrist RGB; six absolute joint positions in radians; 20 Hz control; 0.005 s physics; sparse stable-and-released success; default 128x128. All code and artifacts stay on this server under /home/hanjinwei/p1/so101_sim2real. No training or demonstration dataset collection.
+
+## Phases
+1. Server, upstream model, license, isolated dependencies — complete
+2. Scene, cameras, named joint/action interface, Gymnasium environment — complete
+3. Physical reachability, collision and reward validation, >=50 resets — complete
+4. Screenshots, motion video, workspace plot, README and P1_REPORT — complete
+5. GitHub source delivery and final P1 handoff — in_progress
+
+## Resource policy
+Use one GPU for rendering, CPU for physics. Do not touch other users' jobs or environments. No training in P1. Routine long-running training/evaluation checks are hourly; handle completion/failure immediately.
+
+## Errors and resolutions
+System python3 lacks ensurepip; use the existing Conda Python to create the project-only virtual environment.
+
+- The first Conda venv attempt reused the partial system-python symlink; recreate this project-only venv with --clear --copies.
+
+- GitHub whole-repository recursive tree download ended with IncompleteRead; fetch only the SO101 directory through targeted contents endpoints.
+
+- Direct external downloads were slow; use a task-only SSH proxy tunnel for dependency/model transfer. Only this project's download processes were restarted.
+
+- Network constraint: server-origin downloads only; local reverse proxy disabled at user request.

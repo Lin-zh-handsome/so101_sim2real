@@ -1,0 +1,132 @@
+[
+  {
+    "path": "robotstudio_so101/CHANGELOG.md",
+    "size": 391,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/CHANGELOG.md"
+  },
+  {
+    "path": "robotstudio_so101/LICENSE",
+    "size": 11357,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/LICENSE"
+  },
+  {
+    "path": "robotstudio_so101/README.md",
+    "size": 1142,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/README.md"
+  },
+  {
+    "path": "robotstudio_so101/scene.xml",
+    "size": 825,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/scene.xml"
+  },
+  {
+    "path": "robotstudio_so101/scene_box.xml",
+    "size": 1469,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/scene_box.xml"
+  },
+  {
+    "path": "robotstudio_so101/so101.png",
+    "size": 1010575,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/so101.png"
+  },
+  {
+    "path": "robotstudio_so101/so101.xml",
+    "size": 17206,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/so101.xml"
+  },
+  {
+    "path": "robotstudio_so101/assets/base_motor_holder_so101_v1.stl",
+    "size": 1877084,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/base_motor_holder_so101_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/base_so101_v2.stl",
+    "size": 471584,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/base_so101_v2.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/motor_holder_so101_base_v1.stl",
+    "size": 1129384,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/motor_holder_so101_base_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/motor_holder_so101_wrist_v1.stl",
+    "size": 1052184,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/motor_holder_so101_wrist_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/moving_jaw_so101_gripper_part0_v1.stl",
+    "size": 50684,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/moving_jaw_so101_gripper_part0_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/moving_jaw_so101_gripper_part1_v1.stl",
+    "size": 342684,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/moving_jaw_so101_gripper_part1_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/moving_jaw_so101_gripper_v1.stl",
+    "size": 690384,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/moving_jaw_so101_gripper_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/moving_jaw_so101_v1.stl",
+    "size": 1413584,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/moving_jaw_so101_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/rotation_pitch_so101_v1.stl",
+    "size": 883684,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/rotation_pitch_so101_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/sts3215_03a_no_horn_v1.stl",
+    "size": 865884,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/sts3215_03a_no_horn_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/sts3215_03a_v1.stl",
+    "size": 954084,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/sts3215_03a_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/under_arm_so101_v1.stl",
+    "size": 1975884,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/under_arm_so101_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/upper_arm_so101_v1.stl",
+    "size": 1303484,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/upper_arm_so101_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/waveshare_mounting_plate_so101_v2.stl",
+    "size": 62784,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/waveshare_mounting_plate_so101_v2.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/wrist_roll_follower_so101_camera_mount.stl",
+    "size": 122884,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/wrist_roll_follower_so101_camera_mount.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/wrist_roll_follower_so101_gripper_part0_v1.stl",
+    "size": 73784,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/wrist_roll_follower_so101_gripper_part0_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/wrist_roll_follower_so101_gripper_v1.stl",
+    "size": 741684,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/wrist_roll_follower_so101_gripper_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/wrist_roll_follower_so101_v1.stl",
+    "size": 1439884,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/wrist_roll_follower_so101_v1.stl"
+  },
+  {
+    "path": "robotstudio_so101/assets/wrist_roll_pitch_so101_v2.stl",
+    "size": 2699784,
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/3abca2e302625cec9429c49806121ea2855cef81/robotstudio_so101/assets/wrist_roll_pitch_so101_v2.stl"
+  }
+]

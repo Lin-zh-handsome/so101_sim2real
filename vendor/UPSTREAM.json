@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "path": "robotstudio_so101",
+  "commit": "3abca2e302625cec9429c49806121ea2855cef81",
+  "license": "Apache-2.0",
+  "files": 26
+}
