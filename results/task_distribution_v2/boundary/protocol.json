@@ -1,0 +1,491 @@
+{
+  "episodes": [
+    {
+      "seed": 71000,
+      "cube_xy": [
+        0.17,
+        -0.12
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71001,
+      "cube_xy": [
+        0.17,
+        -0.12
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71002,
+      "cube_xy": [
+        0.17,
+        -0.12
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71003,
+      "cube_xy": [
+        0.17,
+        -0.12
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71004,
+      "cube_xy": [
+        0.17,
+        -0.12
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71005,
+      "cube_xy": [
+        0.17,
+        -0.12
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71006,
+      "cube_xy": [
+        0.17,
+        -0.03
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71007,
+      "cube_xy": [
+        0.17,
+        -0.03
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71008,
+      "cube_xy": [
+        0.17,
+        -0.03
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71009,
+      "cube_xy": [
+        0.17,
+        -0.03
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71010,
+      "cube_xy": [
+        0.17,
+        -0.03
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71011,
+      "cube_xy": [
+        0.17,
+        -0.03
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71012,
+      "cube_xy": [
+        0.17,
+        0.06
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71013,
+      "cube_xy": [
+        0.17,
+        0.06
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71014,
+      "cube_xy": [
+        0.17,
+        0.06
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71015,
+      "cube_xy": [
+        0.17,
+        0.06
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71016,
+      "cube_xy": [
+        0.17,
+        0.06
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71017,
+      "cube_xy": [
+        0.17,
+        0.06
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71018,
+      "cube_xy": [
+        0.22,
+        -0.12
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71019,
+      "cube_xy": [
+        0.22,
+        -0.12
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71020,
+      "cube_xy": [
+        0.22,
+        -0.12
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71021,
+      "cube_xy": [
+        0.22,
+        -0.12
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71022,
+      "cube_xy": [
+        0.22,
+        -0.12
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71023,
+      "cube_xy": [
+        0.22,
+        -0.12
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71024,
+      "cube_xy": [
+        0.22,
+        -0.03
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71025,
+      "cube_xy": [
+        0.22,
+        -0.03
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71026,
+      "cube_xy": [
+        0.22,
+        -0.03
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71027,
+      "cube_xy": [
+        0.22,
+        -0.03
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71028,
+      "cube_xy": [
+        0.22,
+        -0.03
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71029,
+      "cube_xy": [
+        0.22,
+        -0.03
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71030,
+      "cube_xy": [
+        0.22,
+        0.06
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71031,
+      "cube_xy": [
+        0.22,
+        0.06
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71032,
+      "cube_xy": [
+        0.22,
+        0.06
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71033,
+      "cube_xy": [
+        0.22,
+        0.06
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71034,
+      "cube_xy": [
+        0.22,
+        0.06
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71035,
+      "cube_xy": [
+        0.22,
+        0.06
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71036,
+      "cube_xy": [
+        0.27,
+        -0.12
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71037,
+      "cube_xy": [
+        0.27,
+        -0.12
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71038,
+      "cube_xy": [
+        0.27,
+        -0.12
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71039,
+      "cube_xy": [
+        0.27,
+        -0.12
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71040,
+      "cube_xy": [
+        0.27,
+        -0.12
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71041,
+      "cube_xy": [
+        0.27,
+        -0.12
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71042,
+      "cube_xy": [
+        0.27,
+        -0.03
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71043,
+      "cube_xy": [
+        0.27,
+        -0.03
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71044,
+      "cube_xy": [
+        0.27,
+        -0.03
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71045,
+      "cube_xy": [
+        0.27,
+        -0.03
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71046,
+      "cube_xy": [
+        0.27,
+        -0.03
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71047,
+      "cube_xy": [
+        0.27,
+        -0.03
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71048,
+      "cube_xy": [
+        0.27,
+        0.06
+      ],
+      "cube_yaw": 0.0,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71049,
+      "cube_xy": [
+        0.27,
+        0.06
+      ],
+      "cube_yaw": 0.2617993877991494,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71050,
+      "cube_xy": [
+        0.27,
+        0.06
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71051,
+      "cube_xy": [
+        0.27,
+        0.06
+      ],
+      "cube_yaw": 0.7853981633974483,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71052,
+      "cube_xy": [
+        0.27,
+        0.06
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "boundary_and_center"
+    },
+    {
+      "seed": 71053,
+      "cube_xy": [
+        0.27,
+        0.06
+      ],
+      "cube_yaw": 1.3089969389957472,
+      "kind": "boundary_and_center"
+    }
+  ],
+  "purpose": "Freeze region based on physical feasibility; includes all corners, edge midpoints and center at6 unique cube orientations"
+}

@@ -1,0 +1,130 @@
+{
+  "episodes": 75,
+  "full_task_successes": 69,
+  "full_task_success_rate": 0.92,
+  "phase_free_successes": 69,
+  "numeric_failures": 0,
+  "severe_collisions": 0,
+  "drops": 0,
+  "mean_success_time_s": 6.987681159420163,
+  "max_success_time_s": 7.299999999999867,
+  "initial_top_visible_cases": 62,
+  "initial_wrist_visible_cases": 59,
+  "initial_visible_in_either_camera": 72,
+  "failure_stages": {
+    "pregrasp": 2,
+    "reset": 4
+  },
+  "max_robot_penetration_m": 0.0004286389667575471,
+  "max_cube_table_penetration_m": 0.001968345644326512,
+  "wall_seconds": 43.20982313156128,
+  "environment_config": {
+    "physics": {
+      "timestep": 0.005,
+      "control_hz": 20
+    },
+    "episode": {
+      "max_steps": 400,
+      "settle_steps": 100
+    },
+    "image": {
+      "width": 128,
+      "height": 128
+    },
+    "robot": {
+      "home": [
+        0.0,
+        -0.6,
+        0.6,
+        1.2,
+        0.0,
+        1.0
+      ],
+      "gripper_open": 1.0,
+      "gripper_closed": -0.17453,
+      "release_threshold": 0.65
+    },
+    "scene": {
+      "table_top": -0.004,
+      "cube_size": 0.025,
+      "cube_mass": 0.02,
+      "spawn_x": [
+        0.13,
+        0.29
+      ],
+      "spawn_y": [
+        -0.13,
+        0.06
+      ],
+      "target_xy": [
+        0.2,
+        0.09
+      ],
+      "target_radius": 0.035
+    },
+    "camera": {
+      "top_pos": [
+        0.16,
+        0.0,
+        0.62
+      ],
+      "top_fovy": 45,
+      "top_quat": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ]
+    },
+    "reward": {
+      "stable_seconds": 0.5,
+      "linear_speed": 0.01,
+      "angular_speed": 0.2,
+      "support_tolerance": 0.003
+    },
+    "lighting": {
+      "headlight_ambient": [
+        0.28,
+        0.28,
+        0.28
+      ],
+      "headlight_diffuse": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "headlight_specular": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "key_diffuse": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "key_specular": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "key_direction": [
+        -0.35,
+        0.15,
+        -1.0
+      ],
+      "key_directional": true,
+      "matte_materials": false,
+      "material_specular": 0.25,
+      "material_shininess": 0.25,
+      "motor_specular": 0.35,
+      "motor_shininess": 0.4,
+      "table_specular": 0.3,
+      "table_shininess": 0.25
+    }
+  },
+  "source_protocol": "/home/hanjinwei/p1/so101_sim2real/experiments/task_distribution_v2/discovery_protocol.json",
+  "physical_gpu_index": "1",
+  "parallel_workers": 2,
+  "episodes_per_native_process": 15
+}

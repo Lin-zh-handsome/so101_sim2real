@@ -1,0 +1,407 @@
+{
+  "frozen_code_commit": "5efac781c176d237fda030632ec62c3ba6770f21",
+  "config": "configs/task_wide_v2.yaml",
+  "episodes": [
+    {
+      "seed": 72000,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72001,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72002,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72003,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72004,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72005,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72006,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72007,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72008,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72009,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72010,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72011,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72012,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72013,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72014,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72015,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72016,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72017,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72018,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72019,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72020,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72021,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72022,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72023,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72024,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72025,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72026,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72027,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72028,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72029,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72030,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72031,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72032,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72033,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72034,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72035,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72036,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72037,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72038,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72039,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72040,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72041,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72042,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72043,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72044,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72045,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72046,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72047,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72048,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72049,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72050,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72051,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72052,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72053,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72054,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72055,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72056,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72057,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72058,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72059,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72060,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72061,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72062,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72063,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72064,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72065,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72066,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72067,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72068,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72069,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72070,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72071,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72072,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72073,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72074,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72075,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72076,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72077,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72078,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72079,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72080,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72081,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72082,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72083,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72084,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72085,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72086,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72087,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72088,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72089,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72090,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72091,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72092,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72093,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72094,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72095,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72096,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72097,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72098,
+      "kind": "independent_random_acceptance"
+    },
+    {
+      "seed": 72099,
+      "kind": "independent_random_acceptance"
+    }
+  ],
+  "purpose": "Independent full closed-loop expert verification after region freeze; no tuning on these seeds"
+}

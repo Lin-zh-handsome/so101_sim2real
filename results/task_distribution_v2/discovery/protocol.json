@@ -1,0 +1,680 @@
+{
+  "episodes": [
+    {
+      "seed": 70000,
+      "cube_xy": [
+        0.13,
+        -0.13
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70001,
+      "cube_xy": [
+        0.13,
+        -0.13
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70002,
+      "cube_xy": [
+        0.13,
+        -0.13
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70003,
+      "cube_xy": [
+        0.13,
+        -0.0825
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70004,
+      "cube_xy": [
+        0.13,
+        -0.0825
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70005,
+      "cube_xy": [
+        0.13,
+        -0.0825
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70006,
+      "cube_xy": [
+        0.13,
+        -0.035
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70007,
+      "cube_xy": [
+        0.13,
+        -0.035
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70008,
+      "cube_xy": [
+        0.13,
+        -0.035
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70009,
+      "cube_xy": [
+        0.13,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70010,
+      "cube_xy": [
+        0.13,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70011,
+      "cube_xy": [
+        0.13,
+        0.012500000000000011
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70012,
+      "cube_xy": [
+        0.13,
+        0.06
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70013,
+      "cube_xy": [
+        0.13,
+        0.06
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70014,
+      "cube_xy": [
+        0.13,
+        0.06
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70015,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.13
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70016,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.13
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70017,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.13
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70018,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.0825
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70019,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.0825
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70020,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.0825
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70021,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.035
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70022,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.035
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70023,
+      "cube_xy": [
+        0.16999999999999998,
+        -0.035
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70024,
+      "cube_xy": [
+        0.16999999999999998,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70025,
+      "cube_xy": [
+        0.16999999999999998,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70026,
+      "cube_xy": [
+        0.16999999999999998,
+        0.012500000000000011
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70027,
+      "cube_xy": [
+        0.16999999999999998,
+        0.06
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70028,
+      "cube_xy": [
+        0.16999999999999998,
+        0.06
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70029,
+      "cube_xy": [
+        0.16999999999999998,
+        0.06
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70030,
+      "cube_xy": [
+        0.21,
+        -0.13
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70031,
+      "cube_xy": [
+        0.21,
+        -0.13
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70032,
+      "cube_xy": [
+        0.21,
+        -0.13
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70033,
+      "cube_xy": [
+        0.21,
+        -0.0825
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70034,
+      "cube_xy": [
+        0.21,
+        -0.0825
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70035,
+      "cube_xy": [
+        0.21,
+        -0.0825
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70036,
+      "cube_xy": [
+        0.21,
+        -0.035
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70037,
+      "cube_xy": [
+        0.21,
+        -0.035
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70038,
+      "cube_xy": [
+        0.21,
+        -0.035
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70039,
+      "cube_xy": [
+        0.21,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70040,
+      "cube_xy": [
+        0.21,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70041,
+      "cube_xy": [
+        0.21,
+        0.012500000000000011
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70042,
+      "cube_xy": [
+        0.21,
+        0.06
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70043,
+      "cube_xy": [
+        0.21,
+        0.06
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70044,
+      "cube_xy": [
+        0.21,
+        0.06
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70045,
+      "cube_xy": [
+        0.25,
+        -0.13
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70046,
+      "cube_xy": [
+        0.25,
+        -0.13
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70047,
+      "cube_xy": [
+        0.25,
+        -0.13
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70048,
+      "cube_xy": [
+        0.25,
+        -0.0825
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70049,
+      "cube_xy": [
+        0.25,
+        -0.0825
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70050,
+      "cube_xy": [
+        0.25,
+        -0.0825
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70051,
+      "cube_xy": [
+        0.25,
+        -0.035
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70052,
+      "cube_xy": [
+        0.25,
+        -0.035
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70053,
+      "cube_xy": [
+        0.25,
+        -0.035
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70054,
+      "cube_xy": [
+        0.25,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70055,
+      "cube_xy": [
+        0.25,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70056,
+      "cube_xy": [
+        0.25,
+        0.012500000000000011
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70057,
+      "cube_xy": [
+        0.25,
+        0.06
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70058,
+      "cube_xy": [
+        0.25,
+        0.06
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70059,
+      "cube_xy": [
+        0.25,
+        0.06
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70060,
+      "cube_xy": [
+        0.29,
+        -0.13
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70061,
+      "cube_xy": [
+        0.29,
+        -0.13
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70062,
+      "cube_xy": [
+        0.29,
+        -0.13
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70063,
+      "cube_xy": [
+        0.29,
+        -0.0825
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70064,
+      "cube_xy": [
+        0.29,
+        -0.0825
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70065,
+      "cube_xy": [
+        0.29,
+        -0.0825
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70066,
+      "cube_xy": [
+        0.29,
+        -0.035
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70067,
+      "cube_xy": [
+        0.29,
+        -0.035
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70068,
+      "cube_xy": [
+        0.29,
+        -0.035
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70069,
+      "cube_xy": [
+        0.29,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70070,
+      "cube_xy": [
+        0.29,
+        0.012500000000000011
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70071,
+      "cube_xy": [
+        0.29,
+        0.012500000000000011
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70072,
+      "cube_xy": [
+        0.29,
+        0.06
+      ],
+      "cube_yaw": 0.0,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70073,
+      "cube_xy": [
+        0.29,
+        0.06
+      ],
+      "cube_yaw": 0.5235987755982988,
+      "kind": "discovery_grid"
+    },
+    {
+      "seed": 70074,
+      "cube_xy": [
+        0.29,
+        0.06
+      ],
+      "cube_yaw": 1.0471975511965976,
+      "kind": "discovery_grid"
+    }
+  ],
+  "purpose": "Full physical task map; not a learning evaluation"
+}
