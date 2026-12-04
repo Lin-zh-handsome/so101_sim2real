@@ -84,3 +84,8 @@
 - User clarified that a natural amount of reflection should remain. Prior preview explicitly zeroed specular highlights; new independent soft-gloss profile retains moderate table/plastic/motor highlights while keeping the lower total illumination. Rendering a matched-state comparison; P3 data/default remain unchanged.
 
 - Completed and rendered the user-refined soft-gloss profile, compared against the prior full-matte preview, and prepared the new comparison for review. No formal data regeneration or training.
+
+## 2026-12-04 — selected soft-gloss P3 recollection authorized
+- Continuing the existing file-based plan. Preserve prior datasets/results, promote the accepted lighting profile to an explicit collection config, then recollect and validate 180/20 episodes on the server. GitHub synchronization is authorized after completion.
+
+- Added configs/p3_soft_gloss.yaml with exactly the accepted preview lighting; collection --config now propagates to all workers and the saved config is loadable for replay. Expert, physical parameters, seed pools and camera poses unchanged. Starting 10 separate pilot episodes before the fresh formal collection.

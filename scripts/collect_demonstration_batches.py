@@ -23,9 +23,11 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--recover-partial",type=Path)
+    parser.add_argument("--config",type=Path,help="Environment YAML propagated to every collection worker")
     parser.add_argument("--workers",type=int,default=2)
     parser.add_argument("--episodes-per-worker",type=int,default=20)
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
+    started_unix=time.time()
     configure_rendering()
     env=dict(os.environ,OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",PYTHONFAULTHANDLER="1")
     protocol=json.loads((ROOT/"configs/p3_collection.json").read_text())
@@ -63,6 +65,7 @@ def main():
         directory,plan=job
         command=[str(ROOT/".venv/bin/python"),"-X","faulthandler","scripts/collect_demonstrations.py",
                  "--mode","worker","--worker-plan",str(plan.resolve()),"--output",str(directory.resolve())]
+        if args.config:command.extend(["--config",str(args.config.resolve())])
         with (directory/"run.log").open("w") as log:
             result=subprocess.run(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
         return directory,result.returncode
@@ -77,6 +80,7 @@ def main():
     with h5py.File(sources[0],"r") as f:manifest=json.loads(f.attrs["manifest_json"])
     manifest.update(mode="formal",protocol=protocol,assembly_code_commit=subprocess.check_output(
         ["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),native_process_events=events,
+        started_unix=started_unix,
         execution={"episodes_per_worker":args.episodes_per_worker,"parallel_workers":args.workers,
                    "renderer_device_id":env.get("MUJOCO_EGL_DEVICE_ID"),"shard_count":len(jobs)})
     manifest["hdf5_path"]=str((args.output/"demonstrations.hdf5").resolve())
@@ -108,6 +112,7 @@ def main():
                         collection_code_commits=sorted(set(e["source_commit"] for e in writer.entries)),
                         attempts=attempts,failed_attempts=sum(str(a["accepted"]).lower()!="true" for a in attempts),
                         technical_interruptions=len(events),ended_unix=time.time())
+        manifest["wall_seconds"]=manifest["ended_unix"]-started_unix
     finally:writer.close(manifest)
     manifest["hdf5_size_bytes"]=(args.output/"demonstrations.hdf5").stat().st_size
     (args.output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")

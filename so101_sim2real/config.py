@@ -10,7 +10,7 @@ def load_config(path=None, overrides=None):
         cfg = yaml.safe_load(f)
     cfg = deepcopy(cfg)
     for section, values in (overrides or {}).items():
-        cfg[section].update(values)
+        cfg.setdefault(section, {}).update(values)
     ratio = 1.0 / cfg["physics"]["control_hz"] / cfg["physics"]["timestep"]
     if abs(ratio - round(ratio)) > 1e-9:
         raise ValueError("Control period must contain an integer number of physics steps")

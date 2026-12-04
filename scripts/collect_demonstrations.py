@@ -14,13 +14,15 @@ def main():
     parser.add_argument("--mode",choices=["pilot","formal","worker"],required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--worker-plan",type=Path)
+    parser.add_argument("--config",type=Path,help="Environment YAML, including the selected lighting profile")
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     protocol=json.loads((ROOT/"configs/p3_collection.json").read_text())
-    cfg=ExpertConfig();env=RecordingSO101Env()
+    cfg=ExpertConfig();env=RecordingSO101Env(config_path=args.config)
     commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     manifest={"schema":"so101-p3-v1","mode":args.mode,"protocol":protocol,
               "code_commit":commit,"code_note":"pilot working tree" if args.mode=="pilot" else "committed collection implementation",
-              "environment_config":env.cfg,"expert_config":asdict(cfg),"joint_names":list(JOINT_NAMES),
+              "environment_config":env.cfg,"environment_config_path":str((args.config or ROOT/"configs/p1.yaml").resolve()),
+              "expert_config":asdict(cfg),"joint_names":list(JOINT_NAMES),
               "action_low":env.action_space.low.astype(float).tolist(),"action_high":env.action_space.high.astype(float).tolist(),
               "cube_rgba":env.model.geom_rgba[env.cube_geom_id].tolist(),
               "renderer":{"backend":os.environ.get("MUJOCO_GL"),"device_id":os.environ.get("MUJOCO_EGL_DEVICE_ID")},
