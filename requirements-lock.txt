@@ -8,6 +8,7 @@ fonttools==4.69.1
 fsspec==2026.9.0
 glfw==2.11.0
 gymnasium==1.4.0
+h5py==3.16.0
 ImageIO==2.38.2
 imageio-ffmpeg==0.8.2
 iniconfig==2.3.1

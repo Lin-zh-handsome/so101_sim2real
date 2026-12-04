@@ -53,3 +53,11 @@
 - Published P2 source, final black-cube / clockwise-top-camera configuration, P2_REPORT.md and ~0.5 MB numerical records directly from the server to main (implementation commit 1ba7c5c).
 - Provided the explicitly requested pre/post-rotation full seed-31000 viewing copies (about 0.85 MB each) and a small camera comparison image. All other videos and raw runs remain on the server.
 - P2 complete and stopped pending project-lead review. No P3 dataset collection or policy training started.
+
+## 2026-12-04 — P3 authorized
+- Restored clean P2 checkout and current final black-cube / clockwise-top-camera configuration. Existing expert callback is post-step; use an environment recording wrapper instead, preserving expert control logic.
+- Predeclared pilot/train/validation/future-test seed pools and formal replay-selection RNG. No overlap with P2 acceptance.
+- h5py is not present in this project venv; installing it directly with server networking.
+
+- Pilot accepted after actual full integrity checks and 10 stored-action replays: 10/10 true task success; physical state/time/signal errors zero. Recorded the 1-LSB rendering variation rather than treating it as a state-alignment defect. Formal replay image tolerance predeclared; no expert change.
+- Prepared distribution/coverage plots, training-only normalization statistics and sample screenshots. Commit the implementation before formal collection so the dataset manifest records the exact code version.

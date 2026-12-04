@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 install.log
 artifacts/
+datasets/
+*.hdf5
+*.h5

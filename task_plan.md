@@ -1,10 +1,10 @@
-# SO-ARM101: P1 accepted; P2 expert controller
+# SO-ARM101: P1/P2 accepted; P3 demonstration collection
 
 ## Objective
-Build and actually validate an independent MuJoCo/Gymnasium pick-and-place environment. P1 was accepted; P2 is now authorized. Stop after P2 and await P3 authorization.
+Build and actually validate an independent MuJoCo/Gymnasium pick-and-place environment. P1 and P2 were accepted. P3 collection is now authorized. Stop after P3 and await P4 authorization.
 
 ## Frozen requirements
-25 mm cube (now black by the user's P2 appearance request); fixed green target; overhead and wrist RGB; six absolute joint positions in radians; 20 Hz control; 0.005 s physics; sparse stable-and-released success; default 128x128. All code and artifacts stay on this server under /home/hanjinwei/p1/so101_sim2real. No training or demonstration dataset collection.
+25 mm cube (now black by the user's P2 appearance request); fixed green target; overhead and wrist RGB; six absolute joint positions in radians; 20 Hz control; 0.005 s physics; sparse stable-and-released success; default 128x128. All code and artifacts stay on this server under /home/hanjinwei/p1/so101_sim2real. P3 demonstration collection is authorized; no policy training.
 
 ## Phases
 1. Server, upstream model, license, isolated dependencies — complete
@@ -48,3 +48,25 @@ P1 accepted. P2 implementation and final validation are complete and published; 
 - Development seeds 0–19 and 100–119. Frozen independent acceptance seeds 31000–31099; do not tune on these seeds. If acceptance causes a controller revision, use a newly frozen independent 100-seed block for the final acceptance.
 - True success: physical bilateral grasp with >=20 mm cube-bottom clearance for >=0.20 s, transport without an unintentional drop, release and withdrawal, and original environment success within 400 steps; no numerical failure or severe robot/table/self collision.
 - All network downloads and pushes use server networking. No local proxy. Single rendering GPU; no training or formal demonstration data collection.
+
+## P3 phases — authorized 2026-12-04
+12. Freeze schema/seeds, add pre-step recording and HDF5 dependency — complete
+13. Collect 10 pilot successes; full integrity and action replay checks — complete
+14. Commit collection code; collect 180 train + 20 validation successful episodes — in_progress
+15. Validate all data, randomly replay 10 formal episodes, statistics and sample images — pending
+16. P3_REPORT, manifest, GitHub source/numerics/samples; stop before P4 — pending
+
+## P3 frozen protocol
+- Keep P2 expert.py and control strategy unchanged. Record using an environment wrapper: observe/capture o_t before env.step, read actual clipped data.ctrl as action, append o_(t+1) after step. T actions, T+1 observations.
+- Images 128x128 RGB uint8; robot observations float32; action labels float64 radians to preserve the exact actuator commands for replay; timestamps float64 seconds.
+- Pilot primary seeds 50000–50009, reserves 50010–50019, target 10 successes.
+- Train primary seeds 51000–51179, reserves 51180–51249, target 180 successes.
+- Validation primary seeds 52000–52019, reserves 52020–52049, target 20 successes.
+- Future closed-loop test seeds 53000–53099 are reserved and will not be executed in P3. All pools are disjoint from P2 acceptance 31000–31099 and debugging seeds.
+- Only P2 strict successes enter HDF5; record every attempt/failure. Pilot stays separate from the 200 formal episodes.
+- Formal replay sample: stratified random 9 train + 1 validation episodes, selection RNG seed 54000 fixed before collection. Execute stored actions, compare all robot states, cube diagnostics, timestamps, rewards/done flags and RGB frames.
+- All external networking and data operations stay on the server; one render GPU. Publish only source, manifests, light statistics and requested sample screenshots. No policy network training or DSRL.
+
+- Pilot replay: all 10 episodes succeeded and all robot/cube states, timestamps and reward/done signals matched exactly. A strict pixel-equality check flagged one episode: four channel values differed by 1/255 after replay auto-selected GPU 0 instead of capture GPU 1. Diagnose on the capture device before formal collection.
+
+- Full same-device pilot replay still had two channel values differ by 1/255 in one episode, with all physical states exactly equal. Do not enforce unnecessary bitwise render identity: retain strict state/time/signal checks and fix an explicit image-quality tolerance (max 1 LSB, mean 1e-5 LSB) before formal data collection. Preserve measured differences and previous reports.

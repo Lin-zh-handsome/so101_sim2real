@@ -27,3 +27,7 @@
 
 - Actual top-camera direction check: new image matches the prior image rotated clockwise 90 degrees with mean absolute difference 0.027974/255; counterclockwise mismatch 30.616760/255. Wrist image, robot state and cube pose unchanged in the matched-seed comparison.
 - Final camera-updated acceptance also achieved 100/100 genuine successes, mean 6.941 s, zero drops/numerical failures/robot collisions; P1 21/21 passed. All final top/wrist/side videos generated and decoded on server.
+
+## P3 verified pilot findings
+- Environment wrapper captures o_t before env.step and reads actual actuator data.ctrl afterward; expert.py and control behavior unchanged. Pilot 10 strict successes: 1381 actions / 1391 observations, HDF5 25,823,147 bytes; all dimensions, timestamps, ranges, terminal flags and 2782 RGB images checked.
+- Replayed all 10 stored action sequences: 10 task successes; robot states, cube poses, timestamps, reward/done flags exactly equal. GPU rendering can differ at the least-significant color bit, including on one device. Pixel differences are retained; a max 1/255 and mean 1e-5/255 image-comparison tolerance is specified before formal collection. State matching tolerances stay 1e-6 rad / 1e-6 pose / 1e-9 s, with observed errors zero.
