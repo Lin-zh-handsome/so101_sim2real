@@ -28,7 +28,7 @@ System python3 lacks ensurepip; use the existing Conda Python to create the proj
 - Network constraint: server-origin downloads only; local reverse proxy disabled at user request.
 
 ## Final state
-P1 accepted, including the subsequent white-housing appearance update. P2 expert implementation is now active. All runs and media stay server-side.
+P1 accepted. P2 implementation and final validation are complete and published; awaiting project-lead review before P3. Final appearance is white housing, black motors/cube, and top image rotated clockwise 90 degrees. All runs have finished; no training or formal dataset collection is running. Media stay server-side, with only explicitly requested small viewing copies transferred.
 
 - Final documentation push: Git's default push rejected the local codex branch / remote main name mismatch; use the explicit destination `git push origin HEAD:main`. Source and report were already published successfully.
 
@@ -40,7 +40,7 @@ P1 accepted, including the subsequent white-housing appearance update. P2 expert
 8. Finite-state expert, whole-path/contact monitoring and true-lift/drop metrics — complete
 9. Frozen independent 100-seed acceptance and P1 regression — complete
 10. Representative success/failure videos, CSV and P2_REPORT.md — complete
-11. Publish source and lightweight numerical records, stop before P3 — in_progress
+11. Publish source and lightweight numerical records, stop before P3 — complete
 
 ## P2 protocol
 - Keep the original spawn rectangle, cube yaw distribution, reward, physical parameters, 20 Hz actions, cameras and 20 s budget.

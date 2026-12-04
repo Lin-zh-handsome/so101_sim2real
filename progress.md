@@ -49,3 +49,7 @@
 
 - Completed actual clockwise camera validation, final-config held-out 100-seed replay (100/100, 6.941 s mean), P1 regression (21 passed, 4.94 s), and 3 updated full success videos plus the excluded empty-grasp diagnostic.
 - Prepared P2_REPORT.md, README instructions and final lightweight numerical results under results/p2/. Final controller has not been tuned on held-out seeds; user-requested cube/camera appearance changes were separately replayed.
+
+- Published P2 source, final black-cube / clockwise-top-camera configuration, P2_REPORT.md and ~0.5 MB numerical records directly from the server to main (implementation commit 1ba7c5c).
+- Provided the explicitly requested pre/post-rotation full seed-31000 viewing copies (about 0.85 MB each) and a small camera comparison image. All other videos and raw runs remain on the server.
+- P2 complete and stopped pending project-lead review. No P3 dataset collection or policy training started.
