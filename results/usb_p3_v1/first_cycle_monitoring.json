@@ -1,0 +1,24 @@
+[
+  {
+    "release": false,
+    "grasp_lost": false,
+    "first_loss_time_s": null,
+    "monitored_steps": 50,
+    "reward": 0.0,
+    "finger_forces_N": [
+      40.08821276128165,
+      40.09610274552646
+    ]
+  },
+  {
+    "release": true,
+    "grasp_lost": true,
+    "first_loss_time_s": 0.02900000000000002,
+    "monitored_steps": 50,
+    "reward": 0.0,
+    "finger_forces_N": [
+      0.0,
+      0.0
+    ]
+  }
+]

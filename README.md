@@ -156,3 +156,8 @@ MUJOCO_GL=egl .venv/bin/python scripts/check_usb_insertion.py
 ~~~
 
 配置见[configs/usb_insertion.yaml](configs/usb_insertion.yaml)，实际记录与全部命令见[USB_INSERTION_REPORT.md](USB_INSERTION_REPORT.md)。固定演示1/1、随机专家20/20成功，三个物理反例均被拒绝，原任务回归21/21通过。视频与原始轨迹保存在服务器experiments/usb_insertion_v1。
+
+
+## USB-P3示教数据
+
+双相机256像素的USB示教200条，180训练/20验证，数据与PickPlace独立保存在服务器。相机配置见configs/usb_dataset_v1.yaml，实际采集与回放结果见[USB_DATASET_REPORT.md](USB_DATASET_REPORT.md)。可用check_demonstrations.py --task usb检查，replay_usb_demonstrations.py回放，HDF5Demonstrations读取策略观测。

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "episodes": 200,
+  "split_counts": {
+    "train": 180,
+    "validation": 20
+  },
+  "actions": 24981,
+  "observations": 25181,
+  "rgb_images_read": 50362,
+  "constant_image_frames": 0,
+  "pre_step_alignment_checks": 24981,
+  "actual_clipped_control_checks": 24981,
+  "unique_seeds": 200,
+  "errors": []
+}

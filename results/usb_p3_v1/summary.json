@@ -1,0 +1,115 @@
+{
+  "episodes": 200,
+  "split_counts": {
+    "train": 180,
+    "validation": 20
+  },
+  "actions": 24981,
+  "observations": 25181,
+  "rgb_images": 50362,
+  "dataset_size_bytes": 383902546,
+  "collection_code_commit": "7ff20baf4a46a2ec3b557a83a03a843e058f206d",
+  "failed_attempts": 0,
+  "attempts": 200,
+  "technical_interruptions": 0,
+  "image_shape": [
+    256,
+    256,
+    3
+  ],
+  "pilot_replay_successes": 10,
+  "formal_replay_successes": 10,
+  "formal_replay_episodes": 10,
+  "max_replay_joint_error_rad": 0.0,
+  "max_replay_plug_pose_error": 0.0,
+  "max_replay_pixel_error": 1.0,
+  "max_replay_time_error_s": 0.0,
+  "camera_profile": "usb_side_top_256_v1",
+  "camera_selected_visibility": [
+    {
+      "profile": "side_top",
+      "resolution": 256,
+      "camera": "top_cam",
+      "metal_pixels_min": 56,
+      "socket_rim_pixels_min": 1847,
+      "tongue_pixels_min": 1,
+      "aperture_visible_fraction_min": 0.08333333333333333,
+      "metal_pixels_mean": 111.33333333333333,
+      "socket_rim_pixels_mean": 2288.266666666667,
+      "housing_fraction_mean": 0.058436075846354164,
+      "aperture_visible_fraction_mean": 0.4319444444444444
+    },
+    {
+      "profile": "side_top",
+      "resolution": 256,
+      "camera": "wrist_cam",
+      "metal_pixels_min": 307,
+      "socket_rim_pixels_min": 5145,
+      "tongue_pixels_min": 0,
+      "aperture_visible_fraction_min": 0.08333333333333333,
+      "metal_pixels_mean": 364.6,
+      "socket_rim_pixels_mean": 5575.933333333333,
+      "housing_fraction_mean": 0.16147359212239584,
+      "aperture_visible_fraction_mean": 0.4166666666666667
+    }
+  ],
+  "future_test_seed_count": 100,
+  "future_test_seeds_used": false,
+  "trajectory_length": {
+    "min": 123,
+    "max": 128,
+    "mean": 124.905,
+    "std": 1.2790523836027985
+  },
+  "mother_port_coverage": {
+    "x_min_max_m": [
+      0.19503561773418004,
+      0.23494379761558992
+    ],
+    "y_min_max_m": [
+      -0.034727320596398555,
+      0.004916177093288059
+    ],
+    "yaw_min_max_deg": [
+      -2.9811495760752607,
+      2.9952073917968938
+    ],
+    "occupied_4x4_cells": 16,
+    "total_4x4_cells": 16,
+    "cell_counts": [
+      [
+        15,
+        7,
+        15,
+        16
+      ],
+      [
+        12,
+        6,
+        15,
+        7
+      ],
+      [
+        14,
+        12,
+        11,
+        10
+      ],
+      [
+        17,
+        17,
+        8,
+        18
+      ]
+    ]
+  },
+  "physical_diagnostics": {
+    "depth_min_mm": 4.604805714237596,
+    "depth_max_mm": 4.612291658524552,
+    "max_lateral_error_mm": 0.0028217883314542837,
+    "max_orientation_error_deg": 0.1382813951646166,
+    "peak_socket_force_N": 0.0,
+    "grasp_losses": 0,
+    "numeric_failures": 0
+  }
+}
