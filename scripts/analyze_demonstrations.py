@@ -26,7 +26,7 @@ def describe(array):
             "mean":array.mean(axis=0).tolist(),"std":array.std(axis=0).tolist(),
             "quantiles":{str(q):np.quantile(array,q,axis=0).tolist() for q in [.01,.05,.5,.95,.99]}}
 
-def main():
+def main(task="pickplace"):
     parser=argparse.ArgumentParser();parser.add_argument("dataset",type=Path)
     parser.add_argument("--output",type=Path,required=True)
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
@@ -36,10 +36,20 @@ def main():
         for episode_id in reader.episode_ids():
             g=reader.file["episodes"][episode_id];split=str(g.attrs["split"])
             action=g["actions"][:];state=g["observations/robot_state"][:]
-            pose=g["diagnostics/cube_pose"][0]
-            w,x,y,z=pose[3:];yaw=np.arctan2(2*(w*z+x*y),1-2*(y*y+z*z))
+            if task=="usb":
+                result=json.loads(g.attrs["expert_result_json"])
+                pose=g["diagnostics/entry"][0]
+                yaw=result["initialization"]["alignment_yaw"]
+            else:
+                pose=g["diagnostics/cube_pose"][0]
+                w,x,y,z=pose[3:];yaw=np.arctan2(2*(w*z+x*y),1-2*(y*y+z*z))
             record={"episode_id":episode_id,"split":split,"seed":int(g.attrs["seed"]),
                     "length":len(action),"initial_xy":pose[:2].tolist(),"yaw_deg":float(np.degrees(yaw))}
+            if task=="usb":
+                init=result["initialization"]
+                record.update(initial_xy_error=init["alignment_xy"],initial_actual_tip=init["actual_tip"],
+                    insertion_depth_m=result["insertion_depth_m"],lateral_error_m=result["lateral_error_m"],
+                    orientation_error_rad=result["orientation_error_rad"])
             entries.append(record)
             data=by_split.setdefault(split,{"actions":[],"states":[],"action_time_states":[],"differences":[]})
             data["actions"].append(action);data["states"].append(state)
@@ -55,7 +65,10 @@ def main():
                                                "robot_state_action_time":describe(data["action_time_states"]),
                                                "mean_abs_action_minus_next_state":np.abs(data["differences"]).mean(axis=0).tolist()}
         length=np.array([e["length"] for e in entries]);xy=np.array([e["initial_xy"] for e in entries]);yaw=np.array([e["yaw_deg"] for e in entries])
-        cfg=manifest["environment_config"]["scene"]
+        cfg=dict(manifest["environment_config"]["scene"])
+        if task=="usb":
+            uc=manifest["environment_config"]["usb"]
+            cfg.update(spawn_x=uc["socket_x"],spawn_y=uc["socket_y"])
         coverage,_,_=np.histogram2d(xy[:,0],xy[:,1],bins=[np.linspace(*cfg["spawn_x"],5),np.linspace(*cfg["spawn_y"],5)])
         summary["trajectory_length"]={"min":int(length.min()),"max":int(length.max()),"mean":float(length.mean()),"std":float(length.std())}
         summary["initial_coverage"]={"x_min_max_m":[float(xy[:,0].min()),float(xy[:,0].max())],
@@ -86,11 +99,11 @@ def main():
             label="训练集" if split=="train" else "验证集"
             axes[0].hist([e["length"] for e in subset],bins=np.arange(length.min()-.5,length.max()+1.5),alpha=.6,label=label,color=color)
             axes[1].scatter([e["initial_xy"][0]*100 for e in subset],[e["initial_xy"][1]*100 for e in subset],s=17,alpha=.7,label=label,color=color)
-            axes[2].hist([e["yaw_deg"] for e in subset],bins=np.linspace(-180,180,13),alpha=.6,label=label,color=color)
+            axes[2].hist([e["yaw_deg"] for e in subset],bins=np.linspace(-3,3,13) if task=="usb" else np.linspace(-180,180,13),alpha=.6,label=label,color=color)
         axes[0].set(xlabel="轨迹控制步数",ylabel="轨迹数",title="轨迹长度")
-        axes[1].set(xlabel="X / cm（厘米）",ylabel="Y / cm（厘米）",title="方块初始位置覆盖")
+        axes[1].set(xlabel="X / cm（厘米）",ylabel="Y / cm（厘米）",title="母口位置覆盖" if task=="usb" else "方块初始位置覆盖")
         axes[1].set_xlim(np.asarray(cfg["spawn_x"])*100);axes[1].set_ylim(np.asarray(cfg["spawn_y"])*100);axes[1].grid(alpha=.2)
-        axes[2].set(xlabel="初始旋转角 / °",ylabel="轨迹数",title="方块初始朝向")
+        axes[2].set(xlabel="初始旋转角 / °",ylabel="轨迹数",title="初始偏航误差" if task=="usb" else "方块初始朝向")
         axes[0].legend();axes[1].legend();axes[2].legend()
         fig.savefig(args.output/"trajectory_and_coverage.png",dpi=150);plt.close(fig)
         sample_ids=[reader.episode_ids("train")[0],reader.episode_ids("train")[90],reader.episode_ids("validation")[0]]
@@ -98,20 +111,28 @@ def main():
         text_font=ImageFont.truetype(FONT,13) if FONT else ImageFont.load_default(size=13)
         for episode_id in sample_ids:
             g=reader.file["episodes"][episode_id]
-            lifted=np.flatnonzero(g["diagnostics/grasp_lift_verified"][:])
-            indices=[0,int(lifted[0]),len(g["actions"])]
-            image=Image.new("RGB",(256,3*150),(22,25,32));draw=ImageDraw.Draw(image)
-            for row,(index,label) in enumerate(zip(indices,["初始观测","真实抬升","最终观测"])):
-                image.paste(Image.fromarray(g["observations/top_rgb"][index]),(0,row*150+22))
-                image.paste(Image.fromarray(g["observations/wrist_rgb"][index]),(128,row*150+22))
-                draw.text((4,row*150+3),f"{label}  t={g['observations/timestamp'][index]:.2f}s",font=text_font,fill="white")
+            if task=="usb":
+                phases=g["diagnostics/phase"].asstr()[:]
+                indices=[int(np.flatnonzero(phases=="approach")[-1])+1,
+                    int(np.flatnonzero(phases=="align")[-1])+1,
+                    int(np.flatnonzero(g["diagnostics/insertion_depth_m"][:]>=.002)[0])]
+                labels=["接近","对准","插入"]
+            else:
+                lifted=np.flatnonzero(g["diagnostics/grasp_lift_verified"][:])
+                indices=[0,int(lifted[0]),len(g["actions"])];labels=["初始观测","真实抬升","最终观测"]
+            height,width=g["observations/top_rgb"].shape[1:3];pitch=height+22
+            image=Image.new("RGB",(2*width,3*pitch),(22,25,32));draw=ImageDraw.Draw(image)
+            for row,(index,label) in enumerate(zip(indices,labels)):
+                image.paste(Image.fromarray(g["observations/top_rgb"][index]),(0,row*pitch+22))
+                image.paste(Image.fromarray(g["observations/wrist_rgb"][index]),(width,row*pitch+22))
+                draw.text((4,row*pitch+3),f"{label}  t={g['observations/timestamp'][index]:.2f}s",font=text_font,fill="white")
             filename=f"sample_{episode_id}.png";image.save(args.output/filename)
             samples.append({"episode_id":episode_id,"seed":int(g.attrs["seed"]),"split":str(g.attrs["split"]),
                             "observation_indices":indices,"file":filename})
         first=reader.file["episodes"][sample_ids[0]]
-        close_indices=np.flatnonzero(first["diagnostics/phase"].asstr()[:]=="close")
+        close_indices=np.flatnonzero(first["diagnostics/phase"].asstr()[:]==("insert" if task=="usb" else "close"))
         t=int(close_indices[-1])
-        summary["action_label_example"]={"episode_id":sample_ids[0],"step":t,"phase":"close",
+        summary["action_label_example"]={"episode_id":sample_ids[0],"step":t,"phase":"insert" if task=="usb" else "close",
                                         "actual_gripper_command_rad":float(first["actions"][t,5]),
                                         "next_measured_gripper_position_rad":float(first["observations/robot_state"][t+1,5])}
         summary["samples"]=samples

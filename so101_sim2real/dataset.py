@@ -23,7 +23,8 @@ def snapshot(env):
             "finger_forces":np.array([monitor.force_fixed,monitor.force_moving]) if monitor else np.zeros(2)}
 
 class EpisodeTrace:
-    def __init__(self,env,obs,info):
+    def __init__(self,env,obs,info,snapshot_fn=snapshot,phase_fn=None):
+        self.snapshot_fn=snapshot_fn;self.phase_fn=phase_fn
         self.observations={k:[] for k in POLICY_KEYS}
         self.timestamps=[];self.sensor_timestamps=[];self.diagnostics={}
         self.actions=[];self.rewards=[];self.terminated=[];self.truncated=[]
@@ -36,7 +37,7 @@ class EpisodeTrace:
         for key in POLICY_KEYS:self.observations[key].append(np.array(obs[key],copy=True))
         self.timestamps.append(float(info["sim_time"]))
         self.sensor_timestamps.append([info["observation_timestamps"][k] for k in SENSOR_KEYS])
-        for key,value in snapshot(env).items():
+        for key,value in self.snapshot_fn(env).items():
             self.diagnostics.setdefault(key,[]).append(np.array(value,copy=True))
 
     def before_step(self,env,action):
@@ -48,7 +49,7 @@ class EpisodeTrace:
         requested=np.asarray(action,dtype=np.float64)
         self.pending={"expected_ctrl":np.clip(requested,env.action_space.low,env.action_space.high),
                       "time":float(env.data.time),
-                      "phase":env.monitor.phase if env.monitor is not None else "unknown"}
+                      "phase":self.phase_fn(env) if self.phase_fn else (env.monitor.phase if env.monitor is not None else "unknown")}
         self.pre_step_checks+=1
 
     def after_step(self,env,obs,reward,terminated,truncated,info):
@@ -79,10 +80,11 @@ class RecordingSO101Env(MonitoredSO101Env):
         return output
 
 class DemonstrationWriter:
-    def __init__(self,path,manifest):
+    def __init__(self,path,manifest,entry_metadata=None):
+        self.entry_metadata=entry_metadata
         self.path=Path(path);self.path.parent.mkdir(parents=True,exist_ok=True)
         self.file=h5py.File(self.path,"x")
-        self.file.attrs["schema"]="so101-p3-v1"
+        self.file.attrs["schema"]=manifest.get("schema","so101-p3-v1")
         self.file.attrs["manifest_json"]=json.dumps(manifest)
         self.file.attrs["action_units"]="radians"
         self.file.attrs["action_source"]="actual data.ctrl for named actuators after env.step"
@@ -119,13 +121,16 @@ class DemonstrationWriter:
                             "pre_step_checks":trace.pre_step_checks,
                             "actual_control_checks":trace.applied_control_checks,
                             "source_commit":source_commit})
-        initial=np.asarray(trace.diagnostics["cube_pose"][0])
-        w,x,y,z=initial[3:]
-        yaw=float(np.arctan2(2*(w*z+x*y),1-2*(y*y+z*z)))
         entry={"episode_id":episode_id,"seed":result["seed"],"split":split,"actions":t,
                "observations":t+1,"duration_s":trace.timestamps[-1],"strict_success":True,
-               "initial_cube_pose":initial.tolist(),"initial_yaw_rad":yaw,
                "pre_step_checks":trace.pre_step_checks,"actual_control_checks":trace.applied_control_checks}
+        if self.entry_metadata is not None:
+            entry.update(self.entry_metadata(trace,result))
+        else:
+            initial=np.asarray(trace.diagnostics["cube_pose"][0]);w,x,y,z=initial[3:]
+            entry.update(initial_cube_pose=initial.tolist(),
+                initial_yaw_rad=float(np.arctan2(2*(w*z+x*y),1-2*(y*y+z*z))))
+        group.attrs["entry_json"]=json.dumps(entry)
         self.entries.append(entry);self.split_ids.setdefault(split,[]).append(episode_id)
         self.file.flush()
         return entry
@@ -168,13 +173,14 @@ class HDF5Demonstrations:
     def __enter__(self):return self
     def __exit__(self,*args):self.close()
 
-def validate_dataset(path,report_path=None):
+def validate_dataset(path,report_path=None,episode_validator=None):
     errors=[];rows=[];total=0;image_frames=0;clip_checks=0;pre_checks=0
     splits={};seen_seeds=set();seen_ids=set();constant_frames=0
     with HDF5Demonstrations(path) as reader:
         manifest=reader.manifest
         low=np.asarray(manifest["action_low"]);high=np.asarray(manifest["action_high"])
-        future=set(manifest["protocol"]["future_test_seeds"])
+        future=set(manifest["protocol"]["future_test_seeds"])|set(manifest["protocol"].get("excluded_seeds",[]))
+        image=manifest.get("environment_config",{}).get("image",{"height":128,"width":128})
         ids=reader.episode_ids()
         for split in reader.file["splits"]:
             members=reader.episode_ids(split);splits[split]=len(members)
@@ -193,9 +199,10 @@ def validate_dataset(path,report_path=None):
             t=len(group["actions"]);total+=t
             try:
                 assert t>0
+                assert set(group["observations"])==set(POLICY_KEYS)|{"timestamp"}
                 for key in POLICY_KEYS:
                     dataset=group["observations"][key]
-                    shape=(t+1,128,128,3) if key.endswith("_rgb") else (t+1,6)
+                    shape=(t+1,image["height"],image["width"],3) if key.endswith("_rgb") else (t+1,6)
                     assert dataset.shape==shape,(key,dataset.shape,shape)
                     assert dataset.dtype==(np.dtype("uint8") if key.endswith("_rgb") else np.dtype("float32"))
                     if key.endswith("_rgb"):
@@ -220,11 +227,14 @@ def validate_dataset(path,report_path=None):
                 assert np.array_equal(group["diagnostics/sensor_timestamps"][:],np.repeat(timestamp[:,None],3,axis=1))
                 assert int(group.attrs["pre_step_checks"])==int(group.attrs["actual_control_checks"])==t
                 result=json.loads(group.attrs["expert_result_json"])
-                assert result["success"] and result["grasp_lift_verified"] and not result["dropped"]
-                assert not result["numeric_failure"] and result["max_robot_penetration_m"]<=.002
-                assert result["max_cube_table_penetration_m"]<=.002 and all(result["stages"].values())
                 assert bool(group.attrs["strict_success"])
-                assert len(group["diagnostics/cube_pose"])==t+1
+                if episode_validator is None:
+                    assert result["success"] and result["grasp_lift_verified"] and not result["dropped"]
+                    assert not result["numeric_failure"] and result["max_robot_penetration_m"]<=.002
+                    assert result["max_cube_table_penetration_m"]<=.002 and all(result["stages"].values())
+                    assert len(group["diagnostics/cube_pose"])==t+1
+                else:
+                    episode_validator(group,result)
                 pre_checks+=int(group.attrs["pre_step_checks"]);clip_checks+=int(group.attrs["actual_control_checks"])
                 rows.append({"episode_id":episode_id,"seed":seed,"split":split,"actions":t,"observations":t+1})
             except (AssertionError,KeyError,ValueError) as exc:
@@ -238,3 +248,51 @@ def validate_dataset(path,report_path=None):
     if report_path:Path(report_path).write_text(json.dumps(report,indent=2)+"\n")
     if errors:raise ValueError(json.dumps(report))
     return report
+
+
+
+def replay_transition_sequence(reader,episode_id,env,pose_key="cube_pose",after_reset=None,
+                               before_action=None,strict_success=None):
+    """Replay actual saved commands, comparing T+1 states/images and T transition signals."""
+    group=reader.file["episodes"][episode_id];seed=int(group.attrs["seed"])
+    actions=group["actions"][:];states=group["observations/robot_state"][:]
+    times=group["observations/timestamp"][:];poses=group["diagnostics"][pose_key][:]
+    phases=group["diagnostics/phase"].asstr()[:]
+    obs,info=env.reset(seed=seed)
+    if after_reset:after_reset(env)
+    maxima={"robot_state":0.,"object_pose":0.,"timestamp":0.,"image_pixel":0.}
+    image_sum=0.;pixels=0;signals=True;ended=False
+    def compare(index):
+        nonlocal image_sum,pixels
+        maxima["robot_state"]=max(maxima["robot_state"],float(np.max(np.abs(obs["robot_state"]-states[index]))))
+        maxima["object_pose"]=max(maxima["object_pose"],float(np.max(np.abs(env.diagnostics()[pose_key]-poses[index]))))
+        maxima["timestamp"]=max(maxima["timestamp"],abs(float(info["sim_time"])-times[index]))
+        for key in ("top_rgb","wrist_rgb"):
+            difference=np.abs(obs[key].astype(np.int16)-group["observations"][key][index].astype(np.int16))
+            maxima["image_pixel"]=max(maxima["image_pixel"],float(difference.max()))
+            image_sum+=float(difference.sum());pixels+=difference.size
+    compare(0)
+    for t,action in enumerate(actions):
+        if before_action:before_action(env,str(phases[t]))
+        obs,reward,term,trunc,info=env.step(action);compare(t+1)
+        signals&=(reward==float(group["rewards"][t]) and term==bool(group["terminated"][t])
+                  and trunc==bool(group["truncated"][t]))
+        if term or trunc:
+            ended=True
+            if t!=len(actions)-1:signals=False
+            break
+    success=ended and (strict_success(env,info) if strict_success else bool(info["is_success"]))
+    tolerance=reader.manifest["protocol"].get("replay_tolerances",{})
+    state_consistent=(maxima["robot_state"]<=tolerance.get("robot_state_rad",1e-6)
+        and maxima["object_pose"]<=tolerance.get(pose_key,1e-6)
+        and maxima["timestamp"]<=tolerance.get("timestamp_s",1e-9) and signals)
+    image_consistent=(maxima["image_pixel"]<=tolerance.get("max_image_pixel_lsb",1)
+        and image_sum/pixels<=tolerance.get("mean_image_pixel_lsb",1e-5))
+    return {"episode_id":episode_id,"seed":seed,"split":str(group.attrs["split"]),
+        "success":bool(success),"consistent":bool(state_consistent and image_consistent),
+        "state_consistent":bool(state_consistent),"image_comparison_passed":bool(image_consistent),
+        "max_abs_robot_state_error_rad":maxima["robot_state"],
+        "max_abs_object_pose_error":maxima["object_pose"],"max_abs_timestamp_error_s":maxima["timestamp"],
+        "max_image_pixel_error":maxima["image_pixel"],"mean_image_pixel_error":image_sum/pixels,
+        "reward_and_terminal_signals_match":bool(signals),"control_steps":len(actions),
+        "completion_time_s":float(env.data.time)}

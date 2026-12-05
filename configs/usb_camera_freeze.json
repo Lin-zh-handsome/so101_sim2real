@@ -1,0 +1,61 @@
+{
+  "profile": "usb_side_top_256_v1",
+  "image": {
+    "width": 256,
+    "height": 256
+  },
+  "camera": {
+    "top_pos": [
+      0.27,
+      -0.16,
+      0.16
+    ],
+    "top_fovy": 35,
+    "top_quat": [
+      0.595486259400063,
+      0.3813084248554193,
+      -0.2020558460488732,
+      0.6776233725879546
+    ],
+    "wrist_pos": [
+      0.004,
+      0.075,
+      -0.08
+    ],
+    "wrist_quat": [
+      0.877226794057092,
+      -0.4800761937321162,
+      0.0,
+      0.0
+    ],
+    "wrist_fovy": 50,
+    "profile": "usb_side_top_256_v1"
+  },
+  "selection_probes": [
+    99000,
+    99001,
+    99002,
+    99003,
+    99004
+  ],
+  "stages": [
+    "approach",
+    "align",
+    "insert"
+  ],
+  "reason": "Both views retain visible metal and receptacle rim in every probe;256px preserves substantially more usable detail. USB-only oblique fixed camera and offset wrist camera leave PickPlace unchanged.",
+  "wrist_mount_change_m": {
+    "delta_from_upstream": [
+      0.00696,
+      0.02064,
+      -0.0269
+    ]
+  },
+  "frozen_before_collection": true,
+  "policy_keys": [
+    "top_rgb",
+    "wrist_rgb",
+    "robot_state"
+  ],
+  "diagnostic_visibility_is_policy_input": false
+}

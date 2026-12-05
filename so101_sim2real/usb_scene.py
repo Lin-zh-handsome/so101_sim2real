@@ -9,6 +9,11 @@ def build_usb_scene(cfg):
     world = root.find("worldbody")
     world.remove(world.find("body[@name='cube']"))
     world.remove(world.find("geom[@name='target_zone']"))
+    wrist=root.find(".//camera[@name='wrist_cam']")
+    camera=cfg.get("camera",{})
+    for key,attribute in [("wrist_pos","pos"),("wrist_quat","quat")]:
+        if key in camera:wrist.set(attribute,numbers(camera[key]))
+    if "wrist_fovy" in camera:wrist.set("fovy",str(camera["wrist_fovy"]))
     generated = ET.parse(ROOT / "assets/usb_a/usb_a.xml").getroot()
     for item in generated.findall("./default/default"):
         root.find("default").append(deepcopy(item))

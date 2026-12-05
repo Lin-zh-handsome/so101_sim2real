@@ -58,6 +58,9 @@ class SO101USBInsertionEnv(SO101PickPlaceEnv):
         self._needs_reset=True
         self.max_robot_penetration=self.max_socket_penetration=self.max_socket_force=0.
         self.grasp_lost=False
+        self._monitoring_physics=False
+        self.monitored_physics_steps=0
+        self.first_grasp_loss_time=None
         self.initialization={}
 
     def reset(self,*,seed=None,options=None):
@@ -113,6 +116,9 @@ class SO101USBInsertionEnv(SO101PickPlaceEnv):
         self._steps=self._stable_steps=0;self._needs_reset=False
         self.max_robot_penetration=self.max_socket_penetration=self.max_socket_force=0.
         self.grasp_lost=False
+        self._monitoring_physics=False
+        self.monitored_physics_steps=0
+        self.first_grasp_loss_time=None
         metrics=self._success_metrics()
         if not metrics["bilateral_grasp"]:
             raise RuntimeError("Initial physical pregrasp did not settle")
@@ -152,7 +158,9 @@ class SO101USBInsertionEnv(SO101PickPlaceEnv):
         self.max_socket_penetration=max(self.max_socket_penetration,socket_pen)
         self.max_socket_force=max(self.max_socket_force,contact_force)
         bilateral=min(ff,fm)>=self.cfg["usb"]["minimum_grip_force"]
-        if self._steps>0 and not bilateral:self.grasp_lost=True
+        if self._monitoring_physics and not bilateral:
+            self.grasp_lost=True
+            if self.first_grasp_loss_time is None:self.first_grasp_loss_time=float(d.time)
         velocity=d.qvel[self.plug_dof:self.plug_dof+6]
         linear=float(np.linalg.norm(velocity[:3]));angular=float(np.linalg.norm(velocity[3:]))
         uc=self.cfg["usb"]
@@ -169,7 +177,9 @@ class SO101USBInsertionEnv(SO101PickPlaceEnv):
             "socket_contact_force_N":contact_force,"max_socket_force_N":self.max_socket_force,
             "max_robot_penetration_m":self.max_robot_penetration,
             "max_socket_penetration_m":self.max_socket_penetration,
-            "grasp_lost":bool(self.grasp_lost),"numeric_failure":bool(numeric),"valid_insertion":bool(valid)}
+            "grasp_lost":bool(self.grasp_lost),"numeric_failure":bool(numeric),"valid_insertion":bool(valid),
+            "monitored_physics_steps":self.monitored_physics_steps,
+            "first_grasp_loss_time_s":self.first_grasp_loss_time}
 
     def step(self,action):
         if self._needs_reset:raise gym.error.ResetNeeded("Call reset before stepping")
@@ -177,10 +187,15 @@ class SO101USBInsertionEnv(SO101PickPlaceEnv):
         if raw.shape!=(6,) or not np.isfinite(raw).all():raise ValueError("Expected six finite absolute joint targets")
         clipped=np.clip(raw,self.action_space.low,self.action_space.high)
         self.data.ctrl[self.actuator_ids]=clipped
-        for _ in range(self.frame_skip):
-            mujoco.mj_step(self.model,self.data);mujoco.mj_forward(self.model,self.data)
-            metrics=self._success_metrics()
-            self._stable_steps=self._stable_steps+1 if metrics["valid_insertion"] else 0
+        self._monitoring_physics=True
+        try:
+            for _ in range(self.frame_skip):
+                mujoco.mj_step(self.model,self.data);mujoco.mj_forward(self.model,self.data)
+                self.monitored_physics_steps+=1
+                metrics=self._success_metrics()
+                self._stable_steps=self._stable_steps+1 if metrics["valid_insertion"] else 0
+        finally:
+            self._monitoring_physics=False
         self._steps+=1
         success=self._stable_steps*self.model.opt.timestep+1e-10>=self.cfg["usb"]["stable_seconds"]
         term=bool(success);trunc=bool(self._steps>=self.cfg["episode"]["max_steps"] and not term)

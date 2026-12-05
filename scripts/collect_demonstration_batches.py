@@ -8,6 +8,11 @@ from so101_sim2real.config import ROOT
 from so101_sim2real.dataset import DemonstrationWriter
 
 def episode_entry(group,new_id,source_file,source_id):
+    if "plug_pose" in group["diagnostics"]:
+        entry=json.loads(group.attrs["entry_json"])
+        entry.update(episode_id=new_id,source_hdf5=str(source_file),source_episode_id=source_id,
+            source_commit=str(group.attrs["source_commit"]))
+        return entry
     pose=group["diagnostics/cube_pose"][0];w,x,y,z=pose[3:]
     t=len(group["actions"])
     return {"episode_id":new_id,"seed":int(group.attrs["seed"]),"split":str(group.attrs["split"]),
@@ -21,6 +26,7 @@ def episode_entry(group,new_id,source_file,source_id):
 
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument("--task",choices=["pickplace","usb"],default="pickplace")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--recover-partial",type=Path)
     parser.add_argument("--config",type=Path,help="Environment YAML propagated to every collection worker")
@@ -30,7 +36,7 @@ def main():
     started_unix=time.time()
     configure_rendering()
     env=dict(os.environ,OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",PYTHONFAULTHANDLER="1")
-    protocol=json.loads((ROOT/"configs/p3_collection.json").read_text())
+    protocol=json.loads((ROOT/("configs/usb_collection.json" if args.task=="usb" else "configs/p3_collection.json")).read_text())
     complete={"train":[],"validation":[]};sources=[];attempts=[];events=[]
     if args.recover_partial:
         partial=args.recover_partial/"demonstrations.hdf5"
@@ -63,7 +69,7 @@ def main():
         if remaining:raise RuntimeError("Not enough planned primary seeds for missing episodes")
     def execute(job):
         directory,plan=job
-        command=[str(ROOT/".venv/bin/python"),"-X","faulthandler","scripts/collect_demonstrations.py",
+        command=[str(ROOT/".venv/bin/python"),"-X","faulthandler","scripts/collect_usb_demonstrations.py" if args.task=="usb" else "scripts/collect_demonstrations.py",
                  "--mode","worker","--worker-plan",str(plan.resolve()),"--output",str(directory.resolve())]
         if args.config:command.extend(["--config",str(args.config.resolve())])
         with (directory/"run.log").open("w") as log:
@@ -97,6 +103,8 @@ def main():
                     new_id=f"episode_{len(writer.entries):06d}"
                     f.copy(group,writer.episodes,name=new_id)
                     entry=episode_entry(group,new_id,source,source_id)
+                    if "plug_pose" in group["diagnostics"]:
+                        writer.episodes[new_id].attrs["entry_json"]=json.dumps(entry)
                     writer.entries.append(entry);writer.split_ids.setdefault(entry["split"],[]).append(new_id)
                 writer.file.flush()
         counts={split:len(ids) for split,ids in writer.split_ids.items()}
