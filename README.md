@@ -142,3 +142,17 @@ with HDF5Demonstrations("datasets/p3/formal_soft_gloss_v1/demonstrations.hdf5") 
 已完成250轮训练及五个节点各50回合评测。最佳第250轮严格成功49/50（98%）。模型采用官方双路残差视觉编码器和条件一维去噪网络，完整权重与视频留在服务器。
 
 详见 [P4_REPORT.md](P4_REPORT.md) 和 [results/p4/](results/p4/)。使用 configs/p4_cnn_dp.yaml 和 scripts/run_p4.py 可恢复原任务；已有分片不会重复评测。
+
+
+## USB-A插入任务
+
+新增SO101USBInsertion-v0：固定朝上的USB-A母口、真实摩擦夹持的自由插头，复用SO101、双相机和六维绝对关节动作。USB任务使用20赫兹控制与1毫秒物理步长，静态资产已包含，无需安装mjfit。
+
+~~~bash
+MUJOCO_GL=egl .venv/bin/python scripts/preview_usb_insertion.py
+MUJOCO_GL=egl .venv/bin/python scripts/run_usb_insertion.py --fixed --video
+MUJOCO_GL=egl .venv/bin/python scripts/run_usb_insertion.py --seed 91100 --episodes 20
+MUJOCO_GL=egl .venv/bin/python scripts/check_usb_insertion.py
+~~~
+
+配置见[configs/usb_insertion.yaml](configs/usb_insertion.yaml)，实际记录与全部命令见[USB_INSERTION_REPORT.md](USB_INSERTION_REPORT.md)。固定演示1/1、随机专家20/20成功，三个物理反例均被拒绝，原任务回归21/21通过。视频与原始轨迹保存在服务器experiments/usb_insertion_v1。

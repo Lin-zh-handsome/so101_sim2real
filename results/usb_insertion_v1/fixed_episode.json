@@ -1,0 +1,59 @@
+{
+  "seed": 91000,
+  "success": true,
+  "steps": 124,
+  "completion_time_s": 6.200000000000405,
+  "failure": null,
+  "failure_stage": null,
+  "initialization": {
+    "seed": 91000,
+    "socket_xy": [
+      0.215,
+      -0.015
+    ],
+    "alignment_xy": [
+      0.0,
+      0.0
+    ],
+    "alignment_yaw": 0.0,
+    "reverse_plug": false,
+    "actual_tip": [
+      0.21406843553958457,
+      -0.014989679784093757,
+      0.04494554903931239
+    ],
+    "finger_forces_N": [
+      39.99263336873338,
+      39.999702146459725
+    ]
+  },
+  "stages": {
+    "approach": true,
+    "align": true,
+    "alignment": true,
+    "insert": true,
+    "depth": true,
+    "stable_hold": true
+  },
+  "insertion_depth_m": 0.004609943698435336,
+  "lateral_error_m": 1.2461334340384114e-06,
+  "orientation_error_rad": 0.0023168449295516394,
+  "yaw_error_rad": -3.0212473754095297e-07,
+  "plug_linear_speed": 0.0007697713657474599,
+  "plug_angular_speed": 0.003702950446242135,
+  "bilateral_grasp": true,
+  "finger_forces_N": [
+    40.45770513290003,
+    40.47237048145617
+  ],
+  "socket_contact_force_N": 0.0,
+  "max_socket_force_N": 0.0,
+  "max_robot_penetration_m": 0.0,
+  "max_socket_penetration_m": 0.0,
+  "grasp_lost": false,
+  "numeric_failure": false,
+  "valid_insertion": true,
+  "is_success": true,
+  "sim_time": 6.200000000000405,
+  "stable_duration": 0.537
+}

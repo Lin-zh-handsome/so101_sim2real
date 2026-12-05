@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/younghyopark/mjfit",
+  "commit": "5833f465896e1e06bc4be4f003be847f5183a4db",
+  "version": "0.1.0",
+  "license": "MIT",
+  "configuration": "src/mjfit/configs/pegs/usb_a.yaml",
+  "geometry": {
+    "hole_m": [
+      0.012,
+      0.0045
+    ],
+    "tongue_m": [
+      0.008,
+      0.0015
+    ],
+    "tongue_center_m": [
+      0,
+      0.001
+    ],
+    "clearance_per_side_m": 0.0001,
+    "plate_size_m": 0.03,
+    "plate_thickness_m": 0.005,
+    "plug_length_m": 0.012,
+    "pocket_depth_m": 0.0051,
+    "grip_case_m": [
+      0.025,
+      0.025,
+      0.02
+    ],
+    "plug_mass_kg": 0.02
+  },
+  "changes": "Only grip outline 25x25mm and total plug mass20g; insertion section and contact parameters unchanged.",
+  "reference_project": {
+    "repository": "https://github.com/het915/precise_vla_manipulation",
+    "commit": "602330d0f967cbd51fabe66523fe4440f421e2ca",
+    "license": "MIT",
+    "use": "Approach/pre-insert/slow descent staging; UR5e assets and rigid plug attachment were not imported."
+  }
+}

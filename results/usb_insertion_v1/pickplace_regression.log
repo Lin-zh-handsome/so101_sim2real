@@ -1,0 +1,20 @@
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+tests/test_acceptance.py::test_gymnasium_interface
+  /home/hanjinwei/p1/so101_sim2real/.venv/lib/python3.13/site-packages/gymnasium/utils/env_checker.py:394: UserWarning: WARN: For Box action spaces, we recommend using a symmetric and normalized space (range=[-1, 1] or [0, 1]). See https://stable-baselines3.readthedocs.io/en/master/guide/rl_tips.html for more information.
+    logger.warn(
+
+tests/test_acceptance.py::test_gymnasium_interface
+  /home/hanjinwei/p1/so101_sim2real/.venv/lib/python3.13/site-packages/gymnasium/utils/env_checker.py:372: UserWarning: WARN: A Box observation space minimum value is -infinity. This is probably too low.
+    logger.warn(
+
+tests/test_acceptance.py::test_gymnasium_interface
+  /home/hanjinwei/p1/so101_sim2real/.venv/lib/python3.13/site-packages/gymnasium/utils/env_checker.py:376: UserWarning: WARN: A Box observation space maximum value is infinity. This is probably too high.
+    logger.warn(
+
+tests/test_acceptance.py::test_gymnasium_interface
+  /home/hanjinwei/p1/so101_sim2real/.venv/lib/python3.13/site-packages/gymnasium/utils/env_checker.py:496: UserWarning: WARN: Not able to test alternative render modes due to the environment not having a spec. Try instantiating the environment through `gymnasium.make`
+    logger.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 4 warnings in 4.25s

@@ -1,0 +1,129 @@
+[
+  {
+    "case": "reversed",
+    "passed": true,
+    "steps": 81,
+    "peak_socket_force_N": 4.568758121788155,
+    "physically_blocked": true,
+    "insertion_depth_m": 9.111786147229795e-07,
+    "lateral_error_m": 7.321627777892564e-06,
+    "orientation_error_rad": 3.1375396911262468,
+    "yaw_error_rad": 3.137539766502096,
+    "plug_linear_speed": 8.403258031999659e-05,
+    "plug_angular_speed": 0.004656679253561462,
+    "bilateral_grasp": true,
+    "finger_forces_N": [
+      38.3704804184721,
+      37.9383940958995
+    ],
+    "socket_contact_force_N": 1.227394904422035,
+    "max_socket_force_N": 7.329949362731496,
+    "max_robot_penetration_m": 0.0,
+    "max_socket_penetration_m": 4.437363525578632e-06,
+    "grasp_lost": false,
+    "numeric_failure": false,
+    "valid_insertion": false,
+    "is_success": false,
+    "sim_time": 4.049999999999687,
+    "step_count": 81,
+    "stable_duration": 0.0,
+    "observation_timestamps": {
+      "top_rgb": 4.049999999999687,
+      "wrist_rgb": 4.049999999999687,
+      "robot_state": 4.049999999999687
+    },
+    "action_clipped": false
+  },
+  {
+    "case": "outside",
+    "passed": true,
+    "steps": 81,
+    "peak_socket_force_N": 3.8430690088728845,
+    "physically_blocked": true,
+    "insertion_depth_m": -1.7498736762378009e-06,
+    "lateral_error_m": 0.008000731043282985,
+    "orientation_error_rad": 0.004082390224009265,
+    "yaw_error_rad": -0.0039586993753639825,
+    "plug_linear_speed": 3.071935766192043e-06,
+    "plug_angular_speed": 0.00030927180655883433,
+    "bilateral_grasp": true,
+    "finger_forces_N": [
+      38.46957908612216,
+      38.221763800052685
+    ],
+    "socket_contact_force_N": 0.984177502123972,
+    "max_socket_force_N": 6.013026436220013,
+    "max_robot_penetration_m": 0.0,
+    "max_socket_penetration_m": 4.700444564145859e-06,
+    "grasp_lost": false,
+    "numeric_failure": false,
+    "valid_insertion": false,
+    "is_success": false,
+    "sim_time": 4.049999999999687,
+    "step_count": 81,
+    "stable_duration": 0.0,
+    "observation_timestamps": {
+      "top_rgb": 4.049999999999687,
+      "wrist_rgb": 4.049999999999687,
+      "robot_state": 4.049999999999687
+    },
+    "action_clipped": false
+  },
+  {
+    "case": "partial",
+    "passed": true,
+    "steps": 128,
+    "peak_socket_force_N": 0.0,
+    "physically_blocked": false,
+    "insertion_depth_m": 0.002000330846905936,
+    "lateral_error_m": 1.617806371880075e-06,
+    "orientation_error_rad": 0.004671502651979136,
+    "yaw_error_rad": -0.004041232002611748,
+    "plug_linear_speed": 0.0007606878349911166,
+    "plug_angular_speed": 0.0034546107299109462,
+    "bilateral_grasp": true,
+    "finger_forces_N": [
+      40.44598225175745,
+      40.46044726897103
+    ],
+    "socket_contact_force_N": 0.0,
+    "max_socket_force_N": 0.0,
+    "max_robot_penetration_m": 0.0,
+    "max_socket_penetration_m": 0.0,
+    "grasp_lost": false,
+    "numeric_failure": false,
+    "valid_insertion": false,
+    "is_success": false,
+    "sim_time": 6.400000000000472,
+    "step_count": 128,
+    "stable_duration": 0.0,
+    "observation_timestamps": {
+      "top_rgb": 6.400000000000472,
+      "wrist_rgb": 6.400000000000472,
+      "robot_state": 6.400000000000472
+    },
+    "action_clipped": true
+  },
+  {
+    "case": "gymnasium_and_sensor_timing",
+    "passed": true,
+    "physics_dt": 0.001,
+    "control_dt": 0.05,
+    "frame_skip": 50,
+    "observations": {
+      "top_rgb": [
+        128,
+        128,
+        3
+      ],
+      "wrist_rgb": [
+        128,
+        128,
+        3
+      ],
+      "robot_state": [
+        6
+      ]
+    }
+  }
+]
